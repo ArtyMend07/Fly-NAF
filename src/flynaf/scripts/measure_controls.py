@@ -4,22 +4,14 @@ import os
 import statistics
 import time
 
-from flynaf import config, recorder
-from flynaf.controls import (
-    CONDITIONS,
-    SIDES,
-    eyes_swapped,
-    inhibitors_cut,
-    readouts,
-    shuffled,
-)
-from flynaf.night.engine import ConnectomeEngine
+from flynaf import brains, config, provenance
+from flynaf.controls import CONDITIONS, SIDES, readouts
 from flynaf.night.state import SensoryState
 from flynaf.replay import replay
 from flynaf.search_drive import ExploreDrive
 
 
-def first_spikes(engine: ConnectomeEngine, fields: dict, frames: int) -> dict:
+def first_spikes(engine, fields: dict, frames: int) -> dict:
     engine.reset()
     state = SensoryState(**fields)
     watched = readouts(engine)
@@ -32,7 +24,7 @@ def first_spikes(engine: ConnectomeEngine, fields: dict, frames: int) -> dict:
     return first
 
 
-def stimulus_table(engine: ConnectomeEngine, frames: int, trials: int) -> dict:
+def stimulus_table(engine, frames: int, trials: int) -> dict:
     table = {}
     for label, fields in CONDITIONS:
         runs = [first_spikes(engine, fields, frames) for _ in range(trials)]
@@ -88,7 +80,8 @@ class NightWatch:
         self._wanted = wanted
 
 
-def night_replay(engine: ConnectomeEngine, trace: str) -> dict:
+def night_replay(engine, trace: str) -> dict:
+    engine.reset()
     watch = NightWatch()
     result = replay(trace, watch=watch, engine=engine)
     latencies = result['reflex_latency_frames']
@@ -105,15 +98,33 @@ def night_replay(engine: ConnectomeEngine, trace: str) -> dict:
     }
 
 
-def measure(label: str, rewire, swapped: bool, args) -> dict:
+def spread(nights: list) -> dict:
+    summary = {}
+    for key in nights[0]:
+        values = [night[key] for night in nights if night[key] is not None]
+        if not values:
+            summary[key] = None
+            continue
+        deviation = statistics.stdev(values) if len(values) > 1 else None
+        summary[key] = {'mean': statistics.mean(values), 'sd': deviation, 'runs': len(values)}
+    return summary
+
+
+def measure(brain: brains.BrainProfile, args) -> dict:
     started = time.perf_counter()
-    engine = ConnectomeEngine(args.device, rewire=rewire)
-    if swapped:
-        engine.neurons = eyes_swapped(engine.neurons)
+    engine = brains.build_engine(brain, args.device)
     table = stimulus_table(engine, args.frames, args.trials)
-    night = night_replay(engine, args.trace)
-    print(f'{label}: measured in {time.perf_counter() - started:.0f}s', flush=True)
-    return {'brain': label, 'stimuli': table, 'night': night}
+    nights = [night_replay(engine, args.trace) for _ in range(args.repeats)]
+    print(f'{brain.name}: measured in {time.perf_counter() - started:.0f}s', flush=True)
+    return {'brain': brain.name, 'profile': brains.describe(brain), 'stimuli': table,
+            'night': nights[0], 'nights': nights, 'night_spread': spread(nights)}
+
+
+def shown(value) -> str:
+    if not isinstance(value, dict):
+        return str(value)
+    deviation = '' if value['sd'] is None else f' sd {value["sd"]:.1f}'
+    return f'{value["mean"]:.1f}{deviation}'
 
 
 def cell(hits: int, latency) -> str:
@@ -128,10 +139,10 @@ def print_tables(results: list, trials: int):
         print(f'{"condition":<26}' + ''.join(f'{name:>10}' for name in names))
         for label, row in result['stimuli'].items():
             print(f'{label:<26}' + ''.join(f'{cell(*row[name]):>10}' for name in names))
-    print('\nthe recorded night replayed')
-    print(f'{"":<42}' + ''.join(f'{result["brain"]:>16}' for result in results))
-    for key in results[0]['night']:
-        print(f'{key:<42}' + ''.join(f'{str(result["night"][key]):>16}' for result in results))
+    print(f'\nthe recorded night replayed, mean and sd over {len(results[0]["nights"])} runs')
+    print(f'{"":<42}' + ''.join(f'{result["brain"]:>18}' for result in results))
+    for key in results[0]['night_spread']:
+        print(f'{key:<42}' + ''.join(f'{shown(result["night_spread"][key]):>18}' for result in results))
 
 
 def main() -> int:
@@ -141,24 +152,35 @@ def main() -> int:
                     'but send each connection to a random target, the eyes swapped left for right, and the '
                     'camera inhibitors with their outgoing synapses cut.',
     )
-    parser.add_argument('--trace', default=None)
-    parser.add_argument('--seeds', type=int, nargs='+', default=[0, 1, 2])
+    parser.add_argument('--trace', required=True,
+                        help='the recorded night to replay, named so the result can be reproduced')
+    parser.add_argument('--seeds', type=int, nargs='+', default=[0, 1, 2],
+                        help='uncalibrated shuffles to add when --brains is not given')
+    parser.add_argument('--brains', nargs='+', default=None, metavar='NAME',
+                        help='brains by name, as flynaf.brains resolves them, in place of the default set')
+    parser.add_argument('--repeats', type=int, default=1,
+                        help='how many times the night is replayed through each brain')
     parser.add_argument('--frames', type=int, default=40)
     parser.add_argument('--trials', type=int, default=8)
     parser.add_argument('--device', default='cpu', choices=('cpu', 'cuda'))
     parser.add_argument('--out', default=os.path.join(config.PROJECT_ROOT, 'logs', 'controls.json'))
     args = parser.parse_args()
-    args.trace = args.trace or recorder.latest_trace()
+    if args.repeats < 1:
+        parser.error('--repeats has to be at least 1')
+    names = args.brains or [brains.FLYWIRE, *(f'shuffle {seed}' for seed in args.seeds),
+                            'eyes swapped', 'inhibitors cut']
+    try:
+        chosen = [brains.profile(name) for name in names]
+    except ValueError as exc:
+        parser.error(str(exc))
     print(f'replaying {os.path.basename(args.trace)}', flush=True)
 
-    brains = [('FlyWire', None, False)]
-    brains += [(f'shuffle {seed}', shuffled(seed), False) for seed in args.seeds]
-    brains += [('eyes swapped', None, True), ('inhibitors cut', inhibitors_cut, False)]
-    results = [measure(label, rewire, swapped, args) for label, rewire, swapped in brains]
+    record = provenance.stamp(vars(args), {'trace': args.trace})
+    results = [measure(brain, args) for brain in chosen]
     print_tables(results, args.trials)
     with open(args.out, 'w', encoding='utf-8') as handle:
         json.dump({'trace': os.path.basename(args.trace), 'trials': args.trials, 'frames': args.frames,
-                   'results': results}, handle, indent=1)
+                   'provenance': record, 'results': results}, handle, indent=1)
     print(f'\nsaved to {args.out}')
     return 0
 
