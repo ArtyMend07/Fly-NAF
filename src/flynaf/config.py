@@ -231,6 +231,7 @@ class SearchDynamics:
     view_habituation_leak_per_frame: float = 0.995
     evidence_gain: float = 4.0
     memory_gain: float = 3.0
+    arousal_gain: float = 1.0
     starvation_sec: float = 30.0
 
 

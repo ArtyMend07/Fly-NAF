@@ -156,10 +156,11 @@ class SearchDrive:
         imbalance = self._habituation['left'] - self._habituation['right']
 
         gain = p.gain_ratio * (1.0 - p.drive_leak_per_frame) * p.bound
+        sensed = gain * (1.0 + p.arousal_gain * max(0.0, arousal))
         leak = p.drive_leak_per_frame
-        self._drift_sum = _integrate(self._drift_sum, gain, drift, leak, frames)
-        self._evidence_sum = _integrate(self._evidence_sum, gain, evidence, leak, frames)
-        self._memory_sum = _integrate(self._memory_sum, gain, memory, leak, frames)
+        self._drift_sum = _integrate(self._drift_sum, sensed, drift, leak, frames)
+        self._evidence_sum = _integrate(self._evidence_sum, sensed, evidence, leak, frames)
+        self._memory_sum = _integrate(self._memory_sum, sensed, memory, leak, frames)
         self._habituation_sum = _integrate(
             self._habituation_sum, gain, -p.habituation_gain * imbalance, leak, frames
         )

@@ -286,3 +286,36 @@ def test_a_look_the_habituation_term_drove_is_named_after_it():
     assert after, 'the side just checked never pushed the next look away'
     assert after[0][1] == 'right'
     assert after[0][2] == 'habituation'
+
+
+def _frames_to_the_first_drift_look(arousal: float) -> int:
+    drive, clock = settled()
+    drift = measured_drift(400)
+    for frame in range(400):
+        if drive.update(drift[frame], 0, 0, DT, clock.tick(), True, arousal=arousal) is not None:
+            return frame
+    return 400
+
+
+def test_an_aroused_fly_lets_the_same_drift_reach_the_bound_sooner():
+    assert _frames_to_the_first_drift_look(1.0) < _frames_to_the_first_drift_look(0.0)
+
+
+def _first_look_away_from_the_left(arousal: float) -> tuple:
+    drive, clock = SearchDrive(SPAN), Clock()
+    assert feed(drive, clock, 30, left=SPAN)[0][1] == 'left'
+    for frame in range(300):
+        side = drive.update(0.0, 0, 0, DT, clock.tick(), True, arousal=arousal)
+        if side is not None:
+            return frame, side, drive.reason
+    return None
+
+
+@pytest.mark.parametrize('arousal', [0.5, 1.0])
+def test_arousal_leaves_the_push_of_the_side_just_checked_as_it_was(arousal):
+    assert _first_look_away_from_the_left(arousal) == _first_look_away_from_the_left(0.0)
+    assert _first_look_away_from_the_left(arousal)[1:] == ('right', 'habituation')
+
+
+def test_arousal_raises_the_search_gain_as_much_as_it_raises_the_explore_gain():
+    assert P.arousal_gain == config.EXPLORE_DYNAMICS.arousal_gain
