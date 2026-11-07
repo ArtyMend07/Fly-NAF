@@ -1,0 +1,3429 @@
+{
+ "idle_frames": 3000,
+ "sightings": 24,
+ "provenance": {
+  "measured_at": "2026-11-05T14:57:17",
+  "commit": "64cdef2dab990f377c7631af59cec00f1fae6860",
+  "uncommitted_changes": true,
+  "arguments": {
+   "seeds": [
+    0
+   ],
+   "brains": [
+    "FlyWire",
+    "matched 0",
+    "matched 1",
+    "matched 2",
+    "matched 3",
+    "matched 4",
+    "unwired"
+   ],
+   "idle_frames": 3000,
+   "sightings": 24,
+   "limit_frames": 600,
+   "device": "cpu",
+   "out": "docs/experiments/data/21-look-choice.json"
+  },
+  "inputs": {},
+  "settings": {
+   "SIMULATION_PARAMS": {
+    "base_sensory_rate_hz": 1000.0,
+    "steps_per_frame": 2,
+    "target_fps": 10,
+    "arousal_multiplier": 3.0,
+    "settle_window_frames": 10,
+    "settle_growth_ratio": 1.2,
+    "settle_max_frames": 200
+   },
+   "NEURAL_PARAMS": {
+    "tau_syn": 5.0,
+    "t_delay": 1.0,
+    "v0": -52.0,
+    "v_reset": -52.0,
+    "v_rest": -52.0,
+    "v_threshold": -45.0,
+    "tau_mem": 20.0,
+    "t_refrac": 2.2,
+    "scale_poisson": 250,
+    "w_scale": 0.275,
+    "dt": 1.0
+   },
+   "FORAGING_PARAMS": {
+    "subliminal_noise_hz": 1.0,
+    "mse_threshold": 40.0,
+    "light_inspection_frames": 12,
+    "light_quiet_frames": 4,
+    "light_inspection_max_sec": 8.0,
+    "light_activation_settle_sec": 0.4,
+    "motor_refractory_sec": 2.0,
+    "camera_refractory_sec": 15.0,
+    "saccade_refractory_sec": 2.5,
+    "camera_watch_max_sec": 6.0,
+    "camera_watch_min_sec": 2.0,
+    "arousal_quickening": 2.0,
+    "camera_release_forage_bias": 0.5,
+    "closed_door_mse_threshold": 30.0
+   },
+   "SEARCH_DYNAMICS": {
+    "bound": 1.0,
+    "drive_leak_per_frame": 0.9,
+    "gain_ratio": 0.7,
+    "baseline_tau_frames": 500.0,
+    "scale_tau_frames": 300.0,
+    "habituation_leak_per_frame": 0.985,
+    "habituation_gain": 3.0,
+    "view_habituation_leak_per_frame": 0.995,
+    "evidence_gain": 4.0,
+    "memory_gain": 3.0,
+    "starvation_sec": 30.0
+   },
+   "EXPLORE_DYNAMICS": {
+    "bound": 1.0,
+    "gain_ratio": 1.0,
+    "arousal_gain": 1.0,
+    "baseline_tau_frames": 500.0,
+    "scale_tau_frames": 300.0,
+    "release_ratio": 0.4
+   },
+   "MEMORY_DYNAMICS": {
+    "orientation_sec": 4.0,
+    "ring_resting_left": 0.069,
+    "ring_resting_right": 0.321,
+    "ring_sighting_left": 15.7,
+    "ring_sighting_right": 33.8,
+    "defence_sec": 15.0,
+    "threat_per_escape": 1.0,
+    "vigilance_sec": 30.0
+   },
+   "DOOR_DYNAMICS": {
+    "hold_leak_per_frame": 0.972,
+    "release_threshold": 0.25,
+    "motion_settle_sec": 0.5
+   }
+  }
+ },
+ "results": [
+  {
+   "brain": "FlyWire",
+   "profile": {
+    "name": "FlyWire",
+    "wiring": "flywire",
+    "seed": null,
+    "weight_scale": 1.0,
+    "ring_resting_left": null,
+    "ring_resting_right": null,
+    "ring_sighting_left": null,
+    "ring_sighting_right": null,
+    "look_interval_sec": null,
+    "raise_interval_sec": null,
+    "frame_sec": null
+   },
+   "summary": {
+    "idle looks": 45,
+    "idle looks to the left": 21,
+    "idle side switches": "27 of 44",
+    "idle median wait (s)": 2.8,
+    "idle looks by drift": 38,
+    "idle looks by evidence": 0,
+    "idle looks by memory": 4,
+    "idle looks by guard": 3,
+    "sightings answered by the giant fiber": 24,
+    "next look back to the sighted side": "23 of 24",
+    "back after a left sighting": "12 of 12",
+    "back after a right sighting": "11 of 12",
+    "next looks to the left after any sighting": "13 of 24",
+    "next looks by memory": 8,
+    "next look median wait (s)": 2.6,
+    "next looks by guard": 4
+   },
+   "idle": [
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 1.5
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 19.1
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 7.3
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 10.3
+    },
+    {
+     "side": "left",
+     "reason": "guard",
+     "waited_sec": 3.2
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 8.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 6.2
+    },
+    {
+     "side": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 5.7
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 8.9
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 4.8
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 25.6
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 2.8
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 4.2
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 9.9
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 12.5
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 5.1
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 14.5
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 9.9
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 5.2
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 3.4
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 3.2
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 4.8
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 15.3
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 4.7
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    }
+   ],
+   "sightings": [
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 19.2
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 12.4
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 19.1
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 19.1
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 14.4
+    }
+   ]
+  },
+  {
+   "brain": "matched 0",
+   "profile": {
+    "name": "matched 0",
+    "wiring": "shuffled",
+    "seed": 0,
+    "weight_scale": 1.0787607977571199,
+    "ring_resting_left": 0.76375,
+    "ring_resting_right": 0.4,
+    "ring_sighting_left": 7.375,
+    "ring_sighting_right": 4.9375,
+    "look_interval_sec": null,
+    "raise_interval_sec": null,
+    "frame_sec": null
+   },
+   "summary": {
+    "idle looks": 55,
+    "idle looks to the left": 36,
+    "idle side switches": "26 of 54",
+    "idle median wait (s)": 2.6,
+    "idle looks by drift": 22,
+    "idle looks by evidence": 0,
+    "idle looks by memory": 29,
+    "idle looks by guard": 4,
+    "sightings answered by the giant fiber": 22,
+    "next look back to the sighted side": "17 of 24",
+    "back after a left sighting": "8 of 12",
+    "back after a right sighting": "9 of 12",
+    "next looks to the left after any sighting": "11 of 24",
+    "next looks by memory": 10,
+    "next look median wait (s)": 2.6,
+    "next looks by guard": 7
+   },
+   "idle": [
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 1.3
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 8.2
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 11.9
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 3.3
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 3.4
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 3.4
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 13.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 5.4
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 3.7
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 3.1
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 6.8
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 15.8
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 7.7
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 4.5
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 9.9
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 3.2
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 3.8
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 9.9
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 3.0
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 7.5
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 4.7
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.9
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 4.5
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.7
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 3.7
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 19.3
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 4.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 14.0
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    }
+   ],
+   "sightings": [
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 7.2
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 4.7
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 14.9
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 5.9
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 18.2
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.7
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 4.5
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 16.7
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    }
+   ]
+  },
+  {
+   "brain": "matched 1",
+   "profile": {
+    "name": "matched 1",
+    "wiring": "shuffled",
+    "seed": 1,
+    "weight_scale": 0.9892280131939755,
+    "ring_resting_left": 0.4225,
+    "ring_resting_right": 0.3025,
+    "ring_sighting_left": 4.9375,
+    "ring_sighting_right": 5.875,
+    "look_interval_sec": null,
+    "raise_interval_sec": null,
+    "frame_sec": null
+   },
+   "summary": {
+    "idle looks": 57,
+    "idle looks to the left": 23,
+    "idle side switches": "22 of 56",
+    "idle median wait (s)": 3.6,
+    "idle looks by drift": 16,
+    "idle looks by evidence": 0,
+    "idle looks by memory": 36,
+    "idle looks by guard": 5,
+    "sightings answered by the giant fiber": 11,
+    "next look back to the sighted side": "20 of 24",
+    "back after a left sighting": "10 of 12",
+    "back after a right sighting": "10 of 12",
+    "next looks to the left after any sighting": "12 of 24",
+    "next looks by memory": 6,
+    "next look median wait (s)": 2.75,
+    "next looks by guard": 11
+   },
+   "idle": [
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 0.9
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 8.0
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "guard",
+     "waited_sec": 6.8
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 4.3
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 4.8
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 3.9
+    },
+    {
+     "side": "left",
+     "reason": "guard",
+     "waited_sec": 3.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 4.0
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 7.0
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.8
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 7.9
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 5.0
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 4.2
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 4.1
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 6.1
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 4.1
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 4.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 3.3
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 9.7
+    },
+    {
+     "side": "left",
+     "reason": "guard",
+     "waited_sec": 18.7
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 9.7
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 5.9
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "guard",
+     "waited_sec": 5.2
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 4.4
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 8.2
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 10.1
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 5.7
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 8.4
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.8
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 3.9
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 5.4
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 4.3
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 3.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    }
+   ],
+   "sightings": [
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 11.4
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 18.4
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 18.3
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 3.0
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 7.2
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 17.9
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 2.9
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 5.1
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 8.7
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 4.0
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 15.3
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 5.6
+    }
+   ]
+  },
+  {
+   "brain": "matched 2",
+   "profile": {
+    "name": "matched 2",
+    "wiring": "shuffled",
+    "seed": 2,
+    "weight_scale": 1.019133996077738,
+    "ring_resting_left": 0.41,
+    "ring_resting_right": 0.65,
+    "ring_sighting_left": 4.75,
+    "ring_sighting_right": 5.8125,
+    "look_interval_sec": null,
+    "raise_interval_sec": null,
+    "frame_sec": null
+   },
+   "summary": {
+    "idle looks": 60,
+    "idle looks to the left": 34,
+    "idle side switches": "24 of 59",
+    "idle median wait (s)": 2.6,
+    "idle looks by drift": 17,
+    "idle looks by evidence": 0,
+    "idle looks by memory": 39,
+    "idle looks by guard": 4,
+    "sightings answered by the giant fiber": 20,
+    "next look back to the sighted side": "16 of 24",
+    "back after a left sighting": "7 of 12",
+    "back after a right sighting": "9 of 12",
+    "next looks to the left after any sighting": "10 of 24",
+    "next looks by memory": 11,
+    "next look median wait (s)": 3.65,
+    "next looks by guard": 6
+   },
+   "idle": [
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.3
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 6.9
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.7
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 4.9
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 5.5
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 15.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 8.0
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 5.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.7
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 4.2
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 9.0
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 9.3
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 6.2
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 11.3
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 6.1
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 7.2
+    },
+    {
+     "side": "left",
+     "reason": "guard",
+     "waited_sec": 7.5
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 3.4
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 3.5
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 3.7
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 3.0
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 6.8
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 4.2
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 11.0
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 7.2
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 3.5
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.9
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    }
+   ],
+   "sightings": [
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 3.8
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 16.7
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 7.3
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 6.8
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 14.4
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 3.8
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 3.9
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 9.9
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.7
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 4.4
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 9.4
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 3.5
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 7.1
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 6.6
+    }
+   ]
+  },
+  {
+   "brain": "matched 3",
+   "profile": {
+    "name": "matched 3",
+    "wiring": "shuffled",
+    "seed": 3,
+    "weight_scale": 1.0905077326652577,
+    "ring_resting_left": 0.63,
+    "ring_resting_right": 0.62625,
+    "ring_sighting_left": 7.4375,
+    "ring_sighting_right": 7.875,
+    "look_interval_sec": null,
+    "raise_interval_sec": null,
+    "frame_sec": null
+   },
+   "summary": {
+    "idle looks": 60,
+    "idle looks to the left": 40,
+    "idle side switches": "25 of 59",
+    "idle median wait (s)": 2.6,
+    "idle looks by drift": 19,
+    "idle looks by evidence": 0,
+    "idle looks by memory": 35,
+    "idle looks by guard": 6,
+    "sightings answered by the giant fiber": 23,
+    "next look back to the sighted side": "20 of 24",
+    "back after a left sighting": "12 of 12",
+    "back after a right sighting": "8 of 12",
+    "next looks to the left after any sighting": "16 of 24",
+    "next looks by memory": 6,
+    "next look median wait (s)": 2.6,
+    "next looks by guard": 8
+   },
+   "idle": [
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 1.2
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 19.3
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 10.0
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 6.0
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 5.5
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 5.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 12.4
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 4.0
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 9.3
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.9
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 5.7
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 7.7
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 5.2
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 4.5
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 4.8
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 8.1
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 3.0
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 3.9
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 3.9
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 5.2
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 3.2
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 3.0
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 7.1
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 9.5
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 3.7
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 7.1
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 3.2
+    }
+   ],
+   "sightings": [
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 5.3
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 19.8
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 19.0
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 18.1
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 4.4
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 3.8
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 5.5
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 16.4
+    }
+   ]
+  },
+  {
+   "brain": "matched 4",
+   "profile": {
+    "name": "matched 4",
+    "wiring": "shuffled",
+    "seed": 4,
+    "weight_scale": 1.1143867425958924,
+    "ring_resting_left": 0.35,
+    "ring_resting_right": 0.7225,
+    "ring_sighting_left": 2.8125,
+    "ring_sighting_right": 5.375,
+    "look_interval_sec": null,
+    "raise_interval_sec": null,
+    "frame_sec": null
+   },
+   "summary": {
+    "idle looks": 67,
+    "idle looks to the left": 14,
+    "idle side switches": "23 of 66",
+    "idle median wait (s)": 2.6,
+    "idle looks by drift": 10,
+    "idle looks by evidence": 0,
+    "idle looks by memory": 51,
+    "idle looks by guard": 6,
+    "sightings answered by the giant fiber": 12,
+    "next look back to the sighted side": "14 of 24",
+    "back after a left sighting": "5 of 12",
+    "back after a right sighting": "9 of 12",
+    "next looks to the left after any sighting": "8 of 24",
+    "next looks by memory": 12,
+    "next look median wait (s)": 2.95,
+    "next looks by guard": 6
+   },
+   "idle": [
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 1.2
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 6.2
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 6.9
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 6.3
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.9
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 4.8
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 3.4
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 6.2
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 4.8
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 6.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 6.5
+    },
+    {
+     "side": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 3.4
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 3.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.7
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.9
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.8
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 4.3
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 3.8
+    },
+    {
+     "side": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 5.8
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 3.2
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 10.2
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 3.3
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.8
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 9.8
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 6.9
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 6.7
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 4.0
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 9.5
+    },
+    {
+     "side": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 3.9
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "memory",
+     "waited_sec": 4.7
+    },
+    {
+     "side": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    }
+   ],
+   "sightings": [
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 6.9
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 6.9
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 5.4
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 9.4
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 5.7
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 7.9
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 3.3
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 5.2
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 4.8
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 5.3
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "memory",
+     "waited_sec": 7.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "drift",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 10.2
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": true,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 2.6
+    }
+   ]
+  },
+  {
+   "brain": "unwired",
+   "profile": {
+    "name": "unwired",
+    "wiring": "unwired",
+    "seed": null,
+    "weight_scale": 1.0,
+    "ring_resting_left": null,
+    "ring_resting_right": null,
+    "ring_sighting_left": null,
+    "ring_sighting_right": null,
+    "look_interval_sec": null,
+    "raise_interval_sec": null,
+    "frame_sec": null
+   },
+   "summary": {
+    "idle looks": 32,
+    "idle looks to the left": 23,
+    "idle side switches": "18 of 31",
+    "idle median wait (s)": 2.6,
+    "idle looks by drift": 0,
+    "idle looks by evidence": 0,
+    "idle looks by memory": 22,
+    "idle looks by guard": 10,
+    "sightings answered by the giant fiber": 0,
+    "next look back to the sighted side": "6 of 24",
+    "back after a left sighting": "3 of 12",
+    "back after a right sighting": "3 of 12",
+    "next looks to the left after any sighting": "12 of 24",
+    "next looks by memory": 2,
+    "next look median wait (s)": 2.6,
+    "next looks by guard": 22
+   },
+   "idle": [
+    {
+     "side": "left",
+     "reason": "guard",
+     "waited_sec": 30.1
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 2.7
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 22.4
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 19.0
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 3.1
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 15.1
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 22.4
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 22.4
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 22.4
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 19.0
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "right",
+     "reason": "guard",
+     "waited_sec": 22.4
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "side": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    }
+   ],
+   "sightings": [
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 17.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 17.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 17.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 17.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 17.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 17.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 17.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 17.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 10.1
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "memory",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 17.6
+    },
+    {
+     "sighted": "left",
+     "giant_fiber": false,
+     "next": "left",
+     "reason": "guard",
+     "waited_sec": 2.6
+    },
+    {
+     "sighted": "right",
+     "giant_fiber": false,
+     "next": "right",
+     "reason": "guard",
+     "waited_sec": 17.6
+    }
+   ]
+  }
+ ]
+}
