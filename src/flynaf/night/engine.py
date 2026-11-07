@@ -3,7 +3,7 @@ import torch
 from flynaf import config
 from flynaf.brain_adapter import BrainAdapter
 from flynaf.neural.cell_types import CellTypeIndex
-from flynaf.night.neurons import build_neuron_map, stimulus_rates
+from flynaf.night.neurons import NamedPopulations, build_neuron_map, stimulus_rates
 from flynaf.night.state import SensoryState
 
 
@@ -15,7 +15,7 @@ def has_settled(activity: list, window: int, growth_ratio: float) -> bool:
     return recent <= earlier * growth_ratio
 
 
-class ConnectomeEngine:
+class ConnectomeEngine(NamedPopulations):
     def __init__(self, device: str, cell_index: CellTypeIndex | None = None, rewire=None):
         self._device = device
         self._adapter = BrainAdapter(
@@ -92,48 +92,3 @@ class ConnectomeEngine:
     @property
     def synapses(self):
         return self._adapter.weights
-
-    @property
-    def l_motor_idx(self):
-        return self.neurons.outputs['giant_fiber_left']
-
-    @property
-    def r_motor_idx(self):
-        return self.neurons.outputs['giant_fiber_right']
-
-    @property
-    def l_escape_idx(self):
-        return self.neurons.outputs['looming_escape_left']
-
-    @property
-    def r_escape_idx(self):
-        return self.neurons.outputs['looming_escape_right']
-
-    @property
-    def explore_idx(self):
-        return self.neurons.outputs['explore']
-
-    @property
-    def l_explore_idx(self):
-        return self.neurons.outputs['explore_left']
-
-    @property
-    def r_explore_idx(self):
-        return self.neurons.outputs['explore_right']
-
-    @property
-    def l_sensory_idx(self):
-        return self.neurons.inputs['eye_left']
-
-    @property
-    def r_sensory_idx(self):
-        return self.neurons.inputs['eye_right']
-
-    @property
-    def l_ring_idx(self):
-        return self.neurons.outputs['orientation_left']
-
-    @property
-    def r_ring_idx(self):
-        return self.neurons.outputs['orientation_right']
-
