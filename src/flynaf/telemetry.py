@@ -23,7 +23,7 @@ class ConnectomeTelemetry:
         self.door_holds = []
         self.verification_waits = []
         self.brain = 'FlyWire'
-        self.saccade_reasons = {'drift': 0, 'evidence': 0, 'memory': 0, 'guard': 0, 'schedule': 0}
+        self.saccade_reasons = {reason: 0 for reason in self.CAUSES}
         self.camera_causes = {'spike': 0, 'drive': 0}
         self.camera_watches = []
         self.camera_release_reasons = {'drive': 0, 'search': 0, 'cap': 0, 'escape': 0}
@@ -162,10 +162,11 @@ class ConnectomeTelemetry:
         'drift': 'Spontaneous hemispheric drift',
         'evidence': 'What the last look revealed',
         'memory': 'Where a figure was last seen',
+        'habituation': 'Away from the side just checked (habituation, not the connectome)',
         'guard': 'Starvation guard (not the connectome)',
         'schedule': 'Fixed-rate schedule (no brain)',
     }
-    NOT_THE_BRAIN = ('guard', 'schedule')
+    NOT_THE_BRAIN = ('habituation', 'guard', 'schedule')
 
     def record_light_saccade(self, side: str, drive: float, reason: str):
         t = clock.now() - self.start_time

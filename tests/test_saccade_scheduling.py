@@ -274,3 +274,15 @@ if __name__ == '__main__':
         if name.startswith('test_'):
             fn()
     print('ok')
+
+
+def test_a_look_the_habituation_term_drove_is_named_after_it():
+    drive, clock = settled()
+    first = feed(drive, clock, 30, left=SPAN, can_act=True)
+    assert first and first[0][1] == 'left'
+
+    after = feed(drive, clock, 200, membrane_diff=0.0, can_act=True)
+
+    assert after, 'the side just checked never pushed the next look away'
+    assert after[0][1] == 'right'
+    assert after[0][2] == 'habituation'

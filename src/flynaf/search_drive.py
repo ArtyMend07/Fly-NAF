@@ -191,6 +191,7 @@ class SearchDrive:
             'drift': abs(self._drift_sum),
             'evidence': abs(self._evidence_sum),
             'memory': abs(self._memory_sum),
+            'habituation': abs(self._habituation_sum),
         }
         return max(terms, key=terms.get)
 
