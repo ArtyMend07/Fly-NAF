@@ -1,4 +1,5 @@
 import argparse
+import gzip
 import hashlib
 import json
 import os
@@ -9,9 +10,15 @@ DRIVE_FIELDS = ('tablet_drive', 'hallway_drive')
 CPU_THREADS = 1
 
 
+def _opened(trace_path: str):
+    if trace_path.endswith('.gz'):
+        return gzip.open(trace_path, 'rt', encoding='utf-8')
+    return open(trace_path, encoding='utf-8')
+
+
 def recorded_inputs(trace_path: str, frames: int | None = None) -> list:
     inputs = []
-    with open(trace_path, encoding='utf-8') as handle:
+    with _opened(trace_path) as handle:
         for line in handle:
             payload = json.loads(line)
             if payload.get('kind') != 'frame':

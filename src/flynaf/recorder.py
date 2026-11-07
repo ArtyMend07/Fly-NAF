@@ -1,4 +1,5 @@
 import glob
+import gzip
 import json
 import logging
 import os
@@ -120,9 +121,15 @@ class SessionRecorder:
         _log.info('trace written to %s (%d frames)', self.path, self.frames)
 
 
+def open_trace(path: str):
+    if path.endswith('.gz'):
+        return gzip.open(path, 'rt', encoding='utf-8')
+    return open(path, 'r', encoding='utf-8')
+
+
 def load_trace(path: str) -> tuple:
     header, frames, events = {}, [], []
-    with open(path, 'r', encoding='utf-8') as handle:
+    with open_trace(path) as handle:
         for line in handle:
             line = line.strip()
             if not line:

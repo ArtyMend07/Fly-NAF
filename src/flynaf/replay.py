@@ -41,11 +41,18 @@ def _reflex_latencies(driven: list) -> list:
     return latencies
 
 
-def replay(trace_path: str, device: str = 'cpu', watch=None, engine=None) -> dict:
+def frames_until(frames: list, until_sec: float | None) -> list:
+    if until_sec is None:
+        return frames
+    return [payload for payload in frames if float(payload.get('t', 0.0)) <= until_sec]
+
+
+def replay(trace_path: str, device: str = 'cpu', watch=None, engine=None, until_sec: float | None = None) -> dict:
     from flynaf.night.engine import ConnectomeEngine
     from flynaf.night.state import SensoryState
 
     header, frames, _events = recorder.load_trace(trace_path)
+    frames = frames_until(frames, until_sec)
     if not frames:
         raise SystemExit('the trace has no frames in it: %s' % trace_path)
 
@@ -89,6 +96,7 @@ def replay(trace_path: str, device: str = 'cpu', watch=None, engine=None) -> dic
     latencies = _reflex_latencies(left_driven) + _reflex_latencies(right_driven)
     return {
         'trace': os.path.basename(trace_path),
+        'until_sec': until_sec,
         'recorded_at': header.get('recorded_at', 'unknown'),
         'settings': header.get('settings', {}),
         'frames': len(frames),

@@ -3,8 +3,9 @@ import json
 import os
 import statistics
 import time
+from dataclasses import dataclass
 
-from flynaf import brains, config, provenance
+from flynaf import brains, config, nights, provenance
 from flynaf.controls import CONDITIONS, SIDES, readouts
 from flynaf.night.state import SensoryState
 from flynaf.replay import replay
@@ -80,10 +81,20 @@ class NightWatch:
         self._wanted = wanted
 
 
-def night_replay(engine, trace: str) -> dict:
+NOT_SUMMED = ('median reflex latency (frames)',)
+
+
+@dataclass(frozen=True)
+class Replayed:
+    name: str
+    path: str
+    until_sec: float | None = None
+
+
+def night_replay(engine, trace: str, until_sec: float | None = None) -> dict:
     engine.reset()
     watch = NightWatch()
-    result = replay(trace, watch=watch, engine=engine)
+    result = replay(trace, watch=watch, engine=engine, until_sec=until_sec)
     latencies = result['reflex_latency_frames']
     return {
         **{f'hallway threats, {name}': count for name, count in watch.answers.items()},
@@ -98,10 +109,10 @@ def night_replay(engine, trace: str) -> dict:
     }
 
 
-def spread(nights: list) -> dict:
+def spread(runs: list) -> dict:
     summary = {}
-    for key in nights[0]:
-        values = [night[key] for night in nights if night[key] is not None]
+    for key in runs[0]:
+        values = [run[key] for run in runs if run[key] is not None]
         if not values:
             summary[key] = None
             continue
@@ -110,14 +121,23 @@ def spread(nights: list) -> dict:
     return summary
 
 
-def measure(brain: brains.BrainProfile, args) -> dict:
+def pooled(replays: dict, run: int) -> dict:
+    counted = [key for key in next(iter(replays.values()))[run] if key not in NOT_SUMMED]
+    return {key: sum(runs[run][key] for runs in replays.values()) for key in counted}
+
+
+def measure(brain: brains.BrainProfile, args, replayed: list) -> dict:
     started = time.perf_counter()
     engine = brains.build_engine(brain, args.device)
-    table = stimulus_table(engine, args.frames, args.trials)
-    nights = [night_replay(engine, args.trace) for _ in range(args.repeats)]
+    table = stimulus_table(engine, args.frames, args.trials) if args.trials else None
+    replays = {night.name: [night_replay(engine, night.path, night.until_sec) for _ in range(args.repeats)]
+               for night in replayed}
     print(f'{brain.name}: measured in {time.perf_counter() - started:.0f}s', flush=True)
-    return {'brain': brain.name, 'profile': brains.describe(brain), 'stimuli': table,
-            'night': nights[0], 'nights': nights, 'night_spread': spread(nights)}
+    return {
+        'brain': brain.name, 'profile': brains.describe(brain), 'stimuli': table, 'nights': replays,
+        'night_spread': {name: spread(runs) for name, runs in replays.items()},
+        'pooled': spread([pooled(replays, run) for run in range(args.repeats)]),
+    }
 
 
 def shown(value) -> str:
@@ -131,7 +151,7 @@ def cell(hits: int, latency) -> str:
     return f'{hits} @ {"-" if latency is None else f"{latency:g}"}'
 
 
-def print_tables(results: list, trials: int):
+def print_stimuli(results: list, trials: int):
     names = list(results[0]['stimuli'][CONDITIONS[0][0]])
     for result in results:
         print(f'\n{result["brain"]}, trials out of {trials} in which each readout fired, '
@@ -139,21 +159,45 @@ def print_tables(results: list, trials: int):
         print(f'{"condition":<26}' + ''.join(f'{name:>10}' for name in names))
         for label, row in result['stimuli'].items():
             print(f'{label:<26}' + ''.join(f'{cell(*row[name]):>10}' for name in names))
-    print(f'\nthe recorded night replayed, mean and sd over {len(results[0]["nights"])} runs')
+
+
+def print_replays(results: list, repeats: int):
+    replayed = list(results[0]['nights'])
+    title = replayed[0] if len(replayed) == 1 else f'{len(replayed)} recorded nights summed'
+    print(f'\n{title}, mean and sd over {repeats} runs')
     print(f'{"":<42}' + ''.join(f'{result["brain"]:>18}' for result in results))
-    for key in results[0]['night_spread']:
-        print(f'{key:<42}' + ''.join(f'{shown(result["night_spread"][key]):>18}' for result in results))
+    for key in results[0]['pooled']:
+        print(f'{key:<42}' + ''.join(f'{shown(result["pooled"][key]):>18}' for result in results))
+    if len(replayed) == 1:
+        return
+    key = 'hallway threats, own side first'
+    print(f'\n{key}, per night')
+    for name in replayed:
+        print(f'{name:<42}' + ''.join(f'{shown(result["night_spread"][name][key]):>18}' for result in results))
+
+
+def replayed_nights(args) -> list:
+    if args.trace:
+        return [Replayed(os.path.basename(args.trace), args.trace)]
+    listed = nights.catalogue(args.nights)
+    for night in listed:
+        if not night.ends_known:
+            print(f'{night.trace} is left out, where the night ended is not known', flush=True)
+    return [Replayed(night.trace, nights.trace_path(night, args.nights), night.ends_at_sec)
+            for night in listed if night.ends_known]
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description='The same stimuli and the same recorded night run through the FlyWire brain and through '
+        description='The same stimuli and the same recorded nights run through the FlyWire brain and through '
                     'controls: shuffles that keep every neuron\'s in-degree, out-degree and outgoing weights '
                     'but send each connection to a random target, the eyes swapped left for right, and the '
                     'camera inhibitors with their outgoing synapses cut.',
     )
-    parser.add_argument('--trace', required=True,
-                        help='the recorded night to replay, named so the result can be reproduced')
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument('--trace', help='one recorded night to replay, named so the result can be reproduced')
+    source.add_argument('--nights', metavar='FOLDER',
+                        help=f'replay every night listed in FOLDER/{nights.CATALOGUE_NAME} up to where it ended')
     parser.add_argument('--seeds', type=int, nargs='+', default=[0, 1, 2],
                         help='uncalibrated shuffles to add when --brains is not given')
     parser.add_argument('--brains', nargs='+', default=None, metavar='NAME',
@@ -161,7 +205,7 @@ def main() -> int:
     parser.add_argument('--repeats', type=int, default=1,
                         help='how many times the night is replayed through each brain')
     parser.add_argument('--frames', type=int, default=40)
-    parser.add_argument('--trials', type=int, default=8)
+    parser.add_argument('--trials', type=int, default=8, help='stimulus trials per condition, 0 to skip them')
     parser.add_argument('--device', default='cpu', choices=('cpu', 'cuda'))
     parser.add_argument('--out', default=os.path.join(config.PROJECT_ROOT, 'logs', 'controls.json'))
     args = parser.parse_args()
@@ -173,14 +217,20 @@ def main() -> int:
         chosen = [brains.profile(name) for name in names]
     except ValueError as exc:
         parser.error(str(exc))
-    print(f'replaying {os.path.basename(args.trace)}', flush=True)
+    replayed = replayed_nights(args)
+    if not replayed:
+        parser.error('none of the listed nights has a known end to replay up to')
+    print(f'replaying {", ".join(night.name for night in replayed)}', flush=True)
 
-    record = provenance.stamp(vars(args), {'trace': args.trace})
-    results = [measure(brain, args) for brain in chosen]
-    print_tables(results, args.trials)
+    record = provenance.stamp(vars(args), {f'night {night.name}': night.path for night in replayed})
+    results = [measure(brain, args, replayed) for brain in chosen]
+    if args.trials:
+        print_stimuli(results, args.trials)
+    print_replays(results, args.repeats)
     with open(args.out, 'w', encoding='utf-8') as handle:
-        json.dump({'trace': os.path.basename(args.trace), 'trials': args.trials, 'frames': args.frames,
-                   'provenance': record, 'results': results}, handle, indent=1)
+        json.dump({'nights': [{'trace': night.name, 'until_sec': night.until_sec} for night in replayed],
+                   'trials': args.trials, 'frames': args.frames, 'provenance': record, 'results': results},
+                  handle, indent=1)
     print(f'\nsaved to {args.out}')
     return 0
 
