@@ -864,6 +864,272 @@
      }
     }
    }
+  },
+  {
+   "name": "rule",
+   "wiring": "rule",
+   "ring_resting_left": 0.0,
+   "ring_resting_right": 0.0,
+   "ring_sighting_left": 1.0,
+   "ring_sighting_right": 1.0,
+   "look_interval_sec": 5.011,
+   "raise_interval_sec": 6.622,
+   "frame_sec": 0.1083,
+   "calibration": {
+    "method": "fly tempo per second free to act",
+    "shortest_look_sec": 0.8,
+    "pooled": {
+     "seconds": 2488.2069,
+     "frames": 22974,
+     "brain_looks": 243,
+     "raises": 135,
+     "look_available_sec": 1217.6594000000005,
+     "raise_available_sec": 893.9870000000001,
+     "look_interval_sec": 5.011,
+     "raise_interval_sec": 6.622,
+     "frame_sec": 0.1083
+    },
+    "nights": [
+     {
+      "log": "run_20261021_173233.log",
+      "trace": "trace_20261021_173244.jsonl",
+      "seconds": 470.59239999999994,
+      "frames": 4588,
+      "brain_looks": 49,
+      "guard_looks": 13,
+      "look_available_sec": 231.20620000000008,
+      "raise_available_sec": 143.13009999999997,
+      "raises": 30
+     },
+     {
+      "log": "run_20261021_210702.log",
+      "trace": "trace_20261021_210713.jsonl",
+      "seconds": 573.654,
+      "frames": 5526,
+      "brain_looks": 62,
+      "guard_looks": 17,
+      "look_available_sec": 265.2666999999999,
+      "raise_available_sec": 174.40400000000002,
+      "raises": 34
+     },
+     {
+      "log": "run_20261021_221517.log",
+      "trace": "trace_20261021_221530.jsonl",
+      "seconds": 403.82500000000005,
+      "frames": 3469,
+      "brain_looks": 46,
+      "guard_looks": 7,
+      "look_available_sec": 211.26860000000022,
+      "raise_available_sec": 146.6455000000002,
+      "raises": 23
+     },
+     {
+      "log": "run_20261021_234937.log",
+      "trace": "trace_20261021_234951.jsonl",
+      "seconds": 159.61350000000002,
+      "frames": 1431,
+      "brain_looks": 13,
+      "guard_looks": 5,
+      "look_available_sec": 93.72350000000007,
+      "raise_available_sec": 82.8579,
+      "raises": 4
+     },
+     {
+      "log": "run_20261021_235635.log",
+      "trace": "trace_20261021_235649.jsonl",
+      "seconds": 184.14520000000002,
+      "frames": 1628,
+      "brain_looks": 17,
+      "guard_looks": 5,
+      "look_available_sec": 87.79010000000004,
+      "raise_available_sec": 54.20180000000007,
+      "raises": 12
+     },
+     {
+      "log": "run_20261022_001306.log",
+      "trace": "trace_20261022_001329.jsonl",
+      "seconds": 367.2016,
+      "frames": 3271,
+      "brain_looks": 31,
+      "guard_looks": 29,
+      "look_available_sec": 159.36190000000005,
+      "raise_available_sec": 134.39109999999994,
+      "raises": 21
+     },
+     {
+      "log": "run_20261026_193412.log",
+      "trace": "trace_20261026_193425.jsonl",
+      "seconds": 83.551,
+      "frames": 818,
+      "brain_looks": 9,
+      "guard_looks": 2,
+      "look_available_sec": 45.240500000000004,
+      "raise_available_sec": 57.2261,
+      "raises": 1
+     },
+     {
+      "log": "run_20261026_195044.log",
+      "trace": "trace_20261026_195105.jsonl",
+      "seconds": 245.6242,
+      "frames": 2243,
+      "brain_looks": 16,
+      "guard_looks": 15,
+      "look_available_sec": 123.80189999999999,
+      "raise_available_sec": 101.13049999999993,
+      "raises": 10
+     }
+    ],
+    "provenance": {
+     "measured_at": "2026-11-05T12:08:39",
+     "commit": "64cdef2dab990f377c7631af59cec00f1fae6860",
+     "uncommitted_changes": true,
+     "arguments": {
+      "name": "rule"
+     },
+     "inputs": {
+      "log 0": {
+       "path": "logs/run_20261021_173233.log",
+       "sha256": "054f0b66a37e287a89946c6063f037c1993a948e39d87072408e6174663ea88b"
+      },
+      "trace 0": {
+       "path": "logs/traces/trace_20261021_173244.jsonl",
+       "sha256": "248d6b2d7a8128fd3da4953072f8c05d97e0d7fd86c00461cd9d0d5a4fdcec3c"
+      },
+      "log 1": {
+       "path": "logs/run_20261021_210702.log",
+       "sha256": "1e01d7549d16d2d8f76b4298a151110e1125814cef2c977cd3eab004456ce283"
+      },
+      "trace 1": {
+       "path": "logs/traces/trace_20261021_210713.jsonl",
+       "sha256": "99c057110ab2bc3d0dc011d20a694fb7e90df70415865d3b50fc4314dbe2c04c"
+      },
+      "log 2": {
+       "path": "logs/run_20261021_221517.log",
+       "sha256": "12aadf0083cbdfe030487dd39bd8205d031c56c846cc64cbfb6767f7cf798658"
+      },
+      "trace 2": {
+       "path": "logs/traces/trace_20261021_221530.jsonl",
+       "sha256": "933b3af9745f04c734c085c03c8bad320ca4134fde1d58547933dd8ed6211fcb"
+      },
+      "log 3": {
+       "path": "logs/run_20261021_234937.log",
+       "sha256": "67536e33f356a54a3c74db1f5fccc8ba5200f8a82c0ea27040e70c102f729d4a"
+      },
+      "trace 3": {
+       "path": "logs/traces/trace_20261021_234951.jsonl",
+       "sha256": "2c351c21f8c11a848bdfeda745073080b846ffd2dc2a6d30ce05a9175d364529"
+      },
+      "log 4": {
+       "path": "logs/run_20261021_235635.log",
+       "sha256": "9b4142a8ac8bb03dcb7b54aea974736f8f1a2cde4c2ce8b910980d913b7448d7"
+      },
+      "trace 4": {
+       "path": "logs/traces/trace_20261021_235649.jsonl",
+       "sha256": "2257ea2a058f4c3b6fa7a4a5d278320ad7c7247351a8bff86c393bba01333a61"
+      },
+      "log 5": {
+       "path": "logs/run_20261022_001306.log",
+       "sha256": "cb43555cae9a80293e34f60ec2faefdd6d4b5ebd503ab4c70d391143b7003869"
+      },
+      "trace 5": {
+       "path": "logs/traces/trace_20261022_001329.jsonl",
+       "sha256": "8e076718cfc8e45ad16f76b0932b06e69ab05d21e9e42280bff937068474ef5d"
+      },
+      "log 6": {
+       "path": "logs/run_20261026_193412.log",
+       "sha256": "957f615ec12cefd10ad49ef36b129398e0c44fd885d6fae9d8488afe81cfb12f"
+      },
+      "trace 6": {
+       "path": "logs/traces/trace_20261026_193425.jsonl",
+       "sha256": "ebd81df8ca29cd1514d599a105bec4d29c8aaf23f1e57f1376dcd3246431ff38"
+      },
+      "log 7": {
+       "path": "logs/run_20261026_195044.log",
+       "sha256": "8ea547a04abf98300c2eff883e653f6c924a1ff538adc345f9b17091002f54de"
+      },
+      "trace 7": {
+       "path": "logs/traces/trace_20261026_195105.jsonl",
+       "sha256": "1ea38d3a538eab660e4f54542ed887e3a55bff5cd504cc454fc778750f0659b1"
+      }
+     },
+     "settings": {
+      "SIMULATION_PARAMS": {
+       "base_sensory_rate_hz": 1000.0,
+       "steps_per_frame": 2,
+       "target_fps": 10,
+       "arousal_multiplier": 3.0,
+       "settle_window_frames": 10,
+       "settle_growth_ratio": 1.2,
+       "settle_max_frames": 200
+      },
+      "NEURAL_PARAMS": {
+       "tau_syn": 5.0,
+       "t_delay": 1.0,
+       "v0": -52.0,
+       "v_reset": -52.0,
+       "v_rest": -52.0,
+       "v_threshold": -45.0,
+       "tau_mem": 20.0,
+       "t_refrac": 2.2,
+       "scale_poisson": 250,
+       "w_scale": 0.275,
+       "dt": 1.0
+      },
+      "FORAGING_PARAMS": {
+       "subliminal_noise_hz": 1.0,
+       "mse_threshold": 40.0,
+       "light_inspection_frames": 12,
+       "light_quiet_frames": 4,
+       "light_inspection_max_sec": 8.0,
+       "light_activation_settle_sec": 0.4,
+       "motor_refractory_sec": 2.0,
+       "camera_refractory_sec": 15.0,
+       "saccade_refractory_sec": 2.5,
+       "camera_watch_max_sec": 6.0,
+       "camera_watch_min_sec": 2.0,
+       "arousal_quickening": 2.0,
+       "camera_release_forage_bias": 0.5,
+       "closed_door_mse_threshold": 30.0
+      },
+      "SEARCH_DYNAMICS": {
+       "bound": 1.0,
+       "drive_leak_per_frame": 0.9,
+       "gain_ratio": 0.7,
+       "baseline_tau_frames": 500.0,
+       "scale_tau_frames": 300.0,
+       "habituation_leak_per_frame": 0.985,
+       "habituation_gain": 3.0,
+       "view_habituation_leak_per_frame": 0.995,
+       "evidence_gain": 4.0,
+       "memory_gain": 3.0,
+       "starvation_sec": 30.0
+      },
+      "EXPLORE_DYNAMICS": {
+       "bound": 1.0,
+       "gain_ratio": 1.0,
+       "arousal_gain": 1.0,
+       "baseline_tau_frames": 500.0,
+       "scale_tau_frames": 300.0,
+       "release_ratio": 0.4
+      },
+      "MEMORY_DYNAMICS": {
+       "orientation_sec": 4.0,
+       "ring_resting_left": 0.069,
+       "ring_resting_right": 0.321,
+       "ring_sighting_left": 15.7,
+       "ring_sighting_right": 33.8,
+       "defence_sec": 15.0,
+       "threat_per_escape": 1.0,
+       "vigilance_sec": 30.0
+      },
+      "DOOR_DYNAMICS": {
+       "hold_leak_per_frame": 0.972,
+       "release_threshold": 0.25,
+       "motion_settle_sec": 0.5
+      }
+     }
+    }
+   }
   }
  ]
 }
