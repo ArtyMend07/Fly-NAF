@@ -39,11 +39,22 @@ def source_state() -> dict:
     }
 
 
+def portable(value):
+    if isinstance(value, (list, tuple)):
+        return [portable(item) for item in value]
+    if not isinstance(value, str) or not os.path.isabs(value):
+        return value
+    try:
+        inside = os.path.relpath(value, config.PROJECT_ROOT)
+    except ValueError:
+        return os.path.basename(value)
+    if inside == os.pardir or inside.startswith(os.pardir + os.sep):
+        return os.path.basename(value)
+    return inside.replace(os.sep, '/')
+
+
 def described_file(path: str) -> dict:
-    return {
-        'path': os.path.relpath(os.path.abspath(path), config.PROJECT_ROOT).replace(os.sep, '/'),
-        'sha256': file_sha256(path),
-    }
+    return {'path': portable(os.path.abspath(path)), 'sha256': file_sha256(path)}
 
 
 def settings() -> dict:
@@ -54,7 +65,7 @@ def stamp(arguments: dict, inputs: dict | None = None) -> dict:
     return {
         'measured_at': datetime.now().isoformat(timespec='seconds'),
         **source_state(),
-        'arguments': arguments,
+        'arguments': {name: portable(value) for name, value in arguments.items()},
         'inputs': {name: described_file(path) for name, path in (inputs or {}).items()},
         'settings': settings(),
     }
