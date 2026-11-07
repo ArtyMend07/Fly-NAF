@@ -170,9 +170,9 @@ def _launch_brain_view_window(port: int, page_height) -> bool:
 
 async def brain_view_task(
     feed: SpikeFeed, shutdown: asyncio.Event, view_ready: asyncio.Event,
-    eyes=None,
+    eyes=None, enabled: bool = True,
 ):
-    if not config.BRAIN_VIEW.enabled:
+    if not (enabled and config.BRAIN_VIEW.enabled):
         view_ready.set()
         return
 

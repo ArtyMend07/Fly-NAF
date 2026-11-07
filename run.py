@@ -3,7 +3,7 @@ import logging
 import os
 from datetime import datetime
 
-from flynaf import config, launcher, recorder
+from flynaf import brains, config, launcher, recorder
 from flynaf.env import desktop
 from flynaf.scripts import fetch_data
 
@@ -87,9 +87,14 @@ def cmd_page(port: int) -> int:
     return 0
 
 
-def cmd_play(mode: str | None, record_frames: bool) -> int:
+def cmd_play(mode: str | None, record_frames: bool, brain_name: str = brains.FLYWIRE) -> int:
     from flynaf import main as main_module
     if not _data_in_place():
+        return 1
+    try:
+        brains.profile(brain_name)
+    except ValueError as exc:
+        _log.error('%s', exc)
         return 1
 
     if desktop.name == 'headless':
@@ -102,7 +107,7 @@ def cmd_play(mode: str | None, record_frames: bool) -> int:
     if session.mode == launcher.MANUAL:
         if window:
             window.close(linger_sec=1.5)
-        main_module.main(record_frames=record_frames)
+        main_module.main(record_frames=record_frames, brain_name=brain_name)
         return 0
 
     if not launcher.open_game(session):
@@ -113,7 +118,8 @@ def cmd_play(mode: str | None, record_frames: bool) -> int:
     if window:
         window.close(linger_sec=1.5)
     launcher.leave_fullscreen(session)
-    main_module.main(begin_night=launcher.night_starter(session), record_frames=record_frames)
+    main_module.main(begin_night=launcher.night_starter(session), record_frames=record_frames,
+                     brain_name=brain_name)
     return 0
 
 
@@ -137,6 +143,9 @@ def main() -> int:
     parser.add_argument('--check-data', action='store_true', help='report which data files are present')
     parser.add_argument('--frames', action='store_true',
                         help='record the game window during the night for flynaf.scripts.audit_night')
+    parser.add_argument('--brain', default=brains.FLYWIRE, metavar='NAME',
+                        help='play with another brain: a shuffled or calibrated wiring, a lesion, or the '
+                             'rule baseline with no connectome (see flynaf.brains)')
     start = parser.add_mutually_exclusive_group()
     start.add_argument('--new', dest='mode', action='store_const', const=launcher.NEW,
                        help='open the game and start a new game, skipping the launcher window')
@@ -157,7 +166,7 @@ def main() -> int:
         return cmd_replay(args.replay or None)
     if args.page is not None:
         return cmd_page(args.page)
-    return cmd_play(args.mode, args.frames)
+    return cmd_play(args.mode, args.frames, args.brain)
 
 
 if __name__ == '__main__':

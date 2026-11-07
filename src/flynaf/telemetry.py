@@ -22,7 +22,8 @@ class ConnectomeTelemetry:
         }
         self.door_holds = []
         self.verification_waits = []
-        self.saccade_reasons = {'drift': 0, 'evidence': 0, 'memory': 0, 'guard': 0}
+        self.brain = 'FlyWire'
+        self.saccade_reasons = {'drift': 0, 'evidence': 0, 'memory': 0, 'guard': 0, 'schedule': 0}
         self.camera_causes = {'spike': 0, 'drive': 0}
         self.camera_watches = []
         self.camera_release_reasons = {'drive': 0, 'search': 0, 'cap': 0, 'escape': 0}
@@ -162,7 +163,9 @@ class ConnectomeTelemetry:
         'evidence': 'What the last look revealed',
         'memory': 'Where a figure was last seen',
         'guard': 'Starvation guard (not the connectome)',
+        'schedule': 'Fixed-rate schedule (no brain)',
     }
+    NOT_THE_BRAIN = ('guard', 'schedule')
 
     def record_light_saccade(self, side: str, drive: float, reason: str):
         t = clock.now() - self.start_time
@@ -202,6 +205,7 @@ class ConnectomeTelemetry:
         
         with open(filepath, "w", encoding="utf-8") as f:
             f.write("=== Connectome Session Report ===\n")
+            f.write(f"Brain            : {self.brain}\n")
             f.write(f"Session Duration : {duration:.1f} seconds\n")
             f.write(f"Timestamp        : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n\n")
             
@@ -237,7 +241,7 @@ class ConnectomeTelemetry:
                 share = 100.0 * count / looks if looks else 0.0
                 f.write(f"{self.CAUSES[reason]:<38}: {count:>3} ({share:.0f}%)\n")
             if looks:
-                brain = looks - self.saccade_reasons['guard']
+                brain = looks - sum(self.saccade_reasons[reason] for reason in self.NOT_THE_BRAIN)
                 f.write(f"{'Brain-driven share':<38}: {100.0 * brain / looks:.0f}%\n")
             if self.saccade_gaps:
                 ordered = sorted(self.saccade_gaps)

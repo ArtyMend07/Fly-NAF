@@ -148,6 +148,8 @@ async def engine_task(
     trace: SessionRecorder | None = None,
     tablet=None,
     memories: Memories | None = None,
+    search: SearchDrive | None = None,
+    explore: ExploreDrive | None = None,
 ):
     await warm_up(engine, telemetry)
     await calibration_done.wait()
@@ -155,8 +157,8 @@ async def engine_task(
     tablet = tablet or IdleTablet()
     memories = memories or Memories()
 
-    search = SearchDrive(engine.sensory_span)
-    explore = ExploreDrive()
+    search = search or SearchDrive(engine.sensory_span)
+    explore = explore or ExploreDrive()
     monitor = MonitorControl(vision, controller, telemetry, state, tablet)
     doors = DoorControl(controller, telemetry, state, memories.defence)
     last_frame_at = clock.now()

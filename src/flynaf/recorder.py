@@ -47,7 +47,7 @@ def _rounded(drive: dict) -> dict:
 
 
 class SessionRecorder:
-    def __init__(self, path: str | None = None, enabled: bool = True):
+    def __init__(self, path: str | None = None, enabled: bool = True, brain: dict | None = None):
         self.enabled = enabled
         self.path = path or default_path()
         self.frames = 0
@@ -62,6 +62,7 @@ class SessionRecorder:
             'recorded_at': datetime.now().isoformat(timespec='seconds'),
             'connectome': os.path.basename(config.CONNECTIVITY_PARQUET),
             'settings': _settings(),
+            'brain': brain or {'name': 'FlyWire', 'wiring': 'flywire'},
         })
 
     def _write(self, payload: dict):

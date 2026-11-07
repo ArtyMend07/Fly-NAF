@@ -1,3 +1,5 @@
+import math
+
 import torch
 
 
@@ -9,6 +11,14 @@ def shuffled_targets(weights: torch.Tensor, seed: int) -> torch.Tensor:
         torch.stack([targets[order], sources]), synapses.values(), synapses.shape,
     ).coalesce()
     return rewired.to_sparse_csr().to(weights.device)
+
+
+def scaled(weights: torch.Tensor, factor: float) -> torch.Tensor:
+    if math.isclose(factor, 1.0):
+        return weights
+    return torch.sparse_csr_tensor(
+        weights.crow_indices(), weights.col_indices(), weights.values() * factor, weights.shape,
+    )
 
 
 def without_outgoing(weights: torch.Tensor, silenced: list) -> torch.Tensor:

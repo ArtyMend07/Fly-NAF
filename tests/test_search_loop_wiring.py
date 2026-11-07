@@ -10,7 +10,9 @@ from unittest.mock import patch
 
 import torch
 
+from flynaf import brains
 from flynaf.night import calibration, tasks
+from flynaf.night.rule_brain import RuleBrain
 from flynaf.night.state import SaccadeRequest, SensoryState
 from flynaf.telemetry import ConnectomeTelemetry
 
@@ -185,9 +187,10 @@ async def _office_is_up(_seconds):
     return None
 
 
-async def _play(seconds: float, engine=None):
+async def _play(seconds: float, engine=None, drives=None):
     engine = engine or FakeEngine()
     state = SensoryState()
+    search, explore = drives(engine, state) if drives else (None, None)
     controller = FakeController(state)
     saccade = SaccadeRequest()
     telemetry = ConnectomeTelemetry()
@@ -214,7 +217,7 @@ async def _play(seconds: float, engine=None):
     ))
     engine_task = asyncio.create_task(tasks.engine_task(
         engine, FakeVision(controller), controller, state, shutdown, telemetry,
-        calibrated, FakeFeed(), saccade,
+        calibrated, FakeFeed(), saccade, search=search, explore=explore,
     ))
     view_ready = asyncio.Event()
     view_ready.set()
@@ -238,9 +241,9 @@ async def _play(seconds: float, engine=None):
     return controller, telemetry, gaze
 
 
-def _run(seconds, engine=None):
+def _run(seconds, engine=None, drives=None):
     with patch.object(calibration, 'countdown_to_the_night', new=_office_is_up),          patch.object(calibration, 'game_in_front', return_value=0):
-        return asyncio.run(_play(seconds, engine))
+        return asyncio.run(_play(seconds, engine, drives))
 
 
 def test_no_light_check_runs_while_the_tablet_is_up():
@@ -301,6 +304,21 @@ def test_no_second_look_is_requested_while_one_is_running():
     on_calls = [c for c in lights if c.endswith('_on')]
     off_calls = [c for c in lights if c.endswith('_off')]
     assert abs(len(on_calls) - len(off_calls)) <= 1
+
+
+def _rule_drives(engine, state):
+    rule = brains.BrainProfile('rule', 'rule', look_interval_sec=1.0, raise_interval_sec=1.0)
+    return brains.search_drive(rule, engine.sensory_span), brains.explore_drive(rule, state)
+
+
+def test_the_rule_brain_looks_and_raises_the_tablet_on_its_schedule_inside_the_real_loop():
+    controller, telemetry, gaze = _run(25.0, RuleBrain(), _rule_drives)
+
+    assert telemetry.saccade_reasons['schedule'] > 0
+    assert telemetry.stats['camera_pulls'] > 0
+    assert gaze, 'the light went on but the eye was never opened'
+    offenders = [name for name, up in controller.tablet if up and 'light' in name]
+    assert not offenders, f'the rule reached for the lights with the tablet up: {offenders}'
 
 
 if __name__ == '__main__':

@@ -61,7 +61,18 @@ constraint of this change.
 The logger name of each message changed with its module. The log format does not
 print it, so nothing visible changed.
 
+### Amendment, 2026-11-05: the brain a night runs is chosen by name
+
+Experiment 17 compared the FlyWire brain with shuffled copies only on a replayed night, because a live night could not run anything but `ConnectomeEngine`. The scripts built their controls by hand and the night built its engine, its ring memory and its two accumulators directly, so a control could not reach the game and the constants measured on FlyWire went with every brain.
+
+[`flynaf/brains.py`](../../src/flynaf/brains.py) now resolves a brain by name into a `BrainProfile`, and `main.py` builds everything that depends on the brain from it. `FlyWire`, `unwired`, `inhibitors cut`, `eyes swapped` and `shuffle <seed>` are built in. A `matched <seed>` shuffle carries its own weight scale and ring constants, written by `flynaf.scripts.calibrate_brains`, and `rule` stands for a player with no connectome, written by `flynaf.scripts.measure_fly_tempo`. Both live in [`flynaf/brain_profiles.json`](../../src/flynaf/brain_profiles.json) with the measurement that produced them. `run.py --brain NAME` plays a night with any of them, and `flynaf.scripts.run_nights` plays many in a balanced random order.
+
+`ConnectomeEngine` and the new `RuleBrain` in `night/rule_brain.py` share the readout indices through `NamedPopulations` in `night/neurons.py`, so the loops read both the same way. The rule fires the Giant Fiber of a side while that side's hallway is over the threshold and the tablet is down, DNp04 on a loom and DNp09 on a figure the tablet shows, and nothing else. Where the fly's choices come from its own fluctuations, the rule uses `ScheduledSearch` and `ScheduledExplore` in `scheduled_drive.py`, which look or raise the tablet at random, at the rate the FlyWire brain did per second it was free to, and keep the guard, the evidence and the refractory periods of the accumulators they replace. Live, the rule takes as long per frame as the fly took on the recorded nights.
+
+`engine_task` takes the two accumulators as arguments, and the brain view stays off for the rule, which has no neurons to draw. The trace header and the session report name the brain.
+
 | Version | Description | Author(s) | Date | Reviewer(s) | Review Date |
 |---|---|---|---|---|---|
 | 1.0 | Recorded the split of main into the night package | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-09-30 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-09-30 |
 | 1.1 | Updated the monitor row after the office reference was retired | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-01 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-01 |
+| 1.2 | Let a night run any brain by name, calibrated shuffles and a rule with no connectome included | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 |
