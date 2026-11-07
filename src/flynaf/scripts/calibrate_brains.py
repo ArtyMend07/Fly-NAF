@@ -79,14 +79,18 @@ def calibrate_flywire(args) -> dict:
             'ring_in_config': {name: getattr(config.MEMORY_DYNAMICS, name) for name in brains.RING_FIELDS}}
 
 
+def calibrated_name(kind: str, seed: int) -> str:
+    return f'matched {seed}' if kind == 'shuffle' else f'matched {kind} {seed}'
+
+
 def calibrate_shuffle(seed: int, reference: dict, args) -> dict:
     started = time.perf_counter()
-    print(f'shuffle {seed}', flush=True)
-    engine = brains.build_engine(brains.profile(f'shuffle {seed}'), args.device)
+    print(f'{args.kind} {seed}', flush=True)
+    engine = brains.build_engine(brains.profile(f'{args.kind} {seed}'), args.device)
     matched = match_activity(engine, reference['activity'], args.activity_frames)
     ring = ring_constants(engine, args.rest_frames, args.trials)
     entry = {
-        'name': f'matched {seed}', 'wiring': 'shuffled', 'seed': seed,
+        'name': calibrated_name(args.kind, seed), 'wiring': brains.SHUFFLES[args.kind], 'seed': seed,
         'weight_scale': matched['chosen']['weight_scale'],
         **{name: ring[name] for name in brains.RING_FIELDS},
         'calibration': {
@@ -95,7 +99,7 @@ def calibrate_shuffle(seed: int, reference: dict, args) -> dict:
             **matched, 'ring': ring, 'seconds': round(time.perf_counter() - started),
         },
     }
-    print(f'matched {seed}: scale {entry["weight_scale"]:.4f}, ratio {matched["chosen"]["ratio"]:.2f}, '
+    print(f'{entry["name"]}: scale {entry["weight_scale"]:.4f}, ratio {matched["chosen"]["ratio"]:.2f}, '
           f'within the band: {matched["within_band"]}', flush=True)
     return entry
 
@@ -106,6 +110,9 @@ def main() -> int:
                     'brings its resting activity to the FlyWire level, and ring constants measured on it.',
     )
     parser.add_argument('--seeds', type=int, nargs='+', default=[0, 1, 2, 3, 4])
+    parser.add_argument('--kind', choices=tuple(brains.SHUFFLES), default='shuffle',
+                        help='shuffle sends every connection to a random target, interior keeps the '
+                             'connections out of the input neurons and into the readouts')
     parser.add_argument('--activity-frames', type=int, default=300)
     parser.add_argument('--reference-runs', type=int, default=3)
     parser.add_argument('--rest-frames', type=int, default=800)

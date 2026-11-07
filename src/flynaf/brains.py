@@ -6,17 +6,18 @@ import re
 
 from flynaf import config
 from flynaf.controls import eyes_swapped, inhibitors_cut, unwired
-from flynaf.neural.rewiring import scaled, shuffled_targets
+from flynaf.neural.rewiring import scaled, shuffled_interior_targets, shuffled_targets
 from flynaf.scheduled_drive import ScheduledExplore, ScheduledSearch
 from flynaf.search_drive import ExploreDrive, SearchDrive
 
 PROFILES_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'brain_profiles.json')
 FLYWIRE = 'FlyWire'
 RULE = 'rule'
-WIRINGS = ('flywire', 'shuffled', 'unwired', 'inhibitors_cut', 'eyes_swapped', 'rule')
+WIRINGS = ('flywire', 'shuffled', 'shuffled_interior', 'unwired', 'inhibitors_cut', 'eyes_swapped', 'rule')
+SHUFFLES = {'shuffle': 'shuffled', 'interior': 'shuffled_interior'}
 CONNECTOMES = tuple(wiring for wiring in WIRINGS if wiring != 'rule')
 RING_FIELDS = ('ring_resting_left', 'ring_resting_right', 'ring_sighting_left', 'ring_sighting_right')
-_UNCALIBRATED_SHUFFLE = re.compile(r'shuffle (\d+)$')
+_UNCALIBRATED_SHUFFLE = re.compile(r'(shuffle|interior) (\d+)$')
 
 
 @dataclasses.dataclass(frozen=True)
@@ -36,7 +37,7 @@ class BrainProfile:
     def __post_init__(self):
         if self.wiring not in WIRINGS:
             raise ValueError(f'{self.name}: unknown wiring {self.wiring!r}, expected one of {WIRINGS}')
-        if self.wiring == 'shuffled' and self.seed is None:
+        if self.wiring in SHUFFLES.values() and self.seed is None:
             raise ValueError(f'{self.name}: a shuffled brain needs a seed')
         if self.weight_scale <= 0.0:
             raise ValueError(f'{self.name}: the weight scale has to be positive, got {self.weight_scale}')
@@ -74,11 +75,11 @@ def profile(name: str, path: str = PROFILES_PATH) -> BrainProfile:
         return BUILT_IN[name]
     uncalibrated = _UNCALIBRATED_SHUFFLE.match(name)
     if uncalibrated:
-        return BrainProfile(name, 'shuffled', seed=int(uncalibrated.group(1)))
+        return BrainProfile(name, SHUFFLES[uncalibrated.group(1)], seed=int(uncalibrated.group(2)))
     stored = stored_profiles(path)
     if name in stored:
         return stored[name]
-    known = sorted([*BUILT_IN, 'shuffle <seed>', *stored])
+    known = sorted([*BUILT_IN, 'shuffle <seed>', 'interior <seed>', *stored])
     raise ValueError(f'no brain called {name!r}. Known: {", ".join(known)}. '
                      f'Calibrated brains are written to {path} by flynaf.scripts.calibrate_brains '
                      f'and flynaf.scripts.measure_fly_tempo.')
@@ -97,6 +98,10 @@ def store_profile(entry: dict, path: str = PROFILES_PATH):
 def rewiring_for(brain: BrainProfile):
     if brain.wiring == 'shuffled':
         return lambda weights, _neurons: scaled(shuffled_targets(weights, brain.seed), brain.weight_scale)
+    if brain.wiring == 'shuffled_interior':
+        return lambda weights, neurons: scaled(
+            shuffled_interior_targets(weights, brain.seed, *boundary(neurons)), brain.weight_scale,
+        )
     if brain.wiring == 'unwired':
         return unwired
     if brain.wiring == 'inhibitors_cut':
@@ -104,6 +109,12 @@ def rewiring_for(brain: BrainProfile):
     if not math.isclose(brain.weight_scale, 1.0):
         return lambda weights, _neurons: scaled(weights, brain.weight_scale)
     return None
+
+
+def boundary(neurons) -> tuple:
+    inputs = {index for indices in neurons.inputs.values() for index in indices}
+    readouts = {index for indices in neurons.outputs.values() for index in indices}
+    return sorted(inputs), sorted(readouts)
 
 
 def build_engine(brain: BrainProfile, device: str = 'cpu', paced: bool = False):

@@ -5,6 +5,7 @@ import torch
 
 from flynaf import brains, config
 from flynaf.neural.rewiring import scaled
+from flynaf.night.neurons import NeuronMap
 from flynaf.scheduled_drive import ScheduledExplore, ScheduledSearch
 from flynaf.search_drive import ExploreDrive, SearchDrive
 
@@ -96,3 +97,17 @@ def test_the_rule_brain_is_built_without_the_connectome():
 
     assert engine.synapses is None
     assert not brains.BrainProfile('rule', 'rule').is_connectome
+
+
+def test_an_interior_shuffle_is_named_by_its_seed():
+    brain = brains.profile('interior 3')
+
+    assert (brain.wiring, brain.seed) == ('shuffled_interior', 3)
+    assert brains.rewiring_for(brain) is not None
+
+
+def test_the_boundary_holds_every_input_and_every_readout_neuron():
+    neurons = NeuronMap(inputs={'eye_left': [3, 1], 'inhibitors_left': [7]},
+                        outputs={'giant_fiber_left': [9], 'explore': [9, 12]})
+
+    assert brains.boundary(neurons) == ([1, 3, 7], [9, 12])
