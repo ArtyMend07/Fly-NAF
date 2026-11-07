@@ -92,3 +92,7 @@ class ConnectomeEngine(NamedPopulations):
     @property
     def synapses(self):
         return self._adapter.weights
+
+    def rebuild(self, weights):
+        self._adapter.weights = weights
+        self._adapter.initialize_model(exc_indices=self.neurons.stimulus_indices())
