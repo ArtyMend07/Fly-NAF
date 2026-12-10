@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 
 from flynaf import config
-from flynaf.env import anchor, tablet_map
+from flynaf.env import anchor, door_button, tablet_map
 
 
 def to_design(frame: np.ndarray) -> np.ndarray:
@@ -27,18 +27,8 @@ def usage_bars(frame: np.ndarray, params=None) -> int:
     return lit
 
 
-def door_closed(frame: np.ndarray, side: str, params=None) -> bool | None:
-    params = params or config.NIGHT_AUDIT
-    motor = config.MOTOR_CALIBRATION
-    x = getattr(motor, f'{side}_door_button_x')
-    y = getattr(motor, f'{side}_door_button_y')
-    half = params.button_half_size
-    _blue, green, red = frame[y - half:y + half, x - half:x + half].reshape(-1, 3).mean(axis=0)
-    if green > red + params.button_colour_margin:
-        return True
-    if red > green + params.button_colour_margin:
-        return False
-    return None
+def door_closed(frame: np.ndarray, side: str) -> bool | None:
+    return door_button.reads_closed(door_button.patch_around(frame, side))
 
 
 def light_on(frame: np.ndarray, side: str) -> bool:

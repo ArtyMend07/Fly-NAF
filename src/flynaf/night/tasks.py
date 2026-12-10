@@ -7,7 +7,7 @@ from flynaf.env.input_controller import FNAFController
 from flynaf.env.night_end import STATIC
 from flynaf.env.vision import FNAFVision
 from flynaf.night.calibration import calibrate
-from flynaf.night.doors import DoorControl
+from flynaf.night.doors import DoorControl, door_matches_belief
 from flynaf.night.engine import ConnectomeEngine
 from flynaf.night.hallway import FULL_FIELD_LOOM, ThresholdEye, without_side
 from flynaf.night.lights import set_light
@@ -118,6 +118,7 @@ async def saccade_task(
         lit = await set_light(vision, controller, side, True)
         if not lit:
             _log.warning('the %s light would not come on, the hallway is read in the dark', side)
+        await door_matches_belief(vision, controller, state, telemetry, side, clock.now())
         await asyncio.sleep(config.FORAGING_PARAMS.light_activation_settle_sec)
 
         contrast, frames, driven, fired = await observe_hallway(engine, vision, state, side)

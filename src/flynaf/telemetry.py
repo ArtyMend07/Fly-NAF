@@ -39,6 +39,7 @@ class ConnectomeTelemetry:
         self.looking_frames = 0
         self.monitor_stuck = 0
         self.tablet_found_up = 0
+        self.doors_found_wrong = 0
         self.raises_missed = 0
         self.saccade_gaps = []
         self._last_saccade_at = None
@@ -151,6 +152,15 @@ class ConnectomeTelemetry:
             f"[{t:>6.1f}s] The camera map was on screen while the fly believed the tablet was down. Putting it away."
         )
 
+    def record_door_found_wrong(self, side: str, believed_closed: bool):
+        t = clock.now() - self.start_time
+        self.doors_found_wrong += 1
+        believed, seen = ('closed', 'open') if believed_closed else ('open', 'closed')
+        self.events.append(
+            f"[{t:>6.1f}s] The {side} door was {seen} on screen while the fly believed it {believed}. "
+            f"Pressing the button again."
+        )
+
     def record_raise_missed(self):
         t = clock.now() - self.start_time
         self.raises_missed += 1
@@ -233,6 +243,7 @@ class ConnectomeTelemetry:
                 f.write(f"Monitor Lowered By         : {by['drive']} drive faded, {by['search']} hallway won, {by['cap']} power cap, {by['escape']} looming escape\n")
             f.write(f"Tablet Gestures Missed     : {self.raises_missed} raises, {self.monitor_stuck} lowerings retried\n")
             f.write(f"Tablet Found Up Unasked    : {self.tablet_found_up}\n")
+            f.write(f"Doors Found Wrong On Screen: {self.doors_found_wrong}\n")
             f.write(f"Left Light Checks         : {self.stats['left_light_saccades']}\n")
             f.write(f"Right Light Checks         : {self.stats['right_light_saccades']}\n\n")
 

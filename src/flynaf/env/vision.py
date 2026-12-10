@@ -15,6 +15,7 @@ from flynaf.env import (
     anchor,
     capture,
     desktop,
+    door_button,
     hallway_bank,
     reference_store,
     tablet_map,
@@ -231,22 +232,32 @@ class FNAFVision:
                 buf.clear()
             self._map_buttons.clear()
 
-    def light_on(self, side: str) -> bool | None:
+    def _button_patch(self, x: int, y: int, half: int):
         if not anchor.anchored():
             return None
-        motor = config.MOTOR_CALIBRATION
-        x, y = getattr(motor, f'{side}_light_button_x'), getattr(motor, f'{side}_light_button_y')
-        half = config.VISION_DYNAMICS.light_button_half_size
         left, top = anchor.point(x - half, y - half)
         right, bottom = anchor.point(x + half, y + half)
         try:
             with mss.MSS() as screen:
-                patch = np.array(screen.grab({'left': left, 'top': top,
-                                              'width': max(1, right - left), 'height': max(1, bottom - top)}))
+                return np.array(screen.grab({'left': left, 'top': top,
+                                             'width': max(1, right - left), 'height': max(1, bottom - top)}))
         except ScreenShotError:
+            return None
+
+    def light_on(self, side: str) -> bool | None:
+        motor = config.MOTOR_CALIBRATION
+        patch = self._button_patch(getattr(motor, f'{side}_light_button_x'), getattr(motor, f'{side}_light_button_y'),
+                                   config.VISION_DYNAMICS.light_button_half_size)
+        if patch is None:
             return None
         gray = cv2.cvtColor(patch, cv2.COLOR_BGRA2GRAY)
         return float(gray.mean()) > config.VISION_DYNAMICS.light_button_lit_level
+
+    def door_closed(self, side: str) -> bool | None:
+        motor = config.MOTOR_CALIBRATION
+        patch = self._button_patch(getattr(motor, f'{side}_door_button_x'), getattr(motor, f'{side}_door_button_y'),
+                                   config.VISION_DYNAMICS.door_button_half_size)
+        return None if patch is None else door_button.reads_closed(patch)
 
     def map_buttons(self) -> list:
         with self._buf_lock:

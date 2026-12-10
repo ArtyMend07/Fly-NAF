@@ -153,6 +153,9 @@ class FakeVision:
     def light_on(self, side):
         return None
 
+    def door_closed(self, side):
+        return None
+
     def get_left_sensory_rate(self, door_closed=False):
         return 0.0
 
