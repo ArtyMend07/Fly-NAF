@@ -80,6 +80,8 @@ class VisionDynamics:
     reference_sweep_sec: float = 4.0
     bank_tolerance_mse: float = 5.0
     light_button_half_size: int = 10
+    door_button_half_size: int = 8
+    door_button_colour_margin: float = 40.0
     light_button_lit_level: float = 140.0
     light_check_interval_sec: float = 0.08
 
@@ -174,8 +176,6 @@ class NightAudit:
     usage_bar_flatness: float = 40.0
     usage_bar_lit_level: int = 180
     usage_bar_blue_ceiling: int = 90
-    button_half_size: int = 8
-    button_colour_margin: int = 40
     full_battery_percent: float = 100.0
     percent_per_bar_second: float = 0.1
     night_drain_percent: float = 0.1

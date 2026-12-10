@@ -1,12 +1,30 @@
 import logging
 
 from flynaf import config
+from flynaf.night.lights import keeps_disagreeing
 from flynaf.night.memory import DefensiveState
+from flynaf.night.motor import await_motor
 from flynaf.night.state import MotorRefrac, SensoryState
 
 _log = logging.getLogger(__name__)
 
 SIDES = ('left', 'right')
+
+
+async def door_matches_belief(vision, controller, state: SensoryState, telemetry, side: str, now: float) -> bool:
+    believed = state.door_closed[side]
+    if now < state.blind_until[side]:
+        return True
+    if not await keeps_disagreeing(lambda: vision.door_closed(side), believed):
+        return True
+    if state.door_closed[side] != believed:
+        return True
+    _log.warning('the %s door button reads %s on screen while the fly believes it %s, pressing it again',
+                 side, 'open' if believed else 'closed', 'closed' if believed else 'open')
+    telemetry.record_door_found_wrong(side, believed)
+    await await_motor(getattr(controller, f'press_{side}_door')(believed))
+    state.blind_until[side] = max(state.blind_until[side], now + config.DOOR_DYNAMICS.motion_settle_sec)
+    return False
 
 
 class DoorControl:
