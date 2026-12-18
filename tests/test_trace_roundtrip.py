@@ -1,7 +1,8 @@
+import dataclasses
 import os
 import tempfile
 
-from flynaf import recorder, replay
+from flynaf import config, recorder, replay, tuning
 from flynaf.night.state import SensoryState
 
 
@@ -37,6 +38,16 @@ def test_a_written_trace_reads_back_with_its_header_and_frames():
         assert frames[0]['left_rate'] == 1.0
         assert frames[0]['gf_left'] is True
         assert len(events) == 1
+
+
+def test_the_header_keeps_every_tuned_value_the_night_ran_with(monkeypatch, tmp_path):
+    monkeypatch.setattr(config, 'HALLWAY_VISION', dataclasses.replace(config.HALLWAY_VISION, looming=1))
+    path = str(tmp_path / 'trace.jsonl')
+    recorder.SessionRecorder(path=path).close()
+
+    header, _, _ = recorder.load_trace(path)
+    assert set(header['settings']) >= {knob.name for knob in tuning.KNOBS}
+    assert header['settings']['looming_eye'] == 1
 
 
 def test_the_tablet_drive_survives_the_trace_and_reaches_replay():

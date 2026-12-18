@@ -6,7 +6,7 @@ import os
 import threading
 from datetime import datetime
 
-from flynaf import config
+from flynaf import config, tuning
 
 _log = logging.getLogger(__name__)
 
@@ -30,16 +30,11 @@ def latest_trace(folder: str = TRACES_FOLDER) -> str | None:
 
 def _settings() -> dict:
     simulation = config.SIMULATION_PARAMS
-    foraging = config.FORAGING_PARAMS
-    search = config.SEARCH_DYNAMICS
+    tuned = {knob.name: getattr(getattr(config, knob.singleton), knob.field) for knob in tuning.KNOBS}
     return {
-        'arousal_multiplier': simulation.arousal_multiplier,
         'base_sensory_rate_hz': simulation.base_sensory_rate_hz,
         'steps_per_frame': simulation.steps_per_frame,
-        'target_fps': simulation.target_fps,
-        'subliminal_noise_hz': foraging.subliminal_noise_hz,
-        'mse_threshold': foraging.mse_threshold,
-        'starvation_sec': search.starvation_sec,
+        **tuned,
     }
 
 

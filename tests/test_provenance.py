@@ -25,6 +25,12 @@ def test_a_stamp_names_the_source_the_arguments_the_inputs_and_the_settings(tmp_
         config.SIMULATION_PARAMS.arousal_multiplier
 
 
+def test_a_stamp_names_how_the_hallway_eye_reads():
+    stamp = provenance.stamp({})
+
+    assert stamp['settings']['HALLWAY_VISION']['looming'] == config.HALLWAY_VISION.looming
+
+
 def test_a_path_inside_the_project_is_recorded_relative_to_it():
     inside = os.path.join(config.PROJECT_ROOT, 'docs', 'experiments', 'data', 'x.json')
 

@@ -34,7 +34,7 @@ def outcome(trace_path: str) -> dict:
     header, frames, events = recorder.load_trace(trace_path)
     endings = [event for event in events if event.get('label') == NIGHT_OVER]
     played = {'trace': os.path.basename(trace_path), 'brain': (header.get('brain') or {}).get('name'),
-              'frames': len(frames)}
+              'frames': len(frames), 'settings': header.get('settings')}
     if not frames or not endings:
         return {**played, 'status': 'incomplete', 'won': None, 'survived_sec': None}
     survived = endings[0]['t'] - frames[0]['t']
