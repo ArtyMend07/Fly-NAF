@@ -40,6 +40,22 @@ The session reports give the looks and raises per minute of every arm. The rule'
 
 A night that ends without a power meter leaving the screen, runs past 25 minutes, opens the wrong brain or never opens the game is played again once, in the same place in the order. If the second try fails too, it is recorded and left out, and the report says how many each brain lost. A night is not left out for how it went.
 
+### What Changed Before The First Counted Night
+
+This note was committed on 7 November in a45a715, and the nights started on 18 December. Three changes to the night reached the code in between, and all five brains play them alike. Arousal raises the gain of what the neurons report to the search drive (80a5d80). A door button the screen shows the other way round from what the fly believes is pressed again (1e0b414). The starvation guard waits a fixed thirty seconds however alert the fly is (38ccc96, [ADR 0012](../adr/0012-the-search-drive-decides-where-to-look.md)). Every line of `22-nights.jsonl` names the commit it was played on and whether the code had uncommitted changes.
+
+The first pilot, on commit 7930f52, opened night 3 for each brain it reached, which a screenshot of the office confirmed, and it was stopped during the fifth night to change two things. Its four nights are kept in [`22-pilot-first-try.jsonl`](data/22-pilot-first-try.jsonl) and count for nothing. The FlyWire one ended after 66 seconds without a single raise of the tablet, and the trace could not say who came in. Across the 39 earlier FlyWire traces the first raise came within 3 to 20 seconds on most nights and after 60 and 80 seconds on two, so that night sat at the end of what the brain had already done rather than pointing to a fault.
+
+The first change is that the game window is saved during every night, about two and a half frames a second on the clock of the trace, so a death can be audited afterwards with `audit_night.py`. It takes about 160 MB a night and costs every brain the same. A screen recorder would give a smoother video, but its frames would not share the trace's clock, and lining up what was on screen with the frame the brain decided on is what an audit needs.
+
+The second is that every night now records the settings it was played with. `tuning.toml` is kept out of the repository, and the nights here are played with `looming_eye = 1`, the hallway eye of [experiment 20](20-what-the-eye-was-shown.md), as the live nights since November were. The trace header now holds every tunable value and each line of `22-nights.jsonl` repeats them (86bfbb7). The file used is kept as [`22-tuning.toml`](data/22-tuning.toml).
+
+The pilot was then played again, one night per brain, with the command below, and the counted nights add `--frames` to the one above.
+
+```bash
+uv run python -m flynaf.scripts.run_nights --brains FlyWire "matched 0" "matched 1" "matched 2" rule --nights-per-brain 1 --night 3 --seed 1 --frames --results docs/experiments/data/22-pilot.jsonl
+```
+
 ### Where This Can Still Go Wrong
 
 - The panel draws the four connectome brains and not the rule, which has nothing to draw, so the machine carries a little more load on their nights.
@@ -49,3 +65,4 @@ A night that ends without a power meter leaving the screen, runs past 25 minutes
 | Version | Description | Author(s) | Date | Reviewer(s) | Review Date |
 |---|---|---|---|---|---|
 | 1.0 | Fixed the arms, the night, the order, the measures, the analysis and the exclusions of a hundred live nights before playing any | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 |
+| 1.1 | Recorded the code changes since the registration, the first pilot, and the two changes made before the first counted night, the saved game frames and the settings of every night | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-18 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-18 |
