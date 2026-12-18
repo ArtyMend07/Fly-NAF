@@ -18,6 +18,16 @@ def read_screen(frame: np.ndarray) -> tuple:
     return usage_bars(design) > 0, float(gray.mean())
 
 
+def shows_the_clock(frame: np.ndarray, params=None) -> bool:
+    params = params or config.NIGHT_END
+    gray = cv2.cvtColor(to_design(frame), cv2.COLOR_BGR2GRAY)
+    top, bottom = params.clock_text_rows
+    left, right = params.clock_text_columns
+    dark = (gray < params.clock_dark_level).mean()
+    text = (gray[top:bottom, left:right] >= params.clock_text_level).mean()
+    return bool(dark >= params.clock_dark_share and text >= params.clock_text_share)
+
+
 class NightEnd:
     def __init__(self, params=None):
         self._p = params or config.NIGHT_END

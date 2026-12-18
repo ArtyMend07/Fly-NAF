@@ -8,9 +8,11 @@ import sys
 import time
 from datetime import datetime
 
+import cv2
+
 from flynaf import brains, config, launcher, provenance, recorder
-from flynaf.env import desktop, reference_store
-from flynaf.env.night_end import DARK
+from flynaf.env import desktop, frame_recorder, reference_store
+from flynaf.env.night_end import shows_the_clock
 from flynaf.env.overlay import find_game_window
 
 NIGHT_OVER = 'night over'
@@ -30,19 +32,49 @@ def balanced_plan(names: list, nights_per_brain: int, seed: int) -> list:
     return order
 
 
-def outcome(trace_path: str) -> dict:
+def six_am_on_screen(trace_path: str, night_over_at: float) -> bool | None:
+    folder = frame_recorder.frames_folder(trace_path)
+    if not os.path.isdir(folder):
+        return None
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(frame_recorder.FRAME_SUFFIX) or frame_recorder.frame_time(name) < night_over_at:
+            continue
+        frame = cv2.imread(os.path.join(folder, name))
+        if frame is not None and shows_the_clock(frame):
+            return True
+    return False
+
+
+def judged_win(save_advanced: bool | None, six_am: bool | None) -> bool | None:
+    evidence = [seen for seen in (save_advanced, six_am) if seen is not None]
+    return any(evidence) if evidence else None
+
+
+def outcome(trace_path: str, save_advanced: bool | None = None) -> dict:
     header, frames, events = recorder.load_trace(trace_path)
     endings = [event for event in events if event.get('label') == NIGHT_OVER]
     played = {'trace': os.path.basename(trace_path), 'brain': (header.get('brain') or {}).get('name'),
               'frames': len(frames), 'settings': header.get('settings')}
     if not frames or not endings:
         return {**played, 'status': 'incomplete', 'won': None, 'survived_sec': None}
+    six_am = six_am_on_screen(trace_path, endings[0]['t'])
     survived = endings[0]['t'] - frames[0]['t']
     hour_sec = config.NIGHT_AUDIT.night_length_sec / 6.0
     return {**played, 'status': 'complete', 'ending': endings[-1].get('detail'),
-            'won': endings[-1].get('detail') == DARK, 'survived_sec': round(survived, 1),
+            'save_advanced': save_advanced, 'six_am_on_screen': six_am,
+            'won': judged_win(save_advanced, six_am), 'survived_sec': round(survived, 1),
             'hours_survived': round(survived / hour_sec, 2),
             'engine_fps': round(len(frames) / max(frames[-1]['t'] - frames[0]['t'], 1e-6), 2)}
+
+
+def rejudged(results_path: str, traces_folder: str = recorder.TRACES_FOLDER) -> list:
+    rows = []
+    for slot, played in sorted(finished_slots(results_path).items()):
+        trace = os.path.join(traces_folder, played['trace'])
+        if os.path.isfile(trace):
+            fresh = outcome(trace, played.get('save_advanced'))
+            rows.append({**played, **fresh, 'slot': slot, 'rejudged': True})
+    return rows
 
 
 def finished_slots(results_path: str) -> dict:
@@ -99,8 +131,10 @@ def play_one_night(slot: int, name: str, args) -> dict:
         process.terminate()
         exit_code = 'timeout'
     closed = close_the_game()
+    saved = launcher.saved_night()
+    save_advanced = None if saved is None else saved > args.night
     trace = newest_trace_since(started)
-    played = outcome(trace) if trace else {'status': 'incomplete', 'won': None, 'survived_sec': None}
+    played = outcome(trace, save_advanced) if trace else {'status': 'incomplete', 'won': None, 'survived_sec': None}
     if played.get('brain') not in (None, name):
         played['status'] = 'wrong brain'
     return {'slot': slot, 'requested_brain': name, 'night': args.night,
@@ -133,7 +167,16 @@ def main() -> int:
     parser.add_argument('--timeout', type=float, default=RUN_TIMEOUT_SEC)
     parser.add_argument('--frames', action='store_true', help='record the game window for audit_night')
     parser.add_argument('--dry-run', action='store_true', help='print the order and stop')
+    parser.add_argument('--rejudge', action='store_true',
+                        help='judge the nights already played again and append the new verdicts, then stop')
     args = parser.parse_args()
+
+    if args.rejudge:
+        rows = rejudged(args.results)
+        with open(args.results, 'a', encoding='utf-8') as handle:
+            handle.writelines(json.dumps(row) + '\n' for row in rows)
+        print(f'{len(rows)} nights judged again, {sum(bool(row["won"]) for row in rows)} won', flush=True)
+        return 0
 
     try:
         for name in args.brains:

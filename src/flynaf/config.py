@@ -106,6 +106,12 @@ class NightEnd:
     ending_watch_sec: float = 60.0
     last_look_frames: int = 20
     ending_hold_sec: float = 6.0
+    clock_dark_level: int = 15
+    clock_dark_share: float = 0.97
+    clock_text_level: int = 200
+    clock_text_share: float = 0.03
+    clock_text_rows: tuple = (250, 380)
+    clock_text_columns: tuple = (480, 800)
 
 
 @dataclass(frozen=True)

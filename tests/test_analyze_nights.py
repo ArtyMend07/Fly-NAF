@@ -55,6 +55,18 @@ def test_only_complete_nights_are_analysed(tmp_path):
     assert [row['survived_sec'] for row in played_nights(str(path))] == [300.0]
 
 
+def test_a_night_judged_again_replaces_its_first_verdict(tmp_path):
+    path = tmp_path / 'nights.jsonl'
+    rows = [{**_night('FlyWire', 532.0, False), 'slot': 4}, {**_night('rule', 450.0, False), 'slot': 5},
+            {**_night('FlyWire', 532.0, True), 'slot': 4, 'rejudged': True}]
+    path.write_text(''.join(json.dumps(row) + '\n' for row in rows), encoding='utf-8')
+
+    nights = played_nights(str(path))
+
+    assert len(nights) == 2
+    assert [night['won'] for night in nights if night['slot'] == 4] == [True]
+
+
 def test_the_analysis_refuses_to_run_without_every_arm():
     with pytest.raises(ValueError):
         analyse([_night('FlyWire', 300.0, False)], SHUFFLES, 'rule')

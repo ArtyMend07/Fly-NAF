@@ -11,7 +11,11 @@ ANALYSIS_SEED = 0
 def played_nights(results_path: str) -> list:
     with open(results_path, encoding='utf-8') as handle:
         rows = [json.loads(line) for line in handle if line.strip()]
-    return [row for row in rows if row.get('status') == 'complete']
+    latest = {}
+    for order, row in enumerate(rows):
+        if row.get('status') == 'complete':
+            latest[row.get('slot', order)] = row
+    return list(latest.values())
 
 
 def by_brain(nights: list) -> dict:
