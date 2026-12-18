@@ -56,6 +56,14 @@ The pilot was then played again, one night per brain, with the command below, an
 uv run python -m flynaf.scripts.run_nights --brains FlyWire "matched 0" "matched 1" "matched 2" rule --nights-per-brain 1 --night 3 --seed 1 --frames --results docs/experiments/data/22-pilot.jsonl
 ```
 
+### How A Win Is Judged, Corrected After Sixteen Nights
+
+I stopped the runs on 18 December after sixteen counted nights and looked at the frames of the fifth one, a FlyWire night recorded as lost. The power ran out about ten seconds before six, the screen went from 5 AM to 6 AM, and the game opened the card of the fourth night (frames 559 to 579 of `logs/frames/20261218_175256`, kept on this machine and out of the repository). The fly had won. `NightEndWatch` had read the white flash the game shows between the 6 AM screen and the next night as a jumpscare, so the rule written above, won when the night ended in the dark without a jumpscare, could never count a night that ran out of power just before six.
+
+A win is now read from two things that cannot come from a death. One is the save, read once the game is closed, since the game moves `level` to the next night after a win, which is how the night 3 won on 21 October was followed by night 4. The other is the saved frames after the power meter left the screen, where the 6 AM screen and the card of the next night are white text centred on a black screen, which `shows_the_clock` in [`night_end.py`](../../src/flynaf/env/night_end.py) looks for. A night counts as won when either shows it. The card that opens every night comes before the power meter appears, so it is never read as 6 AM.
+
+The sixteen nights already played were judged again from their frames with `run_nights --rejudge`, which appends each new verdict to `22-nights.jsonl` beside the first one, and `analyze_nights.py` keeps the latest verdict of each slot. Only the fifth night changed, and none of the five pilot nights did. The survival time was never affected, since it is measured to the moment the power meter left the screen, and the rule changed the same way for every brain, before the analysis was run on any of them.
+
 ### Where This Can Still Go Wrong
 
 - The panel draws the four connectome brains and not the rule, which has nothing to draw, so the machine carries a little more load on their nights.
@@ -66,3 +74,4 @@ uv run python -m flynaf.scripts.run_nights --brains FlyWire "matched 0" "matched
 |---|---|---|---|---|---|
 | 1.0 | Fixed the arms, the night, the order, the measures, the analysis and the exclusions of a hundred live nights before playing any | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 |
 | 1.1 | Recorded the code changes since the registration, the first pilot, and the two changes made before the first counted night, the saved game frames and the settings of every night | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-18 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-18 |
+| 1.2 | Corrected how a win is judged after a won night was recorded as lost, and judged the sixteen nights already played again | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-18 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-18 |
