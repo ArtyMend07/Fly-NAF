@@ -64,6 +64,22 @@ A win is now read from two things that cannot come from a death. One is the save
 
 The sixteen nights already played were judged again from their frames with `run_nights --rejudge`, which appends each new verdict to `22-nights.jsonl` beside the first one, and `analyze_nights.py` keeps the latest verdict of each slot. Only the fifth night changed, and none of the five pilot nights did. The survival time was never affected, since it is measured to the moment the power meter left the screen, and the rule changed the same way for every brain, before the analysis was run on any of them.
 
+### Halfway, After Fifty-Two Nights
+
+This is a progress note, not the result. The analysis above is run once, when all hundred nights are in, and nothing here changes the order, the measures or the rule for stopping. The runs of 18 December stopped by themselves overnight after 52 slots, 0 to 51. The first sixteen were played on df6c870 and the rest on 2d8b8de, whose only change to a night is how a win is read. All 52 lines record `uncommitted_changes: false`.
+
+| Brain | Nights | Mean survival | Range | Won |
+|---|---|---|---|---|
+| FlyWire | 10 | 379 s | 111 to 537 s | 3 |
+| rule | 11 | 376 s | 145 to 487 s | 0 |
+| matched 0 | 10 | 301 s | 295 to 308 s | 0 |
+| matched 1 | 11 | 268 s | 52 to 388 s | 0 |
+| matched 2 | 10 | 301 s | 292 to 316 s | 0 |
+
+The three wins are slots 4, 38 and 42, all FlyWire. Slot 4 is the night of the section above, and the save and the frames both show 6 AM for slots 38 and 42. Run on these 52 nights, `analyze_nights.py` reads both comparisons as no different. Against the pooled shuffles FlyWire survived 90 s longer on average (interval −16 to 186 s) and won 0.3 more of its nights (interval 0.0 to 0.6). Against the rule the survival differs by 3 s (interval −118 to 120 s) and the wins by the same 0.3. That run is kept out of `22-analysis.json`, which stays for the full hundred.
+
+Two things showed up that the registration did not ask about, and I write them down so they cannot be presented later as if they had been planned. If the three wins had fallen at random among the 52 nights, the chance that all three land on FlyWire's ten is C(10,3)/C(52,3), about 0.5 percent. That is a test chosen after seeing the data. FlyWire's nights also split in two, three ending between 111 and 225 s and the other seven between 355 and 537 s. A win caps the survival at the length of the night, so the mean survival is a weak measure for a brain that either reaches six or dies early. The other thing is that matched 0 and matched 2 die within a few seconds of 300 s on almost every night, with a spread of 4 and 7 s, which looks like the power running out at a fixed pace while the fly does little. I have not looked at their traces yet.
+
 ### Where This Can Still Go Wrong
 
 - The panel draws the four connectome brains and not the rule, which has nothing to draw, so the machine carries a little more load on their nights.
@@ -75,3 +91,4 @@ The sixteen nights already played were judged again from their frames with `run_
 | 1.0 | Fixed the arms, the night, the order, the measures, the analysis and the exclusions of a hundred live nights before playing any | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 |
 | 1.1 | Recorded the code changes since the registration, the first pilot, and the two changes made before the first counted night, the saved game frames and the settings of every night | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-18 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-18 |
 | 1.2 | Corrected how a win is judged after a won night was recorded as lost, and judged the sixteen nights already played again | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-18 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-18 |
+| 1.3 | Recorded the first 52 nights as a progress note, with the three wins and what the registered analysis reads so far | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-19 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-19 |
