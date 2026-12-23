@@ -12,7 +12,7 @@ from flynaf.env.night_end import DARK, STATIC, NightEnd, read_screen, shows_the_
 from flynaf.night import tasks
 from flynaf.night.hallway import FULL_FIELD_LOOM
 from flynaf.night.state import SensoryState
-from flynaf.telemetry import ConnectomeTelemetry
+from flynaf.recording.telemetry import ConnectomeTelemetry
 
 OFFICE, STATIC_GREY = 13.0, 40.0
 

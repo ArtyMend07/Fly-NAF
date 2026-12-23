@@ -1,8 +1,8 @@
 import pytest
 
+from flynaf.night.search_drive import SearchDrive
 from flynaf.night.tablet.watch import FinishedView
 from flynaf.night.tasks import habituate_to_an_empty_view
-from flynaf.search_drive import SearchDrive
 
 DT = 0.1
 SPAN = 100

@@ -4,11 +4,12 @@ import os
 import statistics
 from collections import Counter
 
-from flynaf import config, nights, overrides, provenance, recorder
+from flynaf import config, overrides, provenance
 from flynaf.night.memory import quickened
-from flynaf.replay import frames_until
+from flynaf.night.search_drive import SearchDrive
+from flynaf.recording import nights, recorder
+from flynaf.replay.playback import frames_until
 from flynaf.scripts.measure_fly_tempo import shortest_look_sec
-from flynaf.search_drive import SearchDrive
 
 SIDES = ('left', 'right')
 SENSORY_SPAN = 100

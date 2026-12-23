@@ -2,8 +2,10 @@ import dataclasses
 import os
 import tempfile
 
-from flynaf import config, recorder, replay, tuning
+from flynaf import config, tuning
 from flynaf.night.state import SensoryState
+from flynaf.recording import recorder
+from flynaf.replay import playback
 
 
 def FakeState(left, right, inhib, **tablet):
@@ -63,7 +65,7 @@ def test_the_tablet_drive_survives_the_trace_and_reaches_replay():
         _header, frames, _events = recorder.load_trace(path)
         assert frames[0]['tablet_camera'] == '2A'
         assert frames[0]['escape_left'] is True
-        recorded = replay.FrameInput(frames[0])
+        recorded = playback.FrameInput(frames[0])
         assert recorded.tablet_drive == {'loom_size_left': 0.4, 'loom_speed_left': 0.9}
         assert 'memory_drive' not in frames[0]
 
@@ -77,13 +79,13 @@ def test_the_hallway_drive_survives_the_trace_and_reaches_replay():
         trace.close()
 
         _header, frames, _events = recorder.load_trace(path)
-        recorded = replay.FrameInput(frames[0])
+        recorded = playback.FrameInput(frames[0])
         assert recorded.hallway_drive == {'loom_size_left': 0.4, 'loom_speed_left': 0.73}
-        assert replay.FrameInput({}).hallway_drive == {}
+        assert playback.FrameInput({}).hallway_drive == {}
 
 
 def test_an_older_trace_keeps_its_memory_drive_for_the_page():
-    recorded = replay.FrameInput({'kind': 'frame', 'memory_drive': {'loom_size_right': 0.25}})
+    recorded = playback.FrameInput({'kind': 'frame', 'memory_drive': {'loom_size_right': 0.25}})
     assert recorded.memory_drive == {'loom_size_right': 0.25}
 
 
@@ -98,12 +100,12 @@ def test_a_disabled_recorder_writes_nothing():
 
 def test_latency_counts_driven_frames_until_the_fiber_answers():
     driven = [(False, False), (True, False), (True, False), (True, True), (True, True)]
-    assert replay._reflex_latencies(driven) == [3]
+    assert playback._reflex_latencies(driven) == [3]
 
 
 def test_a_threat_that_is_never_answered_contributes_no_latency():
     driven = [(True, False)] * 12
-    assert replay._reflex_latencies(driven) == []
+    assert playback._reflex_latencies(driven) == []
 
 
 def test_each_separate_threat_is_counted_once():
@@ -112,22 +114,22 @@ def test_each_separate_threat_is_counted_once():
         (False, False),
         (True, False), (True, False), (True, True),
     ]
-    assert replay._reflex_latencies(driven) == [2, 3]
+    assert playback._reflex_latencies(driven) == [2, 3]
 
 
 def test_a_spike_with_no_drive_is_not_counted_as_an_answer():
     driven = [(False, True), (False, True), (True, True)]
-    assert replay._reflex_latencies(driven) == [1]
+    assert playback._reflex_latencies(driven) == [1]
 
 
 def test_frame_input_reads_every_field_the_engine_needs():
     payload = {'left_rate': 1.0, 'right_rate': 0.0, 'cam_inhib': 1000.0, 't': 4.2}
-    frame = replay.FrameInput(payload)
+    frame = playback.FrameInput(payload)
     assert (frame.left_rate, frame.right_rate, frame.cam_inhib, frame.t) == (1.0, 0.0, 1000.0, 4.2)
 
 
 def test_a_frame_missing_fields_falls_back_to_silence():
-    frame = replay.FrameInput({})
+    frame = playback.FrameInput({})
     assert (frame.left_rate, frame.right_rate, frame.cam_inhib) == (0.0, 0.0, 0.0)
     assert frame.tablet_drive == {}
 

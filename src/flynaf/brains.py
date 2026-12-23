@@ -5,10 +5,10 @@ import os
 import re
 
 from flynaf import config
-from flynaf.controls import eyes_swapped, inhibitors_cut, unwired
 from flynaf.neural.rewiring import scaled, shuffled_interior_targets, shuffled_targets
-from flynaf.scheduled_drive import ScheduledExplore, ScheduledSearch
-from flynaf.search_drive import ExploreDrive, SearchDrive
+from flynaf.night.controls import eyes_swapped, inhibitors_cut, unwired
+from flynaf.night.scheduled_drive import ScheduledExplore, ScheduledSearch
+from flynaf.night.search_drive import ExploreDrive, SearchDrive
 
 PROFILES_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'brain_profiles.json')
 FLYWIRE = 'FlyWire'

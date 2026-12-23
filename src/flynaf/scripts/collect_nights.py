@@ -4,7 +4,8 @@ import json
 import os
 import shutil
 
-from flynaf import config, nights, provenance, recorder
+from flynaf import config, provenance
+from flynaf.recording import nights, recorder
 
 AUDITS_FOLDER = os.path.join(config.PROJECT_ROOT, 'logs', 'audits')
 FIXED_GZIP_TIME = 0

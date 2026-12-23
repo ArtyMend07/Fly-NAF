@@ -1,7 +1,7 @@
 import torch
 
 from flynaf import config
-from flynaf.brain_adapter import BrainAdapter
+from flynaf.neural.brain_adapter import BrainAdapter
 from flynaf.neural.cell_types import CellTypeIndex
 from flynaf.night.neurons import NamedPopulations, build_neuron_map, stimulus_rates
 from flynaf.night.state import SensoryState

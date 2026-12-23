@@ -4,7 +4,8 @@ import logging
 import os
 import statistics
 
-from flynaf import config, recorder
+from flynaf import config
+from flynaf.recording import recorder
 
 _log = logging.getLogger(__name__)
 

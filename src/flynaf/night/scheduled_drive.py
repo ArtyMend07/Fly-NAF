@@ -3,7 +3,7 @@ import random
 
 from flynaf import clock, config
 from flynaf.night.memory import quickened
-from flynaf.search_drive import ExploreDrive, SearchDrive
+from flynaf.night.search_drive import ExploreDrive, SearchDrive
 
 SIDES = ('left', 'right')
 SCHEDULE = 'schedule'

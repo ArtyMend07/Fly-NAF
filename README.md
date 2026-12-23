@@ -194,7 +194,8 @@ uv run python run.py
 
 On Windows, double-clicking `Fly-NAF.bat` does the same. `run.py` is the only
 entry point, `src/flynaf/main.py` wires a night together and `src/flynaf/night/` holds its
-parts (ADR 0024).
+parts. The traces are written by `src/flynaf/recording/` and played back by
+`src/flynaf/replay/` (ADR 0024).
 
 A launcher window opens with the two choices the game's menu offers, New Game
 and Continue, and the night the save file is on. Picking one opens the game
@@ -284,7 +285,7 @@ uv run python -m flynaf.scripts.audit_night 3
 
 reads those frames next to the trace, for the night given: the power spent by the office, the tablet, each door and the lights, read off the HUD and minute by minute, whether anyone was at the window of each shut door, every stretch in which a door on screen was not where the fly believed it was, how much of the battery went where the HUD does not show it when the power ran out, and what each look at CAM 1C read. Each audit is saved to `logs/audits/` so nights can be compared, and ADR 0019 has the rules it uses.
 
-The browser page is built from the same replay. `uv run python -m flynaf.replay_page record`
+The browser page is built from the same replay. `uv run python -m flynaf.replay.page record`
 runs the bundled night through the engine and keeps every spike in
 `examples/night-3-page/`, and the `pages` workflow publishes the panel with a player
 on top. The page holds numbers only, no frame of the game, and the neuron positions

@@ -3,7 +3,7 @@ import os
 
 import pytest
 
-from flynaf import replay_page
+from flynaf.replay import page
 
 FRAME_KEYS = {
     'kind', 't', 'left_rate', 'right_rate', 'cam_inhib', 'left_mse', 'right_mse', 'camera_open',
@@ -20,29 +20,29 @@ HEADER_KEYS = {'kind', 'trace_version', 'recorded_at', 'connectome', 'settings'}
     [[5, 3, 900000, 127, 128, 16384]],
 ])
 def test_spikes_come_back_sorted_from_their_compact_form(frames):
-    decoded = replay_page.decode_spikes(replay_page.encode_spikes(frames))
+    decoded = page.decode_spikes(page.encode_spikes(frames))
     assert decoded == [sorted(frame) for frame in frames]
 
 
 def test_the_page_loads_the_player_before_any_script_of_the_panel():
-    page = replay_page.replay_page()
-    player = page.index('<script src="player.js"></script>')
-    assert player < page.index('<script>')
-    assert replay_page.LIVE_TITLE not in page
+    html = page.replay_page()
+    player = html.index('<script src="player.js"></script>')
+    assert player < html.index('<script>')
+    assert page.LIVE_TITLE not in html
 
 
 def test_a_built_page_carries_the_player_and_the_recording(tmp_path):
     recording = tmp_path / 'recording'
     recording.mkdir()
-    for name in replay_page.RECORDING_FILES:
+    for name in page.RECORDING_FILES:
         (recording / name).write_bytes(b'{}')
     out = tmp_path / 'site'
-    replay_page.build(str(out), str(recording))
-    assert sorted(os.listdir(out)) == sorted(['.nojekyll', 'index.html', 'player.js', *replay_page.RECORDING_FILES])
+    page.build(str(out), str(recording))
+    assert sorted(os.listdir(out)) == sorted(['.nojekyll', 'index.html', 'player.js', *page.RECORDING_FILES])
 
 
 def _bundled_trace() -> list:
-    with open(replay_page.EXAMPLE_TRACE, encoding='utf-8') as handle:
+    with open(page.EXAMPLE_TRACE, encoding='utf-8') as handle:
         return [json.loads(line) for line in handle if line.strip()]
 
 
@@ -55,7 +55,7 @@ def test_the_bundled_night_holds_numbers_and_camera_names_only():
 
 
 def test_the_bundled_night_names_nothing_on_the_machine_that_recorded_it():
-    with open(replay_page.EXAMPLE_TRACE, encoding='utf-8') as handle:
+    with open(page.EXAMPLE_TRACE, encoding='utf-8') as handle:
         text = handle.read().lower()
     for marker in ('users', '\\\\', '/home/', 'c:/', '.exe'):
         assert marker not in text, marker

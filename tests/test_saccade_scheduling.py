@@ -1,7 +1,7 @@
 import pytest
 
 from flynaf import config
-from flynaf.search_drive import SearchDrive
+from flynaf.night.search_drive import SearchDrive
 
 SPAN = 100          # 50 sensory neurons x 2 steps per frame
 DT = 1.0 / config.SIMULATION_PARAMS.target_fps

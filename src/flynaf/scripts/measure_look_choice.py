@@ -5,11 +5,11 @@ import statistics
 import time
 
 from flynaf import brains, config, overrides, provenance
-from flynaf.controls import SIDES
+from flynaf.night.controls import SIDES
 from flynaf.night.memory import OrientationMemory
+from flynaf.night.search_drive import SearchDrive
 from flynaf.night.state import SensoryState
 from flynaf.night.tasks import read_spikes, recall_the_hallway
-from flynaf.search_drive import SearchDrive
 
 REASONS = ('drift', 'evidence', 'memory', 'habituation', 'guard', 'schedule')
 LONG_WAIT_SEC = 30.0

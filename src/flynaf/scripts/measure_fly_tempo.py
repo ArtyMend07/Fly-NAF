@@ -5,8 +5,9 @@ import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
-from flynaf import brains, config, provenance, recorder
+from flynaf import brains, config, provenance
 from flynaf.night.memory import quickened
+from flynaf.recording import recorder
 
 LOG_TIME = '%Y-%m-%d %H:%M:%S'
 LOOK = re.compile(r'^(\S+ \S+),(\d+) \[INFO\] (?:left|right) light check, (\w+)')

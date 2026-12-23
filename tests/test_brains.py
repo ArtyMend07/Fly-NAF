@@ -6,8 +6,8 @@ import torch
 from flynaf import brains, config
 from flynaf.neural.rewiring import scaled
 from flynaf.night.neurons import NeuronMap
-from flynaf.scheduled_drive import ScheduledExplore, ScheduledSearch
-from flynaf.search_drive import ExploreDrive, SearchDrive
+from flynaf.night.scheduled_drive import ScheduledExplore, ScheduledSearch
+from flynaf.night.search_drive import ExploreDrive, SearchDrive
 
 
 def _matched(name: str = 'matched 0', **fields) -> dict:

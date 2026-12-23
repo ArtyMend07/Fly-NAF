@@ -4,14 +4,14 @@ import pytest
 
 from flynaf import config
 from flynaf.night.memory import quickened
-from flynaf.night.state import SensoryState
-from flynaf.scheduled_drive import (
+from flynaf.night.scheduled_drive import (
     SCHEDULE,
     ScheduledExplore,
     ScheduledSearch,
     happens,
     positive_mean,
 )
+from flynaf.night.state import SensoryState
 
 SPAN = 1
 DT = 1.0 / config.SIMULATION_PARAMS.target_fps

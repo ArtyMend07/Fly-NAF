@@ -71,8 +71,24 @@ Experiment 17 compared the FlyWire brain with shuffled copies only on a replayed
 
 `engine_task` takes the two accumulators as arguments, and the brain view stays off for the rule, which has no neurons to draw. The trace header and the session report name the brain.
 
+### Amendment, 2026-12-23: the loose modules join packages
+
+Eighteen modules sat directly under `src/flynaf/`, beside the packages. The night was split out of `main.py` module by module, and what already lay outside `main.py` stayed where it was. The move to `src/flynaf/` (ADR 0027) kept that layout, and the modules added since then were placed beside the ones they resembled. Ten of them have a clear owner and move there, with no change to what they do.
+
+| Package | Modules |
+|---|---|
+| `flynaf/recording/` | `recorder.py`, `nights.py`, `telemetry.py` |
+| `flynaf/replay/` | `playback.py`, which was `replay.py`, and `page.py`, which was `replay_page.py` |
+| `flynaf/night/` | `search_drive.py`, `scheduled_drive.py`, `controls.py` |
+| `flynaf/neural/` | `brain_adapter.py`, `graph_search.py` |
+
+Recording and replay are two packages because the night writes through the first and the second runs the night's engine, so a single package would import the night and be imported by it.
+
+`main.py`, `launcher.py`, `brains.py`, `config.py`, `tuning.py`, `overrides.py`, `provenance.py` and `clock.py` stay at the root. The first three assemble a run out of the packages, and the others serve all of them. `python -m flynaf.replay` still works, and the page is now built with `python -m flynaf.replay.page`. Records written before this date name the old paths.
+
 | Version | Description | Author(s) | Date | Reviewer(s) | Review Date |
 |---|---|---|---|---|---|
 | 1.0 | Recorded the split of main into the night package | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-09-30 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-09-30 |
 | 1.1 | Updated the monitor row after the office reference was retired | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-01 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-01 |
 | 1.2 | Let a night run any brain by name, calibrated shuffles and a rule with no connectome included | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 |
+| 1.3 | Moved ten loose modules into the recording, replay, night and neural packages | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-23 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-23 |

@@ -5,7 +5,7 @@ import pytest
 from flynaf import brains, config
 from flynaf.night.rule_brain import RuleBrain
 from flynaf.night.state import SensoryState
-from flynaf.replay import FrameInput
+from flynaf.replay.playback import FrameInput
 from flynaf.scripts.measure_controls import NightWatch
 
 TABLET_UP = config.SIMULATION_PARAMS.base_sensory_rate_hz

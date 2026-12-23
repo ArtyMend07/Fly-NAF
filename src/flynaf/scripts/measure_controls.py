@@ -5,11 +5,12 @@ import statistics
 import time
 from dataclasses import dataclass
 
-from flynaf import brains, config, nights, provenance
-from flynaf.controls import CONDITIONS, SIDES, readouts
+from flynaf import brains, config, provenance
+from flynaf.night.controls import CONDITIONS, SIDES, readouts
+from flynaf.night.search_drive import ExploreDrive
 from flynaf.night.state import SensoryState
-from flynaf.replay import replay
-from flynaf.search_drive import ExploreDrive
+from flynaf.recording import nights
+from flynaf.replay.playback import replay
 
 
 def first_spikes(engine, fields: dict, frames: int) -> dict:

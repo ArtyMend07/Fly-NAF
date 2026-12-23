@@ -6,7 +6,7 @@ import statistics
 import cv2
 import numpy as np
 
-from flynaf import config, recorder
+from flynaf import config
 from flynaf.env import reference_store
 from flynaf.env.frame_recorder import frame_time, frames_folder
 from flynaf.env.tablet_feed import (
@@ -20,6 +20,7 @@ from flynaf.env.tablet_feed import (
 from flynaf.night.engine import ConnectomeEngine
 from flynaf.night.state import SensoryState
 from flynaf.night.tablet.senses import transduce
+from flynaf.recording import recorder
 
 CAMERA = '1C'
 DESIGN_SIZE = (1280, 720)

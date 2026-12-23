@@ -3,8 +3,9 @@ import logging
 import os
 from datetime import datetime
 
-from flynaf import brains, config, launcher, recorder
+from flynaf import brains, config, launcher
 from flynaf.env import desktop
+from flynaf.recording import recorder
 from flynaf.scripts import fetch_data
 
 _log = logging.getLogger('run')
@@ -55,7 +56,7 @@ def _data_in_place() -> bool:
 
 
 def cmd_replay(trace: str | None) -> int:
-    from flynaf import replay as replay_module
+    from flynaf.replay import playback
     if not _data_in_place():
         return 1
     path = trace or _latest_trace()
@@ -65,7 +66,7 @@ def cmd_replay(trace: str | None) -> int:
             '--replay at a trace file.'
         )
         return 1
-    print(replay_module.report(replay_module.replay(path)))
+    print(playback.report(playback.replay(path)))
     return 0
 
 
@@ -82,8 +83,8 @@ def _choose(session, mode: str | None):
 
 
 def cmd_page(port: int) -> int:
-    from flynaf import replay_page
-    replay_page.serve(port)
+    from flynaf.replay import page
+    page.serve(port)
     return 0
 
 

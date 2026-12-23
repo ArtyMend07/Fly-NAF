@@ -14,12 +14,12 @@ from flynaf.night.lights import set_light
 from flynaf.night.memory import Memories, OrientationMemory, quickened
 from flynaf.night.monitor import MonitorControl
 from flynaf.night.motor import await_motor
+from flynaf.night.search_drive import ExploreDrive, SearchDrive
 from flynaf.night.state import SaccadeRequest, SensoryState
 from flynaf.night.tablet.senses import BlindSenses
 from flynaf.night.tablet.watch import IdleTablet
-from flynaf.recorder import SessionRecorder
-from flynaf.search_drive import ExploreDrive, SearchDrive
-from flynaf.telemetry import ConnectomeTelemetry
+from flynaf.recording.recorder import SessionRecorder
+from flynaf.recording.telemetry import ConnectomeTelemetry
 
 _log = logging.getLogger(__name__)
 

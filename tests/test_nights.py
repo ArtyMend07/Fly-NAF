@@ -3,8 +3,8 @@ import json
 
 import pytest
 
-from flynaf import nights, recorder
-from flynaf.replay import frames_until
+from flynaf.recording import nights, recorder
+from flynaf.replay.playback import frames_until
 from flynaf.scripts.collect_nights import collected, compressed_copy
 from flynaf.scripts.measure_controls import pooled
 

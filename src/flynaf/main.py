@@ -20,8 +20,8 @@ from flynaf.night.state import SaccadeRequest, SensoryState
 from flynaf.night.tablet.senses import TabletSenses
 from flynaf.night.tablet.watch import TabletWatch, build_gaze
 from flynaf.night.tasks import engine_task, night_end_task, saccade_task, vision_task
-from flynaf.recorder import SessionRecorder
-from flynaf.telemetry import ConnectomeTelemetry
+from flynaf.recording.recorder import SessionRecorder
+from flynaf.recording.telemetry import ConnectomeTelemetry
 
 _log = logging.getLogger(__name__)
 

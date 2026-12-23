@@ -1,6 +1,6 @@
 from flynaf import config
+from flynaf.night.search_drive import SearchDrive
 from flynaf.scripts.measure_search_on_nights import LONG_WAIT_SEC, described, looks_on
-from flynaf.search_drive import SearchDrive
 
 FRAME_SEC = 1.0 / config.SIMULATION_PARAMS.target_fps
 TABLET_UP_UNTIL_SEC = config.SEARCH_DYNAMICS.starvation_sec + 10.0

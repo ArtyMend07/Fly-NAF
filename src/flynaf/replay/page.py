@@ -14,7 +14,7 @@ EXAMPLES_DIR = os.path.join(config.PROJECT_ROOT, 'examples')
 EXAMPLE_TRACE = os.path.join(EXAMPLES_DIR, 'night-3.jsonl')
 RECORDING_DIR = os.path.join(EXAMPLES_DIR, 'night-3-page')
 RECORDING_FILES = ('night.json', 'spikes.bin')
-PAGE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'env')
+PAGE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'env')
 LIVE_TITLE = '<title>Connectome Live Activity</title>'
 REPLAY_TITLE = '<title>Fly-NAF Night 3</title>\n<script src="player.js"></script>'
 ROW_KEYS = (
@@ -126,9 +126,9 @@ class NightRecording:
 
 
 def record(trace_path: str = EXAMPLE_TRACE, out_dir: str = RECORDING_DIR, device: str = 'cpu') -> dict:
-    from flynaf import replay
+    from flynaf.replay import playback
     recording = NightRecording()
-    result = replay.replay(trace_path, device, watch=recording)
+    result = playback.replay(trace_path, device, watch=recording)
     os.makedirs(out_dir, exist_ok=True)
     night = {
         'trace': result['trace'],

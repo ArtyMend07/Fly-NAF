@@ -7,7 +7,7 @@ from flynaf import config
 from flynaf.env import door_button
 from flynaf.night import doors, lights
 from flynaf.night.state import SensoryState
-from flynaf.telemetry import ConnectomeTelemetry
+from flynaf.recording.telemetry import ConnectomeTelemetry
 
 SIDE = 'left'
 NOW = 100.0

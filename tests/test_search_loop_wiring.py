@@ -14,7 +14,7 @@ from flynaf import brains
 from flynaf.night import calibration, tasks
 from flynaf.night.rule_brain import RuleBrain
 from flynaf.night.state import SaccadeRequest, SensoryState
-from flynaf.telemetry import ConnectomeTelemetry
+from flynaf.recording.telemetry import ConnectomeTelemetry
 
 NEURONS = 8
 TYPICAL = 30.0

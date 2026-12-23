@@ -10,10 +10,11 @@ from datetime import datetime
 
 import cv2
 
-from flynaf import brains, config, launcher, provenance, recorder
+from flynaf import brains, config, launcher, provenance
 from flynaf.env import desktop, frame_recorder, reference_store
 from flynaf.env.night_end import shows_the_clock
 from flynaf.env.overlay import find_game_window
+from flynaf.recording import recorder
 
 NIGHT_OVER = 'night over'
 RUN_TIMEOUT_SEC = 25 * 60
