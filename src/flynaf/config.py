@@ -185,7 +185,7 @@ class PanelLane:
 @dataclass(frozen=True)
 class NightClip:
     playback_fps: float = 10.0
-    codec: str = 'avc1'
+    codecs: tuple = ('avc1', 'mp4v')
     width: int = 960
     caption_height: int = 44
     caption_scale: float = 0.6

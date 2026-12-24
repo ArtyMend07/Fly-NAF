@@ -1,3 +1,4 @@
+import dataclasses
 import os
 
 import cv2
@@ -45,6 +46,22 @@ def test_the_clip_holds_every_chosen_frame(frames, tmp_path):
     names = clip.frames_between(frames, 1.0, 5.0)
     assert clip.write_clip(frames, names, lambda frame, second: frame, out) == len(names)
     assert int(cv2.VideoCapture(out).get(cv2.CAP_PROP_FRAME_COUNT)) == len(names)
+
+
+@pytest.mark.parametrize('codecs', [('avc1', 'mp4v'), ('????', 'mp4v')])
+def test_the_clip_falls_back_to_the_next_codec(frames, tmp_path, codecs):
+    out = str(tmp_path / 'night.mp4')
+    params = dataclasses.replace(config.NIGHT_CLIP, codecs=codecs)
+    names = clip.frames_between(frames, 1.0, 5.0)
+    clip.write_clip(frames, names, lambda frame, second: frame, out, params)
+    assert cv2.VideoCapture(out).read()[0]
+
+
+def test_a_clip_no_codec_can_write_is_an_error(frames, tmp_path):
+    params = dataclasses.replace(config.NIGHT_CLIP, codecs=())
+    names = clip.frames_between(frames, 1.0, 5.0)
+    with pytest.raises(RuntimeError):
+        clip.write_clip(frames, names, lambda frame, second: frame, str(tmp_path / 'night.mp4'), params)
 
 
 @pytest.mark.parametrize('second, expected', [(2.4, 2.0), (2.6, 3.0), (99.0, 5.0)])

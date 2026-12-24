@@ -46,6 +46,15 @@ def write_still(folder: str, names: list, second: float, compose, clip_path: str
     return still_path
 
 
+def open_writer(out_path: str, size: tuple, params) -> cv2.VideoWriter:
+    for codec in params.codecs:
+        writer = cv2.VideoWriter(out_path, cv2.VideoWriter_fourcc(*codec), params.playback_fps, size)
+        if writer.isOpened():
+            return writer
+        writer.release()
+    raise RuntimeError(f'no video codec of {params.codecs} could write {out_path}')
+
+
 def write_clip(folder: str, names: list, compose, out_path: str, params=None) -> int:
     params = params or config.NIGHT_CLIP
     if not names:
@@ -55,8 +64,7 @@ def write_clip(folder: str, names: list, compose, out_path: str, params=None) ->
         for name in names:
             frame = compose(cv2.imread(os.path.join(folder, name)), frame_time(name))
             if writer is None:
-                size = (frame.shape[1], frame.shape[0])
-                writer = cv2.VideoWriter(out_path, cv2.VideoWriter_fourcc(*params.codec), params.playback_fps, size)
+                writer = open_writer(out_path, (frame.shape[1], frame.shape[0]), params)
             writer.write(frame)
     finally:
         if writer is not None:
