@@ -80,6 +80,70 @@ The three wins are slots 4, 38 and 42, all FlyWire. Slot 4 is the night of the s
 
 Two things showed up that the registration did not ask about, and I write them down so they cannot be presented later as if they had been planned. If the three wins had fallen at random among the 52 nights, the chance that all three land on FlyWire's ten is C(10,3)/C(52,3), about 0.5 percent. That is a test chosen after seeing the data. FlyWire's nights also split in two, three ending between 111 and 225 s and the other seven between 355 and 537 s. A win caps the survival at the length of the night, so the mean survival is a weak measure for a brain that either reaches six or dies early. The other thing is that matched 0 and matched 2 die within a few seconds of 300 s on almost every night, with a spread of 4 and 7 s, which looks like the power running out at a fixed pace while the fly does little. I have not looked at their traces yet.
 
+### The Hundred Nights
+
+The last night ended on 23 December. I ran the analysis with the command above and its output is in [`22-analysis.json`](data/22-analysis.json).
+
+| Brain | Nights | Mean survival | Median | Range | Won |
+|---|---|---|---|---|---|
+| FlyWire | 20 | 397 s | 422 s | 111 to 537 s | 5 |
+| rule | 20 | 363 s | 427 s | 56 to 527 s | 2 |
+| matched 0 | 20 | 300 s | 300 s | 294 to 308 s | 0 |
+| matched 1 | 20 | 242 s | 247 s | 52 to 388 s | 0 |
+| matched 2 | 20 | 297 s | 298 s | 234 to 316 s | 0 |
+
+| FlyWire against | Survival | 95% interval | Share of nights won | 95% interval | Reading |
+|---|---|---|---|---|---|
+| the three shuffles pooled | +117 s | 55 to 176 s | +0.25 | 0.05 to 0.45 | better on both |
+| the rule | +33 s | −50 to 116 s | +0.15 | −0.10 to 0.40 | no different on both |
+
+FlyWire won slots 4, 38, 42, 59 and 96, and the rule won 55 and 91. The 6 AM screen is in the saved frames of all seven. The save did not move to night 4 after either of the rule's wins, so those two rest on the frames alone.
+
+The rule missed one of the two rates it had to match. Read from the session reports over the time survived, it looked down a hallway 7.2 times a minute against FlyWire's 8.8, which is within a quarter, but it raised the tablet 3.1 times a minute against 4.4, about 30 percent less. The comparison with the rule has to be read with that beside it. I have not worked out where the missing raises went.
+
+Slot 79, a rule night, was interrupted at 12 AM with 93 percent of the power left. The game window was moved by hand and the runner read the desktop behind it as the end of the night. I marked that line `interrupted` in the file by hand, with the reason, and the slot was played again when the runs resumed. No other night was replayed and no brain lost a night.
+
+### Was This A Valid Experiment?
+
+I wanted the connectome to pull well clear of the rule, and it surprised me that it didn't. The rule is a few lines of code with no neurons in it, and its median night is even a little longer than FlyWire's. My first reaction was to doubt the experiment. If a player that simple gets this close to 138,639 neurons, maybe the hundred nights were not measuring the brain at all.
+
+I went back over the design with that doubt, and I still think the experiment is valid, even though the answer is not the one I was hoping for.
+
+The same nights did tell brains apart. The shuffles played in the same blocks as FlyWire and the rule, on the same machine, and the analysis separated them from FlyWire by almost two minutes of survival. A setup that could not see the brain would have given the five players about the same night.
+
+The rule is also closer to the fly than its size suggests. It reads the same hallways with the same eye. Its doors, its lights and its tablet run on the same code, and its tempo was measured on FlyWire's own nights. The only thing taken away is what the network does between the input and the decision, so a small gap says that much of the survival on night 3 comes from the parts the two players share. That is something I did not know before, and it was the reason for having the rule here.
+
+Apparently, the two comparisons ask different questions. The shuffles have neurons and synapses too, and changing only who connects to whom was enough to lose every night, so the wiring matters to this fly. Whether a connectome is needed to play this night is what the rule asks, and these nights do not show that it is.
+
+Funnily enough, no different is weaker than equal as well. With twenty nights each, the interval on survival reaches about 83 seconds to either side, so a real advantage of half a minute would not show up here, and neither would a small disadvantage. FlyWire won five nights against two, which leans the way I wanted, but the interval includes zero and I can't claim it.
+
+What settles it for me is that the comparisons, the order and the number of nights were committed before the first one was played. I ran the analysis on partial results twice, at 52 and at 79 nights, and changed nothing because of what it said. The rule was there so that the fly could fail to beat it. Dropping it now, or adding nights until the interval cleared zero, would be what made the experiment invalid.
+
+### Why The Shuffles Lost
+
+This part was not registered. I looked at it after seeing the partial results, so it explains the nights without adding evidence to the comparison.
+
+| Brain | Left door shut | Right door shut | DNp01 with no input, left | DNp01 with no input, right |
+|---|---|---|---|---|
+| FlyWire | 10% | 4% | 0.00% | 0.00% |
+| rule | 41% | 6% | 0.00% | 0.00% |
+| matched 0 | 95% | 98% | 2.24% | 11.24% |
+| matched 1 | 20% | 99% | 0.13% | 11.03% |
+| matched 2 | 98% | 98% | 8.96% | 8.07% |
+
+The first two columns are the share of recorded frames with that door shut. The other two are the share of frames on which DNp01, the neuron that closes the door, fired when nothing had reached the brain for more than ten frames.
+
+In the shuffles that neuron fires with nothing in front of it. A door hold lasts about 49 frames and every spike renews it, so the doors hardly open again. Matched 0 and matched 2 keep both shut and run out of power near 300 seconds, which is the steady ending I noticed at the halfway note. Matched 1 jams only the right door and leaves the left one open for most of the night. [Experiment 21](21-tuned-equally.md) calibrated the activity of the whole network and not the resting rate of this neuron.
+
+So the wiring that FlyWire has and the shuffles lost includes one that keeps the door neuron quiet until something comes. That is a real property of the wiring, but it is a smaller claim than saying FlyWire sees the danger better, and these nights cannot tell the two apart. It would take a new experiment, registered before it is played, with shuffles whose DNp01 is as quiet at rest as FlyWire's and a player that never shuts a door.
+
+### What Changed During The Nights
+
+- The nights were played on four commits, 16 on df6c870, 36 on 2d8b8de, 27 on 82b6e52 and 21 on 3b5b970. The last one moved modules into packages. The FlyWire network gave the same spikes before and after it, compared by hash over 120 frames of a recorded night.
+- The first 52 nights were played on 18 December and the other 48 on 23 December. On the second day the game was opened from its own executable instead of through Steam, which the results file does not record.
+- Every line records `uncommitted_changes: false`. For the 27 nights on 82b6e52 I had told git to ignore the results file, which grows during the runs, so there the field speaks for the rest of the code. The last 21 were played from a separate clean checkout, with the same `tuning.toml`.
+- The raw traces and the frames are still only on my machine. What is in the repository is one line per night.
+
 ### Where This Can Still Go Wrong
 
 - The panel draws the four connectome brains and not the rule, which has nothing to draw, so the machine carries a little more load on their nights.
@@ -92,3 +156,4 @@ Two things showed up that the registration did not ask about, and I write them d
 | 1.1 | Recorded the code changes since the registration, the first pilot, and the two changes made before the first counted night, the saved game frames and the settings of every night | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-18 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-18 |
 | 1.2 | Corrected how a win is judged after a won night was recorded as lost, and judged the sixteen nights already played again | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-18 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-18 |
 | 1.3 | Recorded the first 52 nights as a progress note, with the three wins and what the registered analysis reads so far | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-19 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-19 |
+| 1.4 | Added the result of the hundred nights, whether the experiment is still valid with the rule this close to FlyWire, why the shuffles lost, and what changed during the nights | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-23 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-23 |
