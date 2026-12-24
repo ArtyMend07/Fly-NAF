@@ -22,7 +22,8 @@ class ConnectomeTelemetry:
         }
         self.door_holds = []
         self.verification_waits = []
-        self.saccade_reasons = {'drift': 0, 'evidence': 0, 'memory': 0, 'guard': 0}
+        self.brain = 'FlyWire'
+        self.saccade_reasons = {reason: 0 for reason in self.CAUSES}
         self.camera_causes = {'spike': 0, 'drive': 0}
         self.camera_watches = []
         self.camera_release_reasons = {'drive': 0, 'search': 0, 'cap': 0, 'escape': 0}
@@ -38,6 +39,7 @@ class ConnectomeTelemetry:
         self.looking_frames = 0
         self.monitor_stuck = 0
         self.tablet_found_up = 0
+        self.doors_found_wrong = 0
         self.raises_missed = 0
         self.saccade_gaps = []
         self._last_saccade_at = None
@@ -150,6 +152,15 @@ class ConnectomeTelemetry:
             f"[{t:>6.1f}s] The camera map was on screen while the fly believed the tablet was down. Putting it away."
         )
 
+    def record_door_found_wrong(self, side: str, believed_closed: bool):
+        t = clock.now() - self.start_time
+        self.doors_found_wrong += 1
+        believed, seen = ('closed', 'open') if believed_closed else ('open', 'closed')
+        self.events.append(
+            f"[{t:>6.1f}s] The {side} door was {seen} on screen while the fly believed it {believed}. "
+            f"Pressing the button again."
+        )
+
     def record_raise_missed(self):
         t = clock.now() - self.start_time
         self.raises_missed += 1
@@ -161,8 +172,11 @@ class ConnectomeTelemetry:
         'drift': 'Spontaneous hemispheric drift',
         'evidence': 'What the last look revealed',
         'memory': 'Where a figure was last seen',
+        'habituation': 'Away from the side just checked (habituation, not the connectome)',
         'guard': 'Starvation guard (not the connectome)',
+        'schedule': 'Fixed-rate schedule (no brain)',
     }
+    NOT_THE_BRAIN = ('habituation', 'guard', 'schedule')
 
     def record_light_saccade(self, side: str, drive: float, reason: str):
         t = clock.now() - self.start_time
@@ -202,6 +216,7 @@ class ConnectomeTelemetry:
         
         with open(filepath, "w", encoding="utf-8") as f:
             f.write("=== Connectome Session Report ===\n")
+            f.write(f"Brain            : {self.brain}\n")
             f.write(f"Session Duration : {duration:.1f} seconds\n")
             f.write(f"Timestamp        : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n\n")
             
@@ -228,6 +243,7 @@ class ConnectomeTelemetry:
                 f.write(f"Monitor Lowered By         : {by['drive']} drive faded, {by['search']} hallway won, {by['cap']} power cap, {by['escape']} looming escape\n")
             f.write(f"Tablet Gestures Missed     : {self.raises_missed} raises, {self.monitor_stuck} lowerings retried\n")
             f.write(f"Tablet Found Up Unasked    : {self.tablet_found_up}\n")
+            f.write(f"Doors Found Wrong On Screen: {self.doors_found_wrong}\n")
             f.write(f"Left Light Checks         : {self.stats['left_light_saccades']}\n")
             f.write(f"Right Light Checks         : {self.stats['right_light_saccades']}\n\n")
 
@@ -237,7 +253,7 @@ class ConnectomeTelemetry:
                 share = 100.0 * count / looks if looks else 0.0
                 f.write(f"{self.CAUSES[reason]:<38}: {count:>3} ({share:.0f}%)\n")
             if looks:
-                brain = looks - self.saccade_reasons['guard']
+                brain = looks - sum(self.saccade_reasons[reason] for reason in self.NOT_THE_BRAIN)
                 f.write(f"{'Brain-driven share':<38}: {100.0 * brain / looks:.0f}%\n")
             if self.saccade_gaps:
                 ordered = sorted(self.saccade_gaps)

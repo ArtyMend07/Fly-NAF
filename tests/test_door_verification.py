@@ -14,7 +14,7 @@ from flynaf.night.doors import DoorControl
 from flynaf.night.memory import DefensiveState
 from flynaf.night.state import SensoryState
 from flynaf.night.tasks import remember_a_clear_look
-from flynaf.telemetry import ConnectomeTelemetry
+from flynaf.recording.telemetry import ConnectomeTelemetry
 
 FRAME = 0.1
 SIZE = 16

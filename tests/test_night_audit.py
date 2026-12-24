@@ -6,9 +6,9 @@ import numpy as np
 import pytest
 
 from flynaf import config
-from flynaf.audit import hud, power, report, timeline, trace_view, windows
+from flynaf.audit import power, report, timeline, trace_view, windows
 from flynaf.audit.timeline import Sample
-from flynaf.env import frame_recorder
+from flynaf.env import frame_recorder, hud
 from flynaf.env.frame_recorder import frame_name, frame_time
 
 AUDIT = config.NIGHT_AUDIT

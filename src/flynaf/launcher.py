@@ -44,6 +44,32 @@ def saved_night(path: str | None = None) -> int | None:
     return None
 
 
+def _is_level(line: str) -> bool:
+    return line.partition('=')[0].strip().lower() == 'level'
+
+
+def save_with_night(saved: str, night: int) -> str:
+    lines = saved.splitlines() or ['[freddy]']
+    if not any(_is_level(line) for line in lines):
+        lines.append('level=0')
+    return ''.join(f'level={night}\n' if _is_level(line) else f'{line}\n' for line in lines)
+
+
+def write_saved_night(night: int, path: str | None = None):
+    if night < 1:
+        raise ValueError(f'the game has no night {night}')
+    path = path or save_file_path()
+    if not path:
+        raise OSError('APPDATA is not set, so the save file cannot be found')
+    saved = ''
+    if os.path.isfile(path):
+        with open(path, encoding='latin-1') as handle:
+            saved = handle.read()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='latin-1') as handle:
+        handle.write(save_with_night(saved, night))
+
+
 def menu_point(mode: str) -> tuple | None:
     params = config.GAME_LAUNCHER
     points = {

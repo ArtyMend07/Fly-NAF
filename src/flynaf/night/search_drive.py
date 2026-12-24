@@ -1,7 +1,6 @@
 import math
 
 from flynaf import config
-from flynaf.night.memory import quickened
 
 
 class AdaptiveSignal:
@@ -96,7 +95,6 @@ class SearchDrive:
         self._viewed = {'left': 0.0, 'right': 0.0}
         self._alert = 0.0
         self._threat = 0.0
-        self._arousal = 0.0
         self._last_look = {'left': None, 'right': None}
         self.reason = None
         self.last_drive = 0.0
@@ -136,7 +134,6 @@ class SearchDrive:
         frames = _frames(elapsed_sec, self._fps)
         self._alert = max(-1.0, min(1.0, alert))
         self._threat = max(-1.0, min(1.0, threat))
-        self._arousal = arousal
 
         if self._last_look['left'] is None:
             self._last_look = {'left': now, 'right': now}
@@ -156,10 +153,11 @@ class SearchDrive:
         imbalance = self._habituation['left'] - self._habituation['right']
 
         gain = p.gain_ratio * (1.0 - p.drive_leak_per_frame) * p.bound
+        sensed = gain * (1.0 + p.arousal_gain * max(0.0, arousal))
         leak = p.drive_leak_per_frame
-        self._drift_sum = _integrate(self._drift_sum, gain, drift, leak, frames)
-        self._evidence_sum = _integrate(self._evidence_sum, gain, evidence, leak, frames)
-        self._memory_sum = _integrate(self._memory_sum, gain, memory, leak, frames)
+        self._drift_sum = _integrate(self._drift_sum, sensed, drift, leak, frames)
+        self._evidence_sum = _integrate(self._evidence_sum, sensed, evidence, leak, frames)
+        self._memory_sum = _integrate(self._memory_sum, sensed, memory, leak, frames)
         self._habituation_sum = _integrate(
             self._habituation_sum, gain, -p.habituation_gain * imbalance, leak, frames
         )
@@ -191,6 +189,7 @@ class SearchDrive:
             'drift': abs(self._drift_sum),
             'evidence': abs(self._evidence_sum),
             'memory': abs(self._memory_sum),
+            'habituation': abs(self._habituation_sum),
         }
         return max(terms, key=terms.get)
 
@@ -198,9 +197,8 @@ class SearchDrive:
         return self._last_look['left'] is not None and self._starved_side(now) is not None
 
     def _starved_side(self, now: float) -> str | None:
-        longest = quickened(self._p.starvation_sec, self._arousal)
         waits = {side: now - t for side, t in self._last_look.items()}
-        starved = [side for side, wait in waits.items() if wait >= longest]
+        starved = [side for side, wait in waits.items() if wait >= self._p.starvation_sec]
         if not starved:
             return None
         if len(starved) == 1:

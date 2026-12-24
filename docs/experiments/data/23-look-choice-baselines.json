@@ -1,0 +1,2659 @@
+{
+ "idle_frames": 3000,
+ "sightings": 24,
+ "repeats": 3,
+ "changed_settings": {},
+ "provenance": {
+  "measured_at": "2026-11-07T19:14:14",
+  "commit": "e69c5aa1ef3958829311b6fce72528f4e2569c8f",
+  "uncommitted_changes": true,
+  "arguments": {
+   "seeds": [
+    0
+   ],
+   "brains": [
+    "rule",
+    "unwired"
+   ],
+   "repeats": 3,
+   "idle_frames": 3000,
+   "sightings": 24,
+   "limit_frames": 600,
+   "assignments": [],
+   "device": "cpu",
+   "out": "23-look-choice-baselines.json"
+  },
+  "inputs": {},
+  "settings": {
+   "SIMULATION_PARAMS": {
+    "base_sensory_rate_hz": 1000.0,
+    "steps_per_frame": 2,
+    "target_fps": 10,
+    "arousal_multiplier": 3.0,
+    "settle_window_frames": 10,
+    "settle_growth_ratio": 1.2,
+    "settle_max_frames": 200
+   },
+   "NEURAL_PARAMS": {
+    "tau_syn": 5.0,
+    "t_delay": 1.0,
+    "v0": -52.0,
+    "v_reset": -52.0,
+    "v_rest": -52.0,
+    "v_threshold": -45.0,
+    "tau_mem": 20.0,
+    "t_refrac": 2.2,
+    "scale_poisson": 250,
+    "w_scale": 0.275,
+    "dt": 1.0
+   },
+   "FORAGING_PARAMS": {
+    "subliminal_noise_hz": 1.0,
+    "mse_threshold": 40.0,
+    "light_inspection_frames": 12,
+    "light_quiet_frames": 4,
+    "light_inspection_max_sec": 8.0,
+    "light_activation_settle_sec": 0.4,
+    "motor_refractory_sec": 2.0,
+    "camera_refractory_sec": 15.0,
+    "saccade_refractory_sec": 2.5,
+    "camera_watch_max_sec": 6.0,
+    "camera_watch_min_sec": 2.0,
+    "arousal_quickening": 2.0,
+    "camera_release_forage_bias": 0.5,
+    "closed_door_mse_threshold": 30.0
+   },
+   "SEARCH_DYNAMICS": {
+    "bound": 1.0,
+    "drive_leak_per_frame": 0.9,
+    "gain_ratio": 0.7,
+    "baseline_tau_frames": 500.0,
+    "scale_tau_frames": 300.0,
+    "habituation_leak_per_frame": 0.985,
+    "habituation_gain": 3.0,
+    "view_habituation_leak_per_frame": 0.995,
+    "evidence_gain": 4.0,
+    "memory_gain": 3.0,
+    "starvation_sec": 30.0
+   },
+   "EXPLORE_DYNAMICS": {
+    "bound": 1.0,
+    "gain_ratio": 1.0,
+    "arousal_gain": 1.0,
+    "baseline_tau_frames": 500.0,
+    "scale_tau_frames": 300.0,
+    "release_ratio": 0.4
+   },
+   "MEMORY_DYNAMICS": {
+    "orientation_sec": 4.0,
+    "ring_resting_left": 0.069,
+    "ring_resting_right": 0.321,
+    "ring_sighting_left": 15.7,
+    "ring_sighting_right": 33.8,
+    "defence_sec": 15.0,
+    "threat_per_escape": 1.0,
+    "vigilance_sec": 30.0
+   },
+   "DOOR_DYNAMICS": {
+    "hold_leak_per_frame": 0.972,
+    "release_threshold": 0.25,
+    "motion_settle_sec": 0.5
+   }
+  }
+ },
+ "results": [
+  {
+   "brain": "rule",
+   "profile": {
+    "name": "rule",
+    "wiring": "rule",
+    "seed": null,
+    "weight_scale": 1.0,
+    "ring_resting_left": 0.0,
+    "ring_resting_right": 0.0,
+    "ring_sighting_left": 1.0,
+    "ring_sighting_right": 1.0,
+    "look_interval_sec": 5.011,
+    "raise_interval_sec": 6.622,
+    "frame_sec": 0.1083
+   },
+   "summary": {
+    "runs": 3,
+    "idle looks": 154,
+    "idle looks to the left": 78,
+    "idle side switches": "108 of 151",
+    "idle median wait (s)": 2.6,
+    "idle longest wait (s)": 25.8,
+    "idle waits over 30 s": 0,
+    "idle looks by drift": 0,
+    "idle looks by evidence": 0,
+    "idle looks by memory": 0,
+    "idle looks by habituation": 73,
+    "idle looks by guard": 3,
+    "idle looks by schedule": 78,
+    "sightings answered by the giant fiber": 72,
+    "next look back to the sighted side": "39 of 72",
+    "back after a left sighting": "20 of 36",
+    "back after a right sighting": "19 of 36",
+    "next looks to the left after any sighting": "37 of 72",
+    "next looks that never came": 0,
+    "next looks by drift": 0,
+    "next looks by evidence": 0,
+    "next looks by memory": 0,
+    "next looks by habituation": 12,
+    "next looks by guard": 13,
+    "next looks by schedule": 47,
+    "next look median wait (s)": 4.85
+   },
+   "run_summaries": [
+    {
+     "runs": 1,
+     "idle looks": 52,
+     "idle looks to the left": 26,
+     "idle side switches": "33 of 51",
+     "idle median wait (s)": 2.6500000000000004,
+     "idle longest wait (s)": 16.5,
+     "idle waits over 30 s": 0,
+     "idle looks by drift": 0,
+     "idle looks by evidence": 0,
+     "idle looks by memory": 0,
+     "idle looks by habituation": 26,
+     "idle looks by guard": 0,
+     "idle looks by schedule": 26,
+     "sightings answered by the giant fiber": 24,
+     "next look back to the sighted side": "14 of 24",
+     "back after a left sighting": "7 of 12",
+     "back after a right sighting": "7 of 12",
+     "next looks to the left after any sighting": "12 of 24",
+     "next looks that never came": 0,
+     "next looks by drift": 0,
+     "next looks by evidence": 0,
+     "next looks by memory": 0,
+     "next looks by habituation": 5,
+     "next looks by guard": 4,
+     "next looks by schedule": 15,
+     "next look median wait (s)": 5.199999999999999
+    },
+    {
+     "runs": 1,
+     "idle looks": 54,
+     "idle looks to the left": 28,
+     "idle side switches": "40 of 53",
+     "idle median wait (s)": 2.6,
+     "idle longest wait (s)": 24.3,
+     "idle waits over 30 s": 0,
+     "idle looks by drift": 0,
+     "idle looks by evidence": 0,
+     "idle looks by memory": 0,
+     "idle looks by habituation": 25,
+     "idle looks by guard": 1,
+     "idle looks by schedule": 28,
+     "sightings answered by the giant fiber": 24,
+     "next look back to the sighted side": "10 of 24",
+     "back after a left sighting": "5 of 12",
+     "back after a right sighting": "5 of 12",
+     "next looks to the left after any sighting": "12 of 24",
+     "next looks that never came": 0,
+     "next looks by drift": 0,
+     "next looks by evidence": 0,
+     "next looks by memory": 0,
+     "next looks by habituation": 6,
+     "next looks by guard": 2,
+     "next looks by schedule": 16,
+     "next look median wait (s)": 3.5
+    },
+    {
+     "runs": 1,
+     "idle looks": 48,
+     "idle looks to the left": 24,
+     "idle side switches": "35 of 47",
+     "idle median wait (s)": 2.6,
+     "idle longest wait (s)": 25.8,
+     "idle waits over 30 s": 0,
+     "idle looks by drift": 0,
+     "idle looks by evidence": 0,
+     "idle looks by memory": 0,
+     "idle looks by habituation": 22,
+     "idle looks by guard": 2,
+     "idle looks by schedule": 24,
+     "sightings answered by the giant fiber": 24,
+     "next look back to the sighted side": "15 of 24",
+     "back after a left sighting": "8 of 12",
+     "back after a right sighting": "7 of 12",
+     "next looks to the left after any sighting": "13 of 24",
+     "next looks that never came": 0,
+     "next looks by drift": 0,
+     "next looks by evidence": 0,
+     "next looks by memory": 0,
+     "next looks by habituation": 1,
+     "next looks by guard": 7,
+     "next looks by schedule": 16,
+     "next look median wait (s)": 6.95
+    }
+   ],
+   "runs": [
+    {
+     "idle": [
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 1.1
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 13.5
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 13.9
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 11.2
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 3.7
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 10.8
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 5.3
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 2.7
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 8.1
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 2.7
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 8.9
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 8.9
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 5.2
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 12.9
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 4.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 13.0
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 3.3
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 4.2
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 4.2
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 7.0
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 6.3
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 5.1
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 4.9
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.7
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 3.9
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 5.3
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 16.5
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      }
+     ],
+     "sightings": [
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 8.4
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 4.5
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 14.8
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 7.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 7.3
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 4.3
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 12.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 2.8
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 4.2
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 10.4
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 5.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 4.8
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 15.4
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 7.0
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 9.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 4.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 4.1
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 8.0
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 8.0
+      }
+     ]
+    },
+    {
+     "idle": [
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 0.5
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 4.8
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 8.1
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 3.0
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 4.1
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 3.1
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 3.8
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 15.5
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 4.6
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 3.6
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 4.9
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 3.1
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 6.6
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 13.9
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 3.5
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 5.2
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 6.1
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 7.8
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 3.0
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 7.8
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 10.8
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 5.0
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 5.1
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 9.2
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 8.6
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 24.3
+      },
+      {
+       "side": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 11.0
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      }
+     ],
+     "sightings": [
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 12.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 6.4
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 2.7
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 3.4
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 9.7
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 4.9
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 6.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 5.5
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 3.5
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 3.5
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 3.2
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 4.8
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 5.7
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 7.8
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 3.3
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 3.7
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 5.1
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      }
+     ]
+    },
+    {
+     "idle": [
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 0.3
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 25.8
+      },
+      {
+       "side": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 2.7
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 4.4
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 7.9
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 13.3
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 5.4
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 19.9
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 5.9
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 3.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 9.6
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 3.1
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 8.2
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 9.2
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 3.4
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 18.8
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 9.0
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 11.7
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 2.9
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "schedule",
+       "waited_sec": 10.7
+      },
+      {
+       "side": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 4.8
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 4.4
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 2.8
+      },
+      {
+       "side": "right",
+       "reason": "schedule",
+       "waited_sec": 7.0
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      }
+     ],
+     "sightings": [
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 7.2
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 7.9
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 9.7
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 3.3
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 14.7
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 5.5
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 19.4
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 3.0
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 10.3
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 6.7
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 4.3
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 5.0
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 2.7
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 8.0
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 4.8
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "schedule",
+       "waited_sec": 13.2
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 9.2
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 13.2
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "schedule",
+       "waited_sec": 8.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "brain": "unwired",
+   "profile": {
+    "name": "unwired",
+    "wiring": "unwired",
+    "seed": null,
+    "weight_scale": 1.0,
+    "ring_resting_left": null,
+    "ring_resting_right": null,
+    "ring_sighting_left": null,
+    "ring_sighting_right": null,
+    "look_interval_sec": null,
+    "raise_interval_sec": null,
+    "frame_sec": null
+   },
+   "summary": {
+    "runs": 3,
+    "idle looks": 95,
+    "idle looks to the left": 68,
+    "idle side switches": "54 of 92",
+    "idle median wait (s)": 2.6,
+    "idle longest wait (s)": 30.1,
+    "idle waits over 30 s": 3,
+    "idle looks by drift": 0,
+    "idle looks by evidence": 0,
+    "idle looks by memory": 11,
+    "idle looks by habituation": 54,
+    "idle looks by guard": 30,
+    "idle looks by schedule": 0,
+    "sightings answered by the giant fiber": 3,
+    "next look back to the sighted side": "23 of 72",
+    "back after a left sighting": "12 of 36",
+    "back after a right sighting": "11 of 36",
+    "next looks to the left after any sighting": "37 of 72",
+    "next looks that never came": 0,
+    "next looks by drift": 0,
+    "next looks by evidence": 0,
+    "next looks by memory": 4,
+    "next looks by habituation": 5,
+    "next looks by guard": 63,
+    "next looks by schedule": 0,
+    "next look median wait (s)": 2.6
+   },
+   "run_summaries": [
+    {
+     "runs": 1,
+     "idle looks": 31,
+     "idle looks to the left": 22,
+     "idle side switches": "18 of 30",
+     "idle median wait (s)": 2.6,
+     "idle longest wait (s)": 30.1,
+     "idle waits over 30 s": 1,
+     "idle looks by drift": 0,
+     "idle looks by evidence": 0,
+     "idle looks by memory": 3,
+     "idle looks by habituation": 18,
+     "idle looks by guard": 10,
+     "idle looks by schedule": 0,
+     "sightings answered by the giant fiber": 2,
+     "next look back to the sighted side": "4 of 24",
+     "back after a left sighting": "2 of 12",
+     "back after a right sighting": "2 of 12",
+     "next looks to the left after any sighting": "12 of 24",
+     "next looks that never came": 0,
+     "next looks by drift": 0,
+     "next looks by evidence": 0,
+     "next looks by memory": 1,
+     "next looks by habituation": 1,
+     "next looks by guard": 22,
+     "next looks by schedule": 0,
+     "next look median wait (s)": 2.6
+    },
+    {
+     "runs": 1,
+     "idle looks": 33,
+     "idle looks to the left": 24,
+     "idle side switches": "18 of 32",
+     "idle median wait (s)": 2.6,
+     "idle longest wait (s)": 30.1,
+     "idle waits over 30 s": 1,
+     "idle looks by drift": 0,
+     "idle looks by evidence": 0,
+     "idle looks by memory": 5,
+     "idle looks by habituation": 18,
+     "idle looks by guard": 10,
+     "idle looks by schedule": 0,
+     "sightings answered by the giant fiber": 1,
+     "next look back to the sighted side": "16 of 24",
+     "back after a left sighting": "8 of 12",
+     "back after a right sighting": "8 of 12",
+     "next looks to the left after any sighting": "12 of 24",
+     "next looks that never came": 0,
+     "next looks by drift": 0,
+     "next looks by evidence": 0,
+     "next looks by memory": 1,
+     "next looks by habituation": 2,
+     "next looks by guard": 21,
+     "next looks by schedule": 0,
+     "next look median wait (s)": 2.6
+    },
+    {
+     "runs": 1,
+     "idle looks": 31,
+     "idle looks to the left": 22,
+     "idle side switches": "18 of 30",
+     "idle median wait (s)": 2.6,
+     "idle longest wait (s)": 30.1,
+     "idle waits over 30 s": 1,
+     "idle looks by drift": 0,
+     "idle looks by evidence": 0,
+     "idle looks by memory": 3,
+     "idle looks by habituation": 18,
+     "idle looks by guard": 10,
+     "idle looks by schedule": 0,
+     "sightings answered by the giant fiber": 0,
+     "next look back to the sighted side": "3 of 24",
+     "back after a left sighting": "2 of 12",
+     "back after a right sighting": "1 of 12",
+     "next looks to the left after any sighting": "13 of 24",
+     "next looks that never came": 0,
+     "next looks by drift": 0,
+     "next looks by evidence": 0,
+     "next looks by memory": 2,
+     "next looks by habituation": 2,
+     "next looks by guard": 20,
+     "next looks by schedule": 0,
+     "next look median wait (s)": 2.6
+    }
+   ],
+   "runs": [
+    {
+     "idle": [
+      {
+       "side": "left",
+       "reason": "guard",
+       "waited_sec": 30.1
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 2.7
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 22.4
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 22.4
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "memory",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 19.0
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "memory",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 19.0
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 22.4
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 22.4
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "memory",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 19.0
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 22.4
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      }
+     ],
+     "sightings": [
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": true,
+       "next": "left",
+       "reason": "memory",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 10.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      }
+     ]
+    },
+    {
+     "idle": [
+      {
+       "side": "left",
+       "reason": "guard",
+       "waited_sec": 30.1
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 2.7
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "memory",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 19.0
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 22.4
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "memory",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 19.0
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 22.4
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "memory",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 19.0
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 22.4
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 22.4
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "memory",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 19.0
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "memory",
+       "waited_sec": 2.6
+      }
+     ],
+     "sightings": [
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "memory",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": true,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 10.7
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      }
+     ]
+    },
+    {
+     "idle": [
+      {
+       "side": "left",
+       "reason": "guard",
+       "waited_sec": 30.1
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 2.7
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 22.4
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "memory",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 19.0
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 22.4
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "memory",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 19.0
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "memory",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 19.0
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 22.4
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 22.4
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "right",
+       "reason": "guard",
+       "waited_sec": 22.4
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "side": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      }
+     ],
+     "sightings": [
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "memory",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 10.1
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "memory",
+       "waited_sec": 16.2
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "habituation",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      },
+      {
+       "sighted": "left",
+       "giant_fiber": false,
+       "next": "right",
+       "reason": "guard",
+       "waited_sec": 17.6
+      },
+      {
+       "sighted": "right",
+       "giant_fiber": false,
+       "next": "left",
+       "reason": "guard",
+       "waited_sec": 2.6
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

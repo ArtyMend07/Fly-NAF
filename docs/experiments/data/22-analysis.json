@@ -1,0 +1,67 @@
+{
+ "brains": {
+  "FlyWire": {
+   "nights": 20,
+   "won": 5,
+   "win_rate": 0.25,
+   "survived_mean_sec": 396.915,
+   "survived_sd_sec": 135.11493070715758
+  },
+  "matched 0": {
+   "nights": 20,
+   "won": 0,
+   "win_rate": 0,
+   "survived_mean_sec": 300.44,
+   "survived_sd_sec": 4.607933661803192
+  },
+  "matched 1": {
+   "nights": 20,
+   "won": 0,
+   "win_rate": 0,
+   "survived_mean_sec": 241.81,
+   "survived_sd_sec": 112.7158182519673
+  },
+  "matched 2": {
+   "nights": 20,
+   "won": 0,
+   "win_rate": 0,
+   "survived_mean_sec": 297.24,
+   "survived_sd_sec": 16.271072167306126
+  },
+  "rule": {
+   "nights": 20,
+   "won": 2,
+   "win_rate": 0.1,
+   "survived_mean_sec": 363.49,
+   "survived_sd_sec": 141.37098228271228
+  }
+ },
+ "flywire_against_the_shuffles": {
+  "survived_sec": {
+   "difference": 117.08500000000004,
+   "ci_low": 54.660000000000025,
+   "ci_high": 175.83166666666665,
+   "reading": "helps"
+  },
+  "won": {
+   "difference": 0.25,
+   "ci_low": 0.05,
+   "ci_high": 0.45,
+   "reading": "helps"
+  }
+ },
+ "flywire_against_the_baseline": {
+  "survived_sec": {
+   "difference": 33.42500000000001,
+   "ci_low": -49.914999999999964,
+   "ci_high": 116.04000000000002,
+   "reading": "no difference"
+  },
+  "won": {
+   "difference": 0.15,
+   "ci_low": -0.09999999999999999,
+   "ci_high": 0.4,
+   "reading": "no difference"
+  }
+ }
+}

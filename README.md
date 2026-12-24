@@ -194,7 +194,8 @@ uv run python run.py
 
 On Windows, double-clicking `Fly-NAF.bat` does the same. `run.py` is the only
 entry point, `src/flynaf/main.py` wires a night together and `src/flynaf/night/` holds its
-parts (ADR 0024).
+parts. The traces are written by `src/flynaf/recording/` and played back by
+`src/flynaf/replay/` (ADR 0024).
 
 A launcher window opens with the two choices the game's menu offers, New Game
 and Continue, and the night the save file is on. Picking one opens the game
@@ -216,6 +217,8 @@ brings it to the front, and the menu choice is left to you during the ten
 seconds before the fly starts. The launcher never clicks a game it did not open
 itself, because a game that was already running may be in the middle of a
 night.
+
+`--brain NAME` plays the night with another brain from `src/flynaf/brains.py` or `src/flynaf/brain_profiles.json`, such as `"matched 0"` or `rule`, and the trace and the report name the brain that played. `uv run python -m flynaf.scripts.run_nights` plays a batch of nights this way, writing the night into the save and closing the game after each one.
 
 `--manual`, or the button at the bottom of the launcher, keeps the old flow. The
 brain loads, the activity panel opens over the office, and a ten second
@@ -255,10 +258,12 @@ uv run python -m flynaf.scripts.find_motor_pathway --source LC9 --target DNp09
 The first drives each tablet channel into the running engine with the inhibitors on and prints which descending neuron answers and on which frame, the table ADR 0026 rests on. The second prints the cheapest excitatory path between any two FlyWire cell types.
 
 ```bash
-uv run python -m flynaf.scripts.measure_controls
+uv run python -m flynaf.scripts.measure_controls --trace examples/night-3-2026-10-16.jsonl
 ```
 
-This one asks whether the wiring plays or the code around it does. It runs the same stimuli and the latest recorded night through the FlyWire brain and through three controls borrowed from other projects in the awesome-fly list: the connectome shuffled so that every neuron keeps its in-degree, its out-degree and the weights it sends while each connection goes to a random target, as [drosophila-brain-mlx](https://github.com/Kisame76/drosophila-brain-mlx#does-the-wiring-matter) does; the eyes swapped left for right, as [Doodle Fly](https://github.com/dtecx/doodle-fly#is-it-really-playing) does; and the camera inhibitors with their outgoing synapses cut. On the night 3 of 2026-10-16 the FlyWire brain answered 7 of 8 hallway threats on the side of the threat, three shuffles answered 0, 3 and 3 and fired the Giant Fiber on 161 to 394 idle frames against 11, the swapped eyes answered all 7 on the wrong side, and with the inhibitors cut the Giant Fiber fired through the raised tablet. It takes about 35 minutes, and experiment 17 has the tables.
+This one asks whether the wiring plays or the code around it does. It runs the same stimuli and the recorded night given through the FlyWire brain and through three controls borrowed from other projects in the awesome-fly list: the connectome shuffled so that every neuron keeps its in-degree, its out-degree and the weights it sends while each connection goes to a random target, as [drosophila-brain-mlx](https://github.com/Kisame76/drosophila-brain-mlx#does-the-wiring-matter) does; the eyes swapped left for right, as [Doodle Fly](https://github.com/dtecx/doodle-fly#is-it-really-playing) does; and the camera inhibitors with their outgoing synapses cut. On the night 3 of 2026-10-16 the FlyWire brain answered 7 of 8 hallway threats on the side of the threat, three shuffles answered 0, 3 and 3 and fired the Giant Fiber on 161 to 394 idle frames against 11, the swapped eyes answered all 7 on the wrong side, and with the inhibitors cut the Giant Fiber fired through the raised tablet. It takes about 35 minutes, and experiment 17 has the tables.
+
+Those shuffles ran with the gain and the memory constants measured on the FlyWire brain. `uv run python -m flynaf.scripts.calibrate_brains` gives each shuffle its own, a factor on every weight that brings its resting activity within 30 percent of FlyWire's and ring constants measured on its own ring neurons, and stores it as a brain called `matched N`. `measure_controls --brains` then takes any brain by name, the calibrated shuffles and `rule`, a player with no connectome that answers the same input with fixed reflexes. Five calibrated shuffles answered 3.1 of the 8 threats on average against FlyWire's 7, while the rule answered all 8, since the threat count is the vision's own output. Experiment 21 has the tables, and experiment 22 sets out the live nights that compare FlyWire, three of those shuffles and the rule on how long each one lasts.
 
 Every run also writes a trace to `logs/traces/`, one line per engine frame,
 carrying the input the eyes produced and what the descending neurons did with
@@ -280,7 +285,7 @@ uv run python -m flynaf.scripts.audit_night 3
 
 reads those frames next to the trace, for the night given: the power spent by the office, the tablet, each door and the lights, read off the HUD and minute by minute, whether anyone was at the window of each shut door, every stretch in which a door on screen was not where the fly believed it was, how much of the battery went where the HUD does not show it when the power ran out, and what each look at CAM 1C read. Each audit is saved to `logs/audits/` so nights can be compared, and ADR 0019 has the rules it uses.
 
-The browser page is built from the same replay. `uv run python -m flynaf.replay_page record`
+The browser page is built from the same replay. `uv run python -m flynaf.replay.page record`
 runs the bundled night through the engine and keeps every spike in
 `examples/night-3-page/`, and the `pages` workflow publishes the panel with a player
 on top. The page holds numbers only, no frame of the game, and the neuron positions
@@ -333,7 +338,10 @@ recorded nights to show why the last look at a camera fades over 30 seconds.
 Experiment 19 runs the look loop with no game on the FlyWire brain, on shuffled
 wiring and on a brain without synapses, to find which part of the choice of
 hallway depends on the wiring, and experiment 20 reads every saved hallway again
-with the looming eye.
+with the looming eye. Experiment 21 calibrates the shuffles the way the FlyWire
+brain was calibrated and repeats experiments 17 and 19 with them and with a
+player that has no connectome, and experiment 22 fixed the hundred live nights
+that compare them before any was played.
 
 ## Licensing and credits
 
@@ -383,3 +391,4 @@ Five Nights at Freddy's is by Scott Cawthon and is not affiliated with this proj
 | 1.29 | Added the Ubuntu runner to the tests and pointed to experiment 18 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-24 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-24 |
 | 1.30 | Described the looming eye and pointed to experiments 19 and 20 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-26 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-26 |
 | 1.31 | Described how a night ends by itself | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-26 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-26 |
+| 1.32 | Pointed the controls at the committed night, added the calibrated shuffles, the rule and `--brain`, and pointed to experiments 21 and 22 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 |

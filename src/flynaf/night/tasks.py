@@ -7,19 +7,19 @@ from flynaf.env.input_controller import FNAFController
 from flynaf.env.night_end import STATIC
 from flynaf.env.vision import FNAFVision
 from flynaf.night.calibration import calibrate
-from flynaf.night.doors import DoorControl
+from flynaf.night.doors import DoorControl, door_matches_belief
 from flynaf.night.engine import ConnectomeEngine
 from flynaf.night.hallway import FULL_FIELD_LOOM, ThresholdEye, without_side
 from flynaf.night.lights import set_light
 from flynaf.night.memory import Memories, OrientationMemory, quickened
 from flynaf.night.monitor import MonitorControl
 from flynaf.night.motor import await_motor
+from flynaf.night.search_drive import ExploreDrive, SearchDrive
 from flynaf.night.state import SaccadeRequest, SensoryState
 from flynaf.night.tablet.senses import BlindSenses
 from flynaf.night.tablet.watch import IdleTablet
-from flynaf.recorder import SessionRecorder
-from flynaf.search_drive import ExploreDrive, SearchDrive
-from flynaf.telemetry import ConnectomeTelemetry
+from flynaf.recording.recorder import SessionRecorder
+from flynaf.recording.telemetry import ConnectomeTelemetry
 
 _log = logging.getLogger(__name__)
 
@@ -118,6 +118,7 @@ async def saccade_task(
         lit = await set_light(vision, controller, side, True)
         if not lit:
             _log.warning('the %s light would not come on, the hallway is read in the dark', side)
+        await door_matches_belief(vision, controller, state, telemetry, side, clock.now())
         await asyncio.sleep(config.FORAGING_PARAMS.light_activation_settle_sec)
 
         contrast, frames, driven, fired = await observe_hallway(engine, vision, state, side)
@@ -148,6 +149,8 @@ async def engine_task(
     trace: SessionRecorder | None = None,
     tablet=None,
     memories: Memories | None = None,
+    search: SearchDrive | None = None,
+    explore: ExploreDrive | None = None,
 ):
     await warm_up(engine, telemetry)
     await calibration_done.wait()
@@ -155,8 +158,8 @@ async def engine_task(
     tablet = tablet or IdleTablet()
     memories = memories or Memories()
 
-    search = SearchDrive(engine.sensory_span)
-    explore = ExploreDrive()
+    search = search or SearchDrive(engine.sensory_span)
+    explore = explore or ExploreDrive()
     monitor = MonitorControl(vision, controller, telemetry, state, tablet)
     doors = DoorControl(controller, telemetry, state, memories.defence)
     last_frame_at = clock.now()

@@ -124,6 +124,17 @@ def window_pid(handle: int) -> int:
         return 0
 
 
+def end_window_process(handle: int) -> bool:
+    pid = window_pid(handle)
+    if not pid:
+        return False
+    try:
+        os.kill(pid, signal.SIGTERM)
+    except OSError:
+        return False
+    return True
+
+
 def window_process(handle: int) -> str:
     pid = window_pid(handle)
     if not pid:

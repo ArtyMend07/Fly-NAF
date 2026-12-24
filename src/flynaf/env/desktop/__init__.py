@@ -72,6 +72,10 @@ def window_process(handle: int) -> str:
     return _backend.window_process(handle)
 
 
+def end_window_process(handle: int) -> bool:
+    return _backend.end_window_process(handle)
+
+
 def window_rect(handle: int):
     return _backend.window_rect(handle)
 

@@ -9,12 +9,13 @@ import statistics
 import cv2
 import numpy as np
 
-from flynaf import config, recorder
+from flynaf import config
 from flynaf.env import hallway_bank
 from flynaf.env.frame_recorder import frame_time
 from flynaf.night.engine import ConnectomeEngine
 from flynaf.night.hallway import LoomingEye
 from flynaf.night.state import SensoryState
+from flynaf.recording import recorder
 
 LOGS = os.path.join(config.PROJECT_ROOT, 'logs')
 LOOMING_EYE = 'looming eye'

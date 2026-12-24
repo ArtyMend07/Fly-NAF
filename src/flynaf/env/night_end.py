@@ -5,8 +5,8 @@ import cv2
 import numpy as np
 
 from flynaf import clock, config
-from flynaf.audit.hud import to_design, usage_bars
 from flynaf.env import anchor, capture
+from flynaf.env.hud import to_design, usage_bars
 
 DARK = 'dark'
 STATIC = 'static'
@@ -16,6 +16,16 @@ def read_screen(frame: np.ndarray) -> tuple:
     design = to_design(frame)
     gray = cv2.cvtColor(design, cv2.COLOR_BGR2GRAY)
     return usage_bars(design) > 0, float(gray.mean())
+
+
+def shows_the_clock(frame: np.ndarray, params=None) -> bool:
+    params = params or config.NIGHT_END
+    gray = cv2.cvtColor(to_design(frame), cv2.COLOR_BGR2GRAY)
+    top, bottom = params.clock_text_rows
+    left, right = params.clock_text_columns
+    dark = (gray < params.clock_dark_level).mean()
+    text = (gray[top:bottom, left:right] >= params.clock_text_level).mean()
+    return bool(dark >= params.clock_dark_share and text >= params.clock_text_share)
 
 
 class NightEnd:

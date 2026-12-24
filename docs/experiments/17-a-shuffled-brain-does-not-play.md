@@ -98,7 +98,26 @@ That is about 53 seconds of door and 19 of light in 304 seconds, roughly 7 perce
 - Whether 21 seconds of hold after an empty cove is enough. Foxy runs 25 seconds after leaving the cove, and the fly has to read the cove again before then. Vigilance brings the tablet back sooner, and a cove still empty fires DNp04 and adds to the state. Since 2026-10-21 the question is gone: a door shut from the cove also waits for a view of the cove in which nothing looms, and with the door shut DNp09 follows the cove to CAM 2A, which sends Foxy at once (ADR 0026, version 1.8).
 - `test_inhibition.py::test_metu4_adds_nothing_to_what_the_descending_neurons_do_on_a_sighting` fails about two runs in three on the right side, by 5 Giant Fiber frames against a tolerance of 3.5. Nothing in this change touches what it stimulates, and it is left for a separate look.
 
+### Amendment, 2026-11-05: What The Recorded Night Cannot Say
+
+A catalogue that follows these projects re-read this experiment on 31 October, kept the wiring result as "helps" and rated the comparison unfair and weak, because the game constants were set on the FlyWire brain, the test was one night, open loop, without its raw logs and without a player that has no brain ([Digital Fly Lab, 28th check](https://shaduf.ai/p/digital-fly-catalog/reports/2026-10-31-run28/)). Going back over it I agree with every point, and found three more.
+
+The 7 of 8 is not a test a brain could lose to a script. `NightWatch` counts a threat as a run of frames in which `left_rate` or `right_rate` is above zero, and that rate is the hallway the vision already thresholded before the brain got it. Anything that closes the door of the side whose rate is up answers all 8 on the right side in the first frame and never fires on an idle one. What the table does show is that the FlyWire wiring carries that signal to the Giant Fiber of the right side, where the shuffles mostly did not.
+
+The shuffles were not given the calibration the FlyWire brain got. ADR 0013 set `arousal_multiplier` by how the FlyWire network behaved at rest, the shuffles ran with the same 3.0, and they fired the Giant Fiber on 163 to 405 frames against 18.
+
+The defensive state was found on this night and the fix was measured on this night, so the 141 idle frames and the 11 after the change come from the trace that suggested the change. Nothing in the comparison was held out.
+
+The command above replayed whatever trace was newest in `logs/traces/`, which was this night only until the next one was recorded, and the trace itself was never committed. `measure_controls` now refuses to run without `--trace`, the night is in `examples/night-3-2026-10-16.jsonl`, and the result records the commit, the trace's hash and every setting. Replayed again on 5 November from commit 64cdef2, FlyWire answered 7 of 8 again and the shuffles 2, 4 and 4 against 0, 3 and 3, which is how far one replay of the same brain moves.
+
+```bash
+uv run python -m flynaf.scripts.measure_controls --trace examples/night-3-2026-10-16.jsonl --seeds 0 1 2
+```
+
+Both runs are in [`data/17-controls.json`](data/17-controls.json) and [`data/17-controls-reproduced.json`](data/17-controls-reproduced.json). The title also promises more than was measured, since no shuffled brain ever played a night. [Experiment 21](21-tuned-equally.md) calibrates the shuffles the way the FlyWire brain was calibrated and puts a player with no connectome through the same replay, and [experiment 22](22-a-hundred-nights-decided-before-they-were-played.md) sets out the live nights.
+
 | Version | Description | Author(s) | Date | Reviewer(s) | Review Date |
 |---|---|---|---|---|---|
 | 1.0 | Shuffled wiring, swapped eyes and cut inhibitors against the FlyWire brain on stimuli and on a recorded night, and the defensive state moved out of the eye into the door hold | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-17 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-17 |
 | 1.1 | Noted that the left door no longer races Foxy's 25 seconds | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-21 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-21 |
+| 1.2 | Recorded what the replayed night cannot show, committed the night and both runs, and pointed to the calibrated controls | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 |

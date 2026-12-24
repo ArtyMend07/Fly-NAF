@@ -3,7 +3,7 @@ import math
 import pytest
 
 from flynaf import config
-from flynaf.search_drive import ExploreDrive, membrane_leak_per_step
+from flynaf.night.search_drive import ExploreDrive, membrane_leak_per_step
 
 P = config.EXPLORE_DYNAMICS
 

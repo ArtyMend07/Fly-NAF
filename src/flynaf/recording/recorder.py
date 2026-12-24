@@ -1,11 +1,12 @@
 import glob
+import gzip
 import json
 import logging
 import os
 import threading
 from datetime import datetime
 
-from flynaf import config
+from flynaf import config, tuning
 
 _log = logging.getLogger(__name__)
 
@@ -29,16 +30,11 @@ def latest_trace(folder: str = TRACES_FOLDER) -> str | None:
 
 def _settings() -> dict:
     simulation = config.SIMULATION_PARAMS
-    foraging = config.FORAGING_PARAMS
-    search = config.SEARCH_DYNAMICS
+    tuned = {knob.name: getattr(getattr(config, knob.singleton), knob.field) for knob in tuning.KNOBS}
     return {
-        'arousal_multiplier': simulation.arousal_multiplier,
         'base_sensory_rate_hz': simulation.base_sensory_rate_hz,
         'steps_per_frame': simulation.steps_per_frame,
-        'target_fps': simulation.target_fps,
-        'subliminal_noise_hz': foraging.subliminal_noise_hz,
-        'mse_threshold': foraging.mse_threshold,
-        'starvation_sec': search.starvation_sec,
+        **tuned,
     }
 
 
@@ -47,7 +43,7 @@ def _rounded(drive: dict) -> dict:
 
 
 class SessionRecorder:
-    def __init__(self, path: str | None = None, enabled: bool = True):
+    def __init__(self, path: str | None = None, enabled: bool = True, brain: dict | None = None):
         self.enabled = enabled
         self.path = path or default_path()
         self.frames = 0
@@ -62,6 +58,7 @@ class SessionRecorder:
             'recorded_at': datetime.now().isoformat(timespec='seconds'),
             'connectome': os.path.basename(config.CONNECTIVITY_PARQUET),
             'settings': _settings(),
+            'brain': brain or {'name': 'FlyWire', 'wiring': 'flywire'},
         })
 
     def _write(self, payload: dict):
@@ -119,9 +116,15 @@ class SessionRecorder:
         _log.info('trace written to %s (%d frames)', self.path, self.frames)
 
 
+def open_trace(path: str):
+    if path.endswith('.gz'):
+        return gzip.open(path, 'rt', encoding='utf-8')
+    return open(path, 'r', encoding='utf-8')
+
+
 def load_trace(path: str) -> tuple:
     header, frames, events = {}, [], []
-    with open(path, 'r', encoding='utf-8') as handle:
+    with open_trace(path) as handle:
         for line in handle:
             line = line.strip()
             if not line:

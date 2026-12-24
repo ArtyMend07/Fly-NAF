@@ -1,0 +1,297 @@
+{
+ "provenance": {
+  "measured_at": "2026-11-07T16:45:58",
+  "commit": "9330e38672f4f54395ec46ca499a64e7a7fbd4cc",
+  "uncommitted_changes": false,
+  "arguments": {
+   "traces": [
+    "logs/traces/trace_20261016_215413.jsonl",
+    "logs/traces/trace_20261016_220041.jsonl",
+    "logs/traces/trace_20261016_220835.jsonl",
+    "logs/traces/trace_20261016_223256.jsonl",
+    "logs/traces/trace_20261016_223555.jsonl",
+    "logs/traces/trace_20261016_224302.jsonl",
+    "logs/traces/trace_20261016_234417.jsonl",
+    "logs/traces/trace_20261016_235445.jsonl",
+    "logs/traces/trace_20261021_173244.jsonl",
+    "logs/traces/trace_20261021_210713.jsonl",
+    "logs/traces/trace_20261021_221530.jsonl",
+    "logs/traces/trace_20261021_234951.jsonl",
+    "logs/traces/trace_20261021_235649.jsonl",
+    "logs/traces/trace_20261022_001329.jsonl",
+    "logs/traces/trace_20261026_165737.jsonl",
+    "logs/traces/trace_20261026_193425.jsonl",
+    "logs/traces/trace_20261026_195105.jsonl"
+   ],
+   "audits": "logs/audits",
+   "out": "docs/experiments/data/nights"
+  },
+  "inputs": {
+   "trace 0": {
+    "path": "logs/traces/trace_20261016_215413.jsonl",
+    "sha256": "3eca115527c8da3f1b2118686156a72486f76fd53fe0b15703a7e402407a5836"
+   },
+   "trace 1": {
+    "path": "logs/traces/trace_20261016_220041.jsonl",
+    "sha256": "0cad15f3e233f65cec874c0b30884b26eb056f55e373b8cbec53206f21f3441c"
+   },
+   "trace 2": {
+    "path": "logs/traces/trace_20261016_220835.jsonl",
+    "sha256": "765a8652e3d244cc0837be74052c1a9ed5d0a508faceea2cdc24af6d6b51963e"
+   },
+   "trace 3": {
+    "path": "logs/traces/trace_20261016_223256.jsonl",
+    "sha256": "3c776aa0ca65186840de0a4938b18a78a1bf61fb28937c89d8f855cd81bc4032"
+   },
+   "trace 4": {
+    "path": "logs/traces/trace_20261016_223555.jsonl",
+    "sha256": "173efe00fc8ba4f1f3cd336d85a2d538c8290784653fc0b93bf0c8ca9c8fa76f"
+   },
+   "trace 5": {
+    "path": "logs/traces/trace_20261016_224302.jsonl",
+    "sha256": "29684c9817376a2f0585dde21716a113f4e35648667bef36a1b600dba215b8d2"
+   },
+   "trace 6": {
+    "path": "logs/traces/trace_20261016_234417.jsonl",
+    "sha256": "77725808e2939f1f0486175c9caf030597d4484c75841de4c9b9df079d9f8a4e"
+   },
+   "trace 7": {
+    "path": "logs/traces/trace_20261016_235445.jsonl",
+    "sha256": "0c40c73d4c16141add82a231cbe9b383949903f063615d594dcfc3cae41ef4a4"
+   },
+   "trace 8": {
+    "path": "logs/traces/trace_20261021_173244.jsonl",
+    "sha256": "248d6b2d7a8128fd3da4953072f8c05d97e0d7fd86c00461cd9d0d5a4fdcec3c"
+   },
+   "trace 9": {
+    "path": "logs/traces/trace_20261021_210713.jsonl",
+    "sha256": "99c057110ab2bc3d0dc011d20a694fb7e90df70415865d3b50fc4314dbe2c04c"
+   },
+   "trace 10": {
+    "path": "logs/traces/trace_20261021_221530.jsonl",
+    "sha256": "933b3af9745f04c734c085c03c8bad320ca4134fde1d58547933dd8ed6211fcb"
+   },
+   "trace 11": {
+    "path": "logs/traces/trace_20261021_234951.jsonl",
+    "sha256": "2c351c21f8c11a848bdfeda745073080b846ffd2dc2a6d30ce05a9175d364529"
+   },
+   "trace 12": {
+    "path": "logs/traces/trace_20261021_235649.jsonl",
+    "sha256": "2257ea2a058f4c3b6fa7a4a5d278320ad7c7247351a8bff86c393bba01333a61"
+   },
+   "trace 13": {
+    "path": "logs/traces/trace_20261022_001329.jsonl",
+    "sha256": "8e076718cfc8e45ad16f76b0932b06e69ab05d21e9e42280bff937068474ef5d"
+   },
+   "trace 14": {
+    "path": "logs/traces/trace_20261026_165737.jsonl",
+    "sha256": "d21742ade1b418dc6b8f8bb5bb09d3620543d01eb7510b69cf2f8eaee84874f9"
+   },
+   "trace 15": {
+    "path": "logs/traces/trace_20261026_193425.jsonl",
+    "sha256": "ebd81df8ca29cd1514d599a105bec4d29c8aaf23f1e57f1376dcd3246431ff38"
+   },
+   "trace 16": {
+    "path": "logs/traces/trace_20261026_195105.jsonl",
+    "sha256": "1ea38d3a538eab660e4f54542ed887e3a55bff5cd504cc454fc778750f0659b1"
+   }
+  },
+  "settings": {
+   "SIMULATION_PARAMS": {
+    "base_sensory_rate_hz": 1000.0,
+    "steps_per_frame": 2,
+    "target_fps": 10,
+    "arousal_multiplier": 3.0,
+    "settle_window_frames": 10,
+    "settle_growth_ratio": 1.2,
+    "settle_max_frames": 200
+   },
+   "NEURAL_PARAMS": {
+    "tau_syn": 5.0,
+    "t_delay": 1.0,
+    "v0": -52.0,
+    "v_reset": -52.0,
+    "v_rest": -52.0,
+    "v_threshold": -45.0,
+    "tau_mem": 20.0,
+    "t_refrac": 2.2,
+    "scale_poisson": 250,
+    "w_scale": 0.275,
+    "dt": 1.0
+   },
+   "FORAGING_PARAMS": {
+    "subliminal_noise_hz": 1.0,
+    "mse_threshold": 40.0,
+    "light_inspection_frames": 12,
+    "light_quiet_frames": 4,
+    "light_inspection_max_sec": 8.0,
+    "light_activation_settle_sec": 0.4,
+    "motor_refractory_sec": 2.0,
+    "camera_refractory_sec": 15.0,
+    "saccade_refractory_sec": 2.5,
+    "camera_watch_max_sec": 6.0,
+    "camera_watch_min_sec": 2.0,
+    "arousal_quickening": 2.0,
+    "camera_release_forage_bias": 0.5,
+    "closed_door_mse_threshold": 30.0
+   },
+   "SEARCH_DYNAMICS": {
+    "bound": 1.0,
+    "drive_leak_per_frame": 0.9,
+    "gain_ratio": 0.7,
+    "baseline_tau_frames": 500.0,
+    "scale_tau_frames": 300.0,
+    "habituation_leak_per_frame": 0.985,
+    "habituation_gain": 3.0,
+    "view_habituation_leak_per_frame": 0.995,
+    "evidence_gain": 4.0,
+    "memory_gain": 3.0,
+    "starvation_sec": 30.0
+   },
+   "EXPLORE_DYNAMICS": {
+    "bound": 1.0,
+    "gain_ratio": 1.0,
+    "arousal_gain": 1.0,
+    "baseline_tau_frames": 500.0,
+    "scale_tau_frames": 300.0,
+    "release_ratio": 0.4
+   },
+   "MEMORY_DYNAMICS": {
+    "orientation_sec": 4.0,
+    "ring_resting_left": 0.069,
+    "ring_resting_right": 0.321,
+    "ring_sighting_left": 15.7,
+    "ring_sighting_right": 33.8,
+    "defence_sec": 15.0,
+    "threat_per_escape": 1.0,
+    "vigilance_sec": 30.0
+   },
+   "DOOR_DYNAMICS": {
+    "hold_leak_per_frame": 0.972,
+    "release_threshold": 0.25,
+    "motion_settle_sec": 0.5
+   }
+  }
+ },
+ "nights": [
+  {
+   "trace": "trace_20261016_215413.jsonl.gz",
+   "night": null,
+   "frames": 1640,
+   "ends_at_sec": null,
+   "end_from": null
+  },
+  {
+   "trace": "trace_20261016_220041.jsonl.gz",
+   "night": null,
+   "frames": 87,
+   "ends_at_sec": null,
+   "end_from": null
+  },
+  {
+   "trace": "trace_20261016_220835.jsonl.gz",
+   "night": null,
+   "frames": 1716,
+   "ends_at_sec": null,
+   "end_from": null
+  },
+  {
+   "trace": "trace_20261016_223256.jsonl.gz",
+   "night": null,
+   "frames": 65,
+   "ends_at_sec": null,
+   "end_from": null
+  },
+  {
+   "trace": "trace_20261016_223555.jsonl.gz",
+   "night": null,
+   "frames": 1825,
+   "ends_at_sec": null,
+   "end_from": null
+  },
+  {
+   "trace": "trace_20261016_224302.jsonl.gz",
+   "night": null,
+   "frames": 4226,
+   "ends_at_sec": null,
+   "end_from": null
+  },
+  {
+   "trace": "trace_20261016_234417.jsonl.gz",
+   "night": null,
+   "frames": 1813,
+   "ends_at_sec": null,
+   "end_from": null
+  },
+  {
+   "trace": "trace_20261016_235445.jsonl.gz",
+   "night": null,
+   "frames": 2618,
+   "ends_at_sec": null,
+   "end_from": null
+  },
+  {
+   "trace": "trace_20261021_173244.jsonl.gz",
+   "night": null,
+   "frames": 4588,
+   "ends_at_sec": null,
+   "end_from": null
+  },
+  {
+   "trace": "trace_20261021_210713.jsonl.gz",
+   "night": 3,
+   "frames": 5526,
+   "ends_at_sec": 533.924,
+   "end_from": "power meter left the screen in the frames"
+  },
+  {
+   "trace": "trace_20261021_221530.jsonl.gz",
+   "night": 4,
+   "frames": 3469,
+   "ends_at_sec": 382.887,
+   "end_from": "power meter left the screen in the frames"
+  },
+  {
+   "trace": "trace_20261021_234951.jsonl.gz",
+   "night": 4,
+   "frames": 1431,
+   "ends_at_sec": 192.49,
+   "end_from": "power meter left the screen in the frames"
+  },
+  {
+   "trace": "trace_20261021_235649.jsonl.gz",
+   "night": 4,
+   "frames": 1628,
+   "ends_at_sec": 209.157,
+   "end_from": "power meter left the screen in the frames"
+  },
+  {
+   "trace": "trace_20261022_001329.jsonl.gz",
+   "night": 4,
+   "frames": 3271,
+   "ends_at_sec": 400.96,
+   "end_from": "power meter left the screen in the frames"
+  },
+  {
+   "trace": "trace_20261026_165737.jsonl.gz",
+   "night": 4,
+   "frames": 8232,
+   "ends_at_sec": 201.025,
+   "end_from": "power meter left the screen in the frames"
+  },
+  {
+   "trace": "trace_20261026_193425.jsonl.gz",
+   "night": 4,
+   "frames": 818,
+   "ends_at_sec": 97.055,
+   "end_from": "power meter left the screen in the frames"
+  },
+  {
+   "trace": "trace_20261026_195105.jsonl.gz",
+   "night": 4,
+   "frames": 2243,
+   "ends_at_sec": 294.4817,
+   "end_from": "night over event"
+  }
+ ]
+}

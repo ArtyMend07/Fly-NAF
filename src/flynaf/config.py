@@ -80,6 +80,8 @@ class VisionDynamics:
     reference_sweep_sec: float = 4.0
     bank_tolerance_mse: float = 5.0
     light_button_half_size: int = 10
+    door_button_half_size: int = 8
+    door_button_colour_margin: float = 40.0
     light_button_lit_level: float = 140.0
     light_check_interval_sec: float = 0.08
 
@@ -104,6 +106,12 @@ class NightEnd:
     ending_watch_sec: float = 60.0
     last_look_frames: int = 20
     ending_hold_sec: float = 6.0
+    clock_dark_level: int = 15
+    clock_dark_share: float = 0.97
+    clock_text_level: int = 200
+    clock_text_share: float = 0.03
+    clock_text_rows: tuple = (250, 380)
+    clock_text_columns: tuple = (480, 800)
 
 
 @dataclass(frozen=True)
@@ -167,6 +175,46 @@ class FrameRecording:
 
 
 @dataclass(frozen=True)
+class PanelLane:
+    label: str
+    keys: tuple
+    colour: tuple
+    style: str
+
+
+@dataclass(frozen=True)
+class NightClip:
+    playback_fps: float = 10.0
+    codecs: tuple = ('avc1', 'mp4v')
+    width: int = 960
+    caption_height: int = 44
+    caption_scale: float = 0.6
+    caption_colour: tuple = (255, 255, 255)
+    caption_margin: int = 14
+    longest_clip_sec: float = 15.5
+    panel_width: int = 440
+    panel_background: tuple = (24, 18, 18)
+    panel_window_sec: float = 20.0
+    panel_title: str = 'FlyWire connectome, as recorded live'
+    panel_title_height: int = 40
+    panel_footer_height: int = 30
+    panel_label_height: int = 20
+    panel_label_scale: float = 0.45
+    panel_title_scale: float = 0.55
+    panel_axis_colour: tuple = (90, 90, 90)
+    panel_margin: int = 12
+    spike_thickness: int = 2
+    lanes: tuple = (
+        PanelLane('DNp04 spike, looming escape', ('escape_left', 'escape_right'), (80, 80, 255), 'spike'),
+        PanelLane('DNp09 spike, raise the tablet', ('explore_spike',), (255, 200, 80), 'spike'),
+        PanelLane('tablet up', ('camera_open',), (200, 110, 190), 'band'),
+        PanelLane('left door closed', ('door_left',), (90, 200, 90), 'band'),
+        PanelLane('right door closed', ('door_right',), (90, 200, 90), 'band'),
+        PanelLane('arousal', ('arousal',), (60, 170, 255), 'level'),
+    )
+
+
+@dataclass(frozen=True)
 class NightAudit:
     usage_bar_rows: tuple = (664, 682)
     usage_bar_centres: tuple = (129, 150, 171, 192, 213)
@@ -174,8 +222,6 @@ class NightAudit:
     usage_bar_flatness: float = 40.0
     usage_bar_lit_level: int = 180
     usage_bar_blue_ceiling: int = 90
-    button_half_size: int = 8
-    button_colour_margin: int = 40
     full_battery_percent: float = 100.0
     percent_per_bar_second: float = 0.1
     night_drain_percent: float = 0.1
@@ -231,6 +277,7 @@ class SearchDynamics:
     view_habituation_leak_per_frame: float = 0.995
     evidence_gain: float = 4.0
     memory_gain: float = 3.0
+    arousal_gain: float = 1.0
     starvation_sec: float = 30.0
 
 
@@ -361,6 +408,7 @@ CAMERA_DETECTION = CameraDetection()
 BRAIN_VIEW = BrainView()
 GAME_LAUNCHER = GameLauncher()
 FRAME_RECORDING = FrameRecording()
+NIGHT_CLIP = NightClip()
 NIGHT_AUDIT = NightAudit()
 EXPLORE_DYNAMICS = ExploreDynamics()
 SEARCH_DYNAMICS = SearchDynamics()
