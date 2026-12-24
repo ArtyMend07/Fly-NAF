@@ -5,8 +5,8 @@ import cv2
 import numpy as np
 
 from flynaf import clock, config
-from flynaf.audit.hud import to_design, usage_bars
 from flynaf.env import anchor, capture
+from flynaf.env.hud import to_design, usage_bars
 
 DARK = 'dark'
 STATIC = 'static'

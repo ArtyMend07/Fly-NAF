@@ -86,9 +86,12 @@ Recording and replay are two packages because the night writes through the first
 
 `main.py`, `launcher.py`, `brains.py`, `config.py`, `tuning.py`, `overrides.py`, `provenance.py` and `clock.py` stay at the root. The first three assemble a run out of the packages, and the others serve all of them. `python -m flynaf.replay` still works, and the page is now built with `python -m flynaf.replay.page`. Records written before this date name the old paths.
 
+`audit/hud.py` moves to `env/hud.py`. It reads the power meter, the buttons and the tablet off a frame of the game, and `env/night_end.py` needed it live, so `env` imported `audit` while `audit` imported `env`. Now `audit` depends on `env` and nothing in `env` depends on `audit`.
+
 | Version | Description | Author(s) | Date | Reviewer(s) | Review Date |
 |---|---|---|---|---|---|
 | 1.0 | Recorded the split of main into the night package | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-09-30 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-09-30 |
 | 1.1 | Updated the monitor row after the office reference was retired | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-01 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-01 |
 | 1.2 | Let a night run any brain by name, calibrated shuffles and a rule with no connectome included | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 |
 | 1.3 | Moved ten loose modules into the recording, replay, night and neural packages | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-23 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-23 |
+| 1.4 | Moved the reading of the HUD into the env package, which ended the import cycle between env and audit | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-23 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-23 |
