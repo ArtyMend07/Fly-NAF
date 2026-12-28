@@ -1,0 +1,1304 @@
+{
+ "provenance": {
+  "measured_at": "2026-12-28T11:32:32",
+  "commit": "1bd0216067c303be35a79a5bca6cd88a6c7f15ef",
+  "uncommitted_changes": false,
+  "arguments": {
+   "traces": [
+    "logs/traces/trace_20261218_172302.jsonl",
+    "logs/traces/trace_20261218_172941.jsonl",
+    "logs/traces/trace_20261218_173836.jsonl",
+    "logs/traces/trace_20261218_174523.jsonl",
+    "logs/traces/trace_20261218_175256.jsonl",
+    "logs/traces/trace_20261218_180310.jsonl",
+    "logs/traces/trace_20261218_181210.jsonl",
+    "logs/traces/trace_20261218_182055.jsonl",
+    "logs/traces/trace_20261218_182521.jsonl",
+    "logs/traces/trace_20261218_183219.jsonl",
+    "logs/traces/trace_20261218_183905.jsonl",
+    "logs/traces/trace_20261218_184551.jsonl",
+    "logs/traces/trace_20261218_185121.jsonl",
+    "logs/traces/trace_20261218_185822.jsonl",
+    "logs/traces/trace_20261218_190453.jsonl",
+    "logs/traces/trace_20261218_191321.jsonl",
+    "logs/traces/trace_20261218_194922.jsonl",
+    "logs/traces/trace_20261218_195616.jsonl",
+    "logs/traces/trace_20261218_200324.jsonl",
+    "logs/traces/trace_20261218_200655.jsonl",
+    "logs/traces/trace_20261218_201342.jsonl",
+    "logs/traces/trace_20261218_201622.jsonl",
+    "logs/traces/trace_20261218_202333.jsonl",
+    "logs/traces/trace_20261218_203303.jsonl",
+    "logs/traces/trace_20261218_203940.jsonl",
+    "logs/traces/trace_20261218_204243.jsonl",
+    "logs/traces/trace_20261218_204742.jsonl",
+    "logs/traces/trace_20261218_205607.jsonl",
+    "logs/traces/trace_20261218_210259.jsonl",
+    "logs/traces/trace_20261218_211015.jsonl",
+    "logs/traces/trace_20261218_211654.jsonl",
+    "logs/traces/trace_20261218_212356.jsonl",
+    "logs/traces/trace_20261218_213336.jsonl",
+    "logs/traces/trace_20261218_214057.jsonl",
+    "logs/traces/trace_20261218_214922.jsonl",
+    "logs/traces/trace_20261218_215729.jsonl",
+    "logs/traces/trace_20261218_220416.jsonl",
+    "logs/traces/trace_20261218_221100.jsonl",
+    "logs/traces/trace_20261218_221957.jsonl",
+    "logs/traces/trace_20261218_223011.jsonl",
+    "logs/traces/trace_20261218_223729.jsonl",
+    "logs/traces/trace_20261218_224140.jsonl",
+    "logs/traces/trace_20261218_224823.jsonl",
+    "logs/traces/trace_20261218_225922.jsonl",
+    "logs/traces/trace_20261218_230609.jsonl",
+    "logs/traces/trace_20261218_231121.jsonl",
+    "logs/traces/trace_20261218_231433.jsonl",
+    "logs/traces/trace_20261218_232139.jsonl",
+    "logs/traces/trace_20261218_232901.jsonl",
+    "logs/traces/trace_20261218_233542.jsonl",
+    "logs/traces/trace_20261218_234310.jsonl",
+    "logs/traces/trace_20261218_234854.jsonl",
+    "logs/traces/trace_20261223_140515.jsonl",
+    "logs/traces/trace_20261223_141230.jsonl",
+    "logs/traces/trace_20261223_142046.jsonl",
+    "logs/traces/trace_20261223_142735.jsonl",
+    "logs/traces/trace_20261223_143730.jsonl",
+    "logs/traces/trace_20261223_144451.jsonl",
+    "logs/traces/trace_20261223_144906.jsonl",
+    "logs/traces/trace_20261223_145556.jsonl",
+    "logs/traces/trace_20261223_150640.jsonl",
+    "logs/traces/trace_20261223_151629.jsonl",
+    "logs/traces/trace_20261223_152207.jsonl",
+    "logs/traces/trace_20261223_152914.jsonl",
+    "logs/traces/trace_20261223_153727.jsonl",
+    "logs/traces/trace_20261223_154411.jsonl",
+    "logs/traces/trace_20261223_155112.jsonl",
+    "logs/traces/trace_20261223_155623.jsonl",
+    "logs/traces/trace_20261223_160104.jsonl",
+    "logs/traces/trace_20261223_160920.jsonl",
+    "logs/traces/trace_20261223_161819.jsonl",
+    "logs/traces/trace_20261223_162744.jsonl",
+    "logs/traces/trace_20261223_163447.jsonl",
+    "logs/traces/trace_20261223_163812.jsonl",
+    "logs/traces/trace_20261223_164613.jsonl",
+    "logs/traces/trace_20261223_165329.jsonl",
+    "logs/traces/trace_20261223_170029.jsonl",
+    "logs/traces/trace_20261223_170509.jsonl",
+    "logs/traces/trace_20261223_171213.jsonl",
+    "logs/traces/trace_20261223_195451.jsonl",
+    "logs/traces/trace_20261223_200151.jsonl",
+    "logs/traces/trace_20261223_200444.jsonl",
+    "logs/traces/trace_20261223_200626.jsonl",
+    "logs/traces/trace_20261223_201314.jsonl",
+    "logs/traces/trace_20261223_202000.jsonl",
+    "logs/traces/trace_20261223_202708.jsonl",
+    "logs/traces/trace_20261223_203618.jsonl",
+    "logs/traces/trace_20261223_204308.jsonl",
+    "logs/traces/trace_20261223_204512.jsonl",
+    "logs/traces/trace_20261223_204930.jsonl",
+    "logs/traces/trace_20261223_205633.jsonl",
+    "logs/traces/trace_20261223_210318.jsonl",
+    "logs/traces/trace_20261223_211309.jsonl",
+    "logs/traces/trace_20261223_212001.jsonl",
+    "logs/traces/trace_20261223_212659.jsonl",
+    "logs/traces/trace_20261223_212954.jsonl",
+    "logs/traces/trace_20261223_213656.jsonl",
+    "logs/traces/trace_20261223_214711.jsonl",
+    "logs/traces/trace_20261223_215451.jsonl",
+    "logs/traces/trace_20261223_220123.jsonl"
+   ],
+   "audits": "logs/audits",
+   "out": "docs/experiments/data/22-nights"
+  },
+  "inputs": {
+   "trace 0": {
+    "path": "logs/traces/trace_20261218_172302.jsonl",
+    "sha256": "2a1544a02fa39159abe0291d0e2964368b9bbb57dfa765b5380be321f0bb3f6e"
+   },
+   "trace 1": {
+    "path": "logs/traces/trace_20261218_172941.jsonl",
+    "sha256": "f7c6257d032ffec3356fb2c210b1733fe6fb346ec69bc7bcf6327f4f3d2cc708"
+   },
+   "trace 2": {
+    "path": "logs/traces/trace_20261218_173836.jsonl",
+    "sha256": "aa157bd9f5c57be8948179ababa0a6d6285652530fde7c24614c71ed172d0f3b"
+   },
+   "trace 3": {
+    "path": "logs/traces/trace_20261218_174523.jsonl",
+    "sha256": "a3a9decb2c076b08e0b0ed320fa758a7334899947862b749be77294fdd7ccad3"
+   },
+   "trace 4": {
+    "path": "logs/traces/trace_20261218_175256.jsonl",
+    "sha256": "0398e5f30a147b1702261d22fb3c5465036b4add85ddb7809a322bd5f1765d60"
+   },
+   "trace 5": {
+    "path": "logs/traces/trace_20261218_180310.jsonl",
+    "sha256": "bcbfc96f67b708b52d178a2e4581b580823fa6ea3b4cedd323c1bd950add3a62"
+   },
+   "trace 6": {
+    "path": "logs/traces/trace_20261218_181210.jsonl",
+    "sha256": "c6fa1c363e64932636157aa237d4fc1f579aba06181a05212a45751ef8f3ce71"
+   },
+   "trace 7": {
+    "path": "logs/traces/trace_20261218_182055.jsonl",
+    "sha256": "49850c8363454e8fbcd92024842618f7d6f50fa99ccd906da767753cae70028b"
+   },
+   "trace 8": {
+    "path": "logs/traces/trace_20261218_182521.jsonl",
+    "sha256": "6bd827f4a58083241fa68cc43b49ce572e003701f669cac97acf61aa903a43ed"
+   },
+   "trace 9": {
+    "path": "logs/traces/trace_20261218_183219.jsonl",
+    "sha256": "b0dd0833e607d61de0dcb019afc42289ce2b7116069d7b259466ede82a839b3e"
+   },
+   "trace 10": {
+    "path": "logs/traces/trace_20261218_183905.jsonl",
+    "sha256": "52d4d7d3158d072b4c20d42f63ba68b6bac7e1f47c0595862add8dd815e8479d"
+   },
+   "trace 11": {
+    "path": "logs/traces/trace_20261218_184551.jsonl",
+    "sha256": "c7b46df11bd2ea66bb36507198712a70feab4116d020e539cda5a0a78c223857"
+   },
+   "trace 12": {
+    "path": "logs/traces/trace_20261218_185121.jsonl",
+    "sha256": "83fc2cb9a9fd755611eded81ae70c6234e1497739ac1db8c83a9fce22eb5a358"
+   },
+   "trace 13": {
+    "path": "logs/traces/trace_20261218_185822.jsonl",
+    "sha256": "fb28eeb1a9cb3fde53ff775c0ccac80d0e903652f0c845e7316c623575551a5a"
+   },
+   "trace 14": {
+    "path": "logs/traces/trace_20261218_190453.jsonl",
+    "sha256": "341fb9c6cdd000c8363c49ad634c39301e376ff83dbdf523436e98ee0c84f69f"
+   },
+   "trace 15": {
+    "path": "logs/traces/trace_20261218_191321.jsonl",
+    "sha256": "748be2ec0fc6e008d6fe7158df3ffae9d16714555ba06264f44d66d0973949a5"
+   },
+   "trace 16": {
+    "path": "logs/traces/trace_20261218_194922.jsonl",
+    "sha256": "8f5e9ea857fbe7f0cef826d1831d7986fe270a0ca165284fdfe7659700a2b201"
+   },
+   "trace 17": {
+    "path": "logs/traces/trace_20261218_195616.jsonl",
+    "sha256": "b946498abdb0848859eb70ff6573fd4ca182e96667c01f8d359dfafec44a582a"
+   },
+   "trace 18": {
+    "path": "logs/traces/trace_20261218_200324.jsonl",
+    "sha256": "acedd86c4f2b1baeb03ba28c551e463b80e3a534580cf631e1d82aa3871d7d40"
+   },
+   "trace 19": {
+    "path": "logs/traces/trace_20261218_200655.jsonl",
+    "sha256": "875f498f5de43173460087ccc804338a54cc005dbd3c23dc1bd70bf807d2a99d"
+   },
+   "trace 20": {
+    "path": "logs/traces/trace_20261218_201342.jsonl",
+    "sha256": "4d5854c1c958b5f48bedf4dea4e06772b710dc7b2037e361590a0d2c8618c9d7"
+   },
+   "trace 21": {
+    "path": "logs/traces/trace_20261218_201622.jsonl",
+    "sha256": "faef3304f8925780737047348f2f2cbe73e16831a281638f798ced9fc6e83bdd"
+   },
+   "trace 22": {
+    "path": "logs/traces/trace_20261218_202333.jsonl",
+    "sha256": "7c8053379214c418dc0b473f2761a8a596940aead7bc671e644c14e5b54c3c46"
+   },
+   "trace 23": {
+    "path": "logs/traces/trace_20261218_203303.jsonl",
+    "sha256": "67973ac9365eeb4d42e5c2584a7a0f2eca6542e08b8cdf60957d0b2626de46ab"
+   },
+   "trace 24": {
+    "path": "logs/traces/trace_20261218_203940.jsonl",
+    "sha256": "d9987e4cf2601a9d8ce79a8d95ff826352b755471c26aec8c8a7fb7c9198f7d4"
+   },
+   "trace 25": {
+    "path": "logs/traces/trace_20261218_204243.jsonl",
+    "sha256": "fa3c28e953cb216e4351ec1586a67ee4ac4171b05b756486c269eed0a3c72c64"
+   },
+   "trace 26": {
+    "path": "logs/traces/trace_20261218_204742.jsonl",
+    "sha256": "197ee6c7ba4668251e91c4c23d92d5d8969bdd8b9e583985c01ea72a91bd058b"
+   },
+   "trace 27": {
+    "path": "logs/traces/trace_20261218_205607.jsonl",
+    "sha256": "308fa3d9ee76908022d60d338602adbe2f7304bb87b3f05286d37718f8f49882"
+   },
+   "trace 28": {
+    "path": "logs/traces/trace_20261218_210259.jsonl",
+    "sha256": "74de050244ff1d5361cbad198cf5af3f6e115d6555ec741131973aeaa90cc56b"
+   },
+   "trace 29": {
+    "path": "logs/traces/trace_20261218_211015.jsonl",
+    "sha256": "0424ef76d7ee67b99ef708038da472d7255986c3ceabc77fe94f5adf43a53575"
+   },
+   "trace 30": {
+    "path": "logs/traces/trace_20261218_211654.jsonl",
+    "sha256": "fb1eaaba9b06348bb553799a24a83c5909bc2ae13e4403738ee44a1990db62b7"
+   },
+   "trace 31": {
+    "path": "logs/traces/trace_20261218_212356.jsonl",
+    "sha256": "49610949b2e90e3329c642eb66f8e4b2519549b916fcea55233c39028762373c"
+   },
+   "trace 32": {
+    "path": "logs/traces/trace_20261218_213336.jsonl",
+    "sha256": "cd5a91b94008e5b50c00b4844d28e8918085c75587616f5a949d14b828f21e60"
+   },
+   "trace 33": {
+    "path": "logs/traces/trace_20261218_214057.jsonl",
+    "sha256": "9365002369c3ac3dbc2fac097955b0edf16c5c73322e5e53bc8cea4d7c104537"
+   },
+   "trace 34": {
+    "path": "logs/traces/trace_20261218_214922.jsonl",
+    "sha256": "e6586cb5f232d9a568f6cc93ff94221b84c5d1cd67f402ddc2b24370d747d06f"
+   },
+   "trace 35": {
+    "path": "logs/traces/trace_20261218_215729.jsonl",
+    "sha256": "3d099100c049bc539514618787b3c75b13841e1410f3d4ed17a5beaa1e23502e"
+   },
+   "trace 36": {
+    "path": "logs/traces/trace_20261218_220416.jsonl",
+    "sha256": "65232da3f10c720f011dac66017f2b384f4c1168433da8700869ec633913ed13"
+   },
+   "trace 37": {
+    "path": "logs/traces/trace_20261218_221100.jsonl",
+    "sha256": "057c592efe6f84399752422715b1e8e3f656be2412ff98a018ba41e8c2baafee"
+   },
+   "trace 38": {
+    "path": "logs/traces/trace_20261218_221957.jsonl",
+    "sha256": "dd45c2665470883bef683a8afef127c0168df0ab6ef2665f993535955ff8ad04"
+   },
+   "trace 39": {
+    "path": "logs/traces/trace_20261218_223011.jsonl",
+    "sha256": "e92bb85feceaa43e829aeb201d24b6d38cf1b67f75d2bb6cea5f20e662b29299"
+   },
+   "trace 40": {
+    "path": "logs/traces/trace_20261218_223729.jsonl",
+    "sha256": "af06b7cbd0e8d03e9de99f6d24e08b8d0d864e2ebb8956f8bdbcc27060a153d4"
+   },
+   "trace 41": {
+    "path": "logs/traces/trace_20261218_224140.jsonl",
+    "sha256": "27597a94a4237710e2ebda82da40299f133744c5a214ba18505e86855a88b1f6"
+   },
+   "trace 42": {
+    "path": "logs/traces/trace_20261218_224823.jsonl",
+    "sha256": "1b3a038980a25ac523698c307877531b933aa9ce1832d7995fe35d1bb1c1b1a7"
+   },
+   "trace 43": {
+    "path": "logs/traces/trace_20261218_225922.jsonl",
+    "sha256": "e109d5943172ebdbcb27a4796f0b8097f54d4007c6916d6c624ec23704be45ba"
+   },
+   "trace 44": {
+    "path": "logs/traces/trace_20261218_230609.jsonl",
+    "sha256": "1df1cdd7a8cd326091c70f037ea018631418c2d54a27fc7c307d58b509356ab6"
+   },
+   "trace 45": {
+    "path": "logs/traces/trace_20261218_231121.jsonl",
+    "sha256": "a23dd3b93a28d61fc62c8d78dc0cd53308be56489405628c0aece113ca4dd28c"
+   },
+   "trace 46": {
+    "path": "logs/traces/trace_20261218_231433.jsonl",
+    "sha256": "afa019b522fe8fe28a0cda07a26d13e4a20d03aff1622b0107d8c034f95f6dec"
+   },
+   "trace 47": {
+    "path": "logs/traces/trace_20261218_232139.jsonl",
+    "sha256": "05077650e07bfc9241b21c6b35b051bc8d0a5d864879b532d065a39220f2c0d8"
+   },
+   "trace 48": {
+    "path": "logs/traces/trace_20261218_232901.jsonl",
+    "sha256": "c4c8aa8006aa15d79a95961a1327186cf49e1a0303f4e7bcf98c647434a4186c"
+   },
+   "trace 49": {
+    "path": "logs/traces/trace_20261218_233542.jsonl",
+    "sha256": "ed8538ffdaaf07efaa960cda121392f25c89a6b7899657197183169487ef1f71"
+   },
+   "trace 50": {
+    "path": "logs/traces/trace_20261218_234310.jsonl",
+    "sha256": "e07db883424d2cc361a78bd162c1716798316c2c4cfe0e74ff3c9e5f601a984c"
+   },
+   "trace 51": {
+    "path": "logs/traces/trace_20261218_234854.jsonl",
+    "sha256": "7f60a44f81e6d552d910b9dd696e3670df6f0458e15ae870fd8cb626b16bc4c0"
+   },
+   "trace 52": {
+    "path": "logs/traces/trace_20261223_140515.jsonl",
+    "sha256": "b66e1f30f57ab4f0e390fe1606c675451da936c441f3c2ca688fe27b784c227c"
+   },
+   "trace 53": {
+    "path": "logs/traces/trace_20261223_141230.jsonl",
+    "sha256": "85f351d417cd154ddf3b350326c25feaf01a85689c796b88fad1d940df48d427"
+   },
+   "trace 54": {
+    "path": "logs/traces/trace_20261223_142046.jsonl",
+    "sha256": "04ef53a5fabf6f2cadd3c4a7635ef7bf500e4097d94fa4d2fcc93b0d97782f25"
+   },
+   "trace 55": {
+    "path": "logs/traces/trace_20261223_142735.jsonl",
+    "sha256": "8c6de8eb34fc4efabda1630320e0d6856327e28a7256c61e51169e16de114b63"
+   },
+   "trace 56": {
+    "path": "logs/traces/trace_20261223_143730.jsonl",
+    "sha256": "29090f2d431ed765263dd4f6f909b163084586663a9a04e95b523bd28f94a2fb"
+   },
+   "trace 57": {
+    "path": "logs/traces/trace_20261223_144451.jsonl",
+    "sha256": "1547ccb4e0c439f492122e7ce6ad036086b62ec4f49c9dc0c9d7aa96c249ee96"
+   },
+   "trace 58": {
+    "path": "logs/traces/trace_20261223_144906.jsonl",
+    "sha256": "b769e8c720ea10273cfa0c795896084bc21e91ae12262813f1ead2bbd522e7a2"
+   },
+   "trace 59": {
+    "path": "logs/traces/trace_20261223_145556.jsonl",
+    "sha256": "881dd593f9119bacf6d225eb6dc9d923e366e91381212e3987fbeaa79568bfe6"
+   },
+   "trace 60": {
+    "path": "logs/traces/trace_20261223_150640.jsonl",
+    "sha256": "63b7a94cd65efd35ffb2f61124707438c05840887bbe50035e78d8c1ca2aa598"
+   },
+   "trace 61": {
+    "path": "logs/traces/trace_20261223_151629.jsonl",
+    "sha256": "7f459b66c8a15466b122e07a06badd5a624a6ca4e89905aed1287e7f4993f457"
+   },
+   "trace 62": {
+    "path": "logs/traces/trace_20261223_152207.jsonl",
+    "sha256": "8a025c4e4ac3413117fe217eaccedb24d55b229ced8358ad724c285a0908cc32"
+   },
+   "trace 63": {
+    "path": "logs/traces/trace_20261223_152914.jsonl",
+    "sha256": "5b2aa38dd5cafcec0f53904918bdf8ff539120301fcb84b5ee0039c5b8086855"
+   },
+   "trace 64": {
+    "path": "logs/traces/trace_20261223_153727.jsonl",
+    "sha256": "e1551b14d96958274143a2162f24d47f78b95b4f3746996cad337b91e850b1c8"
+   },
+   "trace 65": {
+    "path": "logs/traces/trace_20261223_154411.jsonl",
+    "sha256": "037f78603ec629a477f05278b4c3349ba98f4f6f1ce7d9f94ecbb9d59e3bf5d8"
+   },
+   "trace 66": {
+    "path": "logs/traces/trace_20261223_155112.jsonl",
+    "sha256": "373d7a29fd28b5200fdbfd20007c8c5e4513549c9d30001ce8c9838efa2b28b1"
+   },
+   "trace 67": {
+    "path": "logs/traces/trace_20261223_155623.jsonl",
+    "sha256": "0c1187da4d04f3cd6934b716219e5de00ea260ce93e9a24421fd69ab03b31165"
+   },
+   "trace 68": {
+    "path": "logs/traces/trace_20261223_160104.jsonl",
+    "sha256": "c689bd15dfb3f1b3cd4ca5eb97869669c818892864c93c67a80210d7b656d627"
+   },
+   "trace 69": {
+    "path": "logs/traces/trace_20261223_160920.jsonl",
+    "sha256": "e88f58af439a216c875673904554a9cee09ddf808ec2329ee1645bfa260a92ca"
+   },
+   "trace 70": {
+    "path": "logs/traces/trace_20261223_161819.jsonl",
+    "sha256": "f737275827a386a3de44314cbd0de037ba16175fd1f6e0853b66e9c5e2c60819"
+   },
+   "trace 71": {
+    "path": "logs/traces/trace_20261223_162744.jsonl",
+    "sha256": "04e6ba287f5bf5ef31722776fc48237300fcf7ad9676ccffdbb5d76dc4c399ce"
+   },
+   "trace 72": {
+    "path": "logs/traces/trace_20261223_163447.jsonl",
+    "sha256": "0bdca990ee8c9b0ee6524b841d72e9adf129ec1460b91f742170d6fe9993080c"
+   },
+   "trace 73": {
+    "path": "logs/traces/trace_20261223_163812.jsonl",
+    "sha256": "fa635f72edefc90ea13f33126936c0631e19e1f32f639191e8de5edfb9d9dfc1"
+   },
+   "trace 74": {
+    "path": "logs/traces/trace_20261223_164613.jsonl",
+    "sha256": "e06353675339347ec1a35a456d8f931523e4973e9d1383a6315d9dc9987fd16e"
+   },
+   "trace 75": {
+    "path": "logs/traces/trace_20261223_165329.jsonl",
+    "sha256": "d409e3a5c3c8840edd5842c1e47d5d16a301f749109cd3a65bd99f9453a2a3fa"
+   },
+   "trace 76": {
+    "path": "logs/traces/trace_20261223_170029.jsonl",
+    "sha256": "6f23bbcf6a36434ed425e98b0ec06860cf9f91ebb791c46663301d8002b94cfa"
+   },
+   "trace 77": {
+    "path": "logs/traces/trace_20261223_170509.jsonl",
+    "sha256": "1a496cb63e9c740e0134d37f67a547c2339a9520cf779fa511f6b77bdb3b2fc3"
+   },
+   "trace 78": {
+    "path": "logs/traces/trace_20261223_171213.jsonl",
+    "sha256": "c77b052ecf98032c82fac22d86987401bee2835cb4248eb34b3b020c09d1232d"
+   },
+   "trace 79": {
+    "path": "logs/traces/trace_20261223_195451.jsonl",
+    "sha256": "bdf47ec4ce9bcb4f6338b32b089fe852890ad0b1e5f5c0db21ab529dc243d04a"
+   },
+   "trace 80": {
+    "path": "logs/traces/trace_20261223_200151.jsonl",
+    "sha256": "b467d73529acd49d499cfd20dd64c6d197c669346bdf2e3c7576e472a7c980e4"
+   },
+   "trace 81": {
+    "path": "logs/traces/trace_20261223_200444.jsonl",
+    "sha256": "8a5c28c1fd1a0aa152a39d706e702c45c6b57b435897882de1983b9a95d055e8"
+   },
+   "trace 82": {
+    "path": "logs/traces/trace_20261223_200626.jsonl",
+    "sha256": "f8697acc88041f88617eed7fe081ea8a6c588c0474ee39cbed69af5c133a884c"
+   },
+   "trace 83": {
+    "path": "logs/traces/trace_20261223_201314.jsonl",
+    "sha256": "828bf4b6de1f85cf5ac31a7cfdcca8d2a67be5172b890626b31622035d635437"
+   },
+   "trace 84": {
+    "path": "logs/traces/trace_20261223_202000.jsonl",
+    "sha256": "81648e524d0f8afb931e31c8fb680983b6e7e2c1dfca07ce56136883bc14ee78"
+   },
+   "trace 85": {
+    "path": "logs/traces/trace_20261223_202708.jsonl",
+    "sha256": "52a52093b7c6ea4d1249f9c00f4e7a17eceef720c2ae280c2885264feff1c67b"
+   },
+   "trace 86": {
+    "path": "logs/traces/trace_20261223_203618.jsonl",
+    "sha256": "3433b0d3a48b010f885b5fb0b064f23c1a3dab4a3e847a9b34d04b448b6e4f9b"
+   },
+   "trace 87": {
+    "path": "logs/traces/trace_20261223_204308.jsonl",
+    "sha256": "54747af2bccde118d51424f2ff1e023b6d5f9ca6324620ab240d1a2b01573d74"
+   },
+   "trace 88": {
+    "path": "logs/traces/trace_20261223_204512.jsonl",
+    "sha256": "ee4699cf4dcbc712c8895678aebaf3bf98b7650864c82066e621f98d45bb705f"
+   },
+   "trace 89": {
+    "path": "logs/traces/trace_20261223_204930.jsonl",
+    "sha256": "1567e24e4147c68d099ab6e3f8f2979f5c7e62223c4823e3d55162454c21ddf7"
+   },
+   "trace 90": {
+    "path": "logs/traces/trace_20261223_205633.jsonl",
+    "sha256": "8228df196fb4dc8f3a91bc005c6b9f748bea2d5fafa28f543e1e9410f70481f0"
+   },
+   "trace 91": {
+    "path": "logs/traces/trace_20261223_210318.jsonl",
+    "sha256": "8e4f62da4c78f213f6715bf5289266a46b1a9920c14e78b7a556680a7bca07f6"
+   },
+   "trace 92": {
+    "path": "logs/traces/trace_20261223_211309.jsonl",
+    "sha256": "75a382ec6945e1082cf9b0b6c7a3e58558a3e0eccfb3c7ac34d39587fe6dd1d9"
+   },
+   "trace 93": {
+    "path": "logs/traces/trace_20261223_212001.jsonl",
+    "sha256": "983b25c4abfdf20541537330085c9c619ea225f0dd9c7a72fe8bae6b74036365"
+   },
+   "trace 94": {
+    "path": "logs/traces/trace_20261223_212659.jsonl",
+    "sha256": "36686d1d8d191523bdc61614885ebff13a22c17e82ffb148c85d346baeb48e23"
+   },
+   "trace 95": {
+    "path": "logs/traces/trace_20261223_212954.jsonl",
+    "sha256": "5c54e19e7ba9b722cb88ae824453a01e8c63e43b752e37b7270745fa97d95a06"
+   },
+   "trace 96": {
+    "path": "logs/traces/trace_20261223_213656.jsonl",
+    "sha256": "575216f68d3c6bcc3bf56e2cace71e38bf3744e8c8433d68322b6260c7374de5"
+   },
+   "trace 97": {
+    "path": "logs/traces/trace_20261223_214711.jsonl",
+    "sha256": "f49ade3afbd8c095516dbb4a9e0d895387efaf08b192f106baaa53990f4afe3c"
+   },
+   "trace 98": {
+    "path": "logs/traces/trace_20261223_215451.jsonl",
+    "sha256": "cd7e18aecaeae1978bcc9832ed62cfcf1ba9e406b866d3bdc563c24c5fc7db60"
+   },
+   "trace 99": {
+    "path": "logs/traces/trace_20261223_220123.jsonl",
+    "sha256": "528d6b2cd97e9ab5040ae9e360e20d579f02c7383f351b6ade74b366d07ed354"
+   }
+  },
+  "settings": {
+   "SIMULATION_PARAMS": {
+    "base_sensory_rate_hz": 1000.0,
+    "steps_per_frame": 2,
+    "target_fps": 10,
+    "arousal_multiplier": 3.0,
+    "settle_window_frames": 10,
+    "settle_growth_ratio": 1.2,
+    "settle_max_frames": 200
+   },
+   "NEURAL_PARAMS": {
+    "tau_syn": 5.0,
+    "t_delay": 1.0,
+    "v0": -52.0,
+    "v_reset": -52.0,
+    "v_rest": -52.0,
+    "v_threshold": -45.0,
+    "tau_mem": 20.0,
+    "t_refrac": 2.2,
+    "scale_poisson": 250,
+    "w_scale": 0.275,
+    "dt": 1.0
+   },
+   "FORAGING_PARAMS": {
+    "subliminal_noise_hz": 1.0,
+    "mse_threshold": 40.0,
+    "light_inspection_frames": 12,
+    "light_quiet_frames": 4,
+    "light_inspection_max_sec": 8.0,
+    "light_activation_settle_sec": 0.4,
+    "motor_refractory_sec": 2.0,
+    "camera_refractory_sec": 15.0,
+    "saccade_refractory_sec": 2.5,
+    "camera_watch_max_sec": 6.0,
+    "camera_watch_min_sec": 2.0,
+    "arousal_quickening": 2.0,
+    "camera_release_forage_bias": 0.5,
+    "closed_door_mse_threshold": 30.0
+   },
+   "SEARCH_DYNAMICS": {
+    "bound": 1.0,
+    "drive_leak_per_frame": 0.9,
+    "gain_ratio": 0.7,
+    "baseline_tau_frames": 500.0,
+    "scale_tau_frames": 300.0,
+    "habituation_leak_per_frame": 0.985,
+    "habituation_gain": 3.0,
+    "view_habituation_leak_per_frame": 0.995,
+    "evidence_gain": 4.0,
+    "memory_gain": 3.0,
+    "arousal_gain": 1.0,
+    "starvation_sec": 30.0
+   },
+   "EXPLORE_DYNAMICS": {
+    "bound": 1.0,
+    "gain_ratio": 1.0,
+    "arousal_gain": 1.0,
+    "baseline_tau_frames": 500.0,
+    "scale_tau_frames": 300.0,
+    "release_ratio": 0.4
+   },
+   "MEMORY_DYNAMICS": {
+    "orientation_sec": 4.0,
+    "ring_resting_left": 0.069,
+    "ring_resting_right": 0.321,
+    "ring_sighting_left": 15.7,
+    "ring_sighting_right": 33.8,
+    "defence_sec": 15.0,
+    "threat_per_escape": 1.0,
+    "vigilance_sec": 30.0
+   },
+   "DOOR_DYNAMICS": {
+    "hold_leak_per_frame": 0.972,
+    "release_threshold": 0.25,
+    "motion_settle_sec": 0.5
+   },
+   "HALLWAY_VISION": {
+    "looming": 0,
+    "view_scale": 8,
+    "cell_pixels": 5,
+    "cell_noise_mse": 100.0,
+    "loom_share_floor": 0.1,
+    "loom_share_span": 0.3,
+    "loom_speed_span_per_sec": 3.0,
+    "wide_field_share": 0.6
+   }
+  }
+ },
+ "nights": [
+  {
+   "trace": "trace_20261218_172302.jsonl.gz",
+   "night": null,
+   "frames": 2984,
+   "ends_at_sec": 336.357,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_172941.jsonl.gz",
+   "night": null,
+   "frames": 4122,
+   "ends_at_sec": 470.5209,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_173836.jsonl.gz",
+   "night": null,
+   "frames": 3001,
+   "ends_at_sec": 338.0582,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_174523.jsonl.gz",
+   "night": null,
+   "frames": 3530,
+   "ends_at_sec": 389.6037,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_175256.jsonl.gz",
+   "night": null,
+   "frames": 5366,
+   "ends_at_sec": 565.7237,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_180310.jsonl.gz",
+   "night": null,
+   "frames": 4823,
+   "ends_at_sec": 512.2796,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_181210.jsonl.gz",
+   "night": null,
+   "frames": 4097,
+   "ends_at_sec": 469.5439,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_182055.jsonl.gz",
+   "night": null,
+   "frames": 1947,
+   "ends_at_sec": 235.9276,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_182521.jsonl.gz",
+   "night": null,
+   "frames": 3120,
+   "ends_at_sec": 352.5517,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_183219.jsonl.gz",
+   "night": null,
+   "frames": 3044,
+   "ends_at_sec": 345.8602,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_183905.jsonl.gz",
+   "night": null,
+   "frames": 3016,
+   "ends_at_sec": 341.8725,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_184551.jsonl.gz",
+   "night": null,
+   "frames": 2611,
+   "ends_at_sec": 301.8637,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_185121.jsonl.gz",
+   "night": null,
+   "frames": 3475,
+   "ends_at_sec": 390.9012,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_185822.jsonl.gz",
+   "night": null,
+   "frames": 2923,
+   "ends_at_sec": 336.7154,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_190453.jsonl.gz",
+   "night": null,
+   "frames": 3924,
+   "ends_at_sec": 449.6875,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_191321.jsonl.gz",
+   "night": null,
+   "frames": 545,
+   "ends_at_sec": 96.4013,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_194922.jsonl.gz",
+   "night": null,
+   "frames": 2889,
+   "ends_at_sec": 340.7208,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_195616.jsonl.gz",
+   "night": null,
+   "frames": 2886,
+   "ends_at_sec": 349.4798,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_200324.jsonl.gz",
+   "night": null,
+   "frames": 1319,
+   "ends_at_sec": 174.7441,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_200655.jsonl.gz",
+   "night": null,
+   "frames": 3272,
+   "ends_at_sec": 379.1909,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_201342.jsonl.gz",
+   "night": null,
+   "frames": 875,
+   "ends_at_sec": 131.7872,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_201622.jsonl.gz",
+   "night": null,
+   "frames": 3056,
+   "ends_at_sec": 352.5931,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_202333.jsonl.gz",
+   "night": null,
+   "frames": 4430,
+   "ends_at_sec": 506.0356,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_203303.jsonl.gz",
+   "night": null,
+   "frames": 2963,
+   "ends_at_sec": 345.5331,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_203940.jsonl.gz",
+   "night": null,
+   "frames": 1107,
+   "ends_at_sec": 147.209,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_204243.jsonl.gz",
+   "night": null,
+   "frames": 2243,
+   "ends_at_sec": 262.4439,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_204742.jsonl.gz",
+   "night": null,
+   "frames": 4089,
+   "ends_at_sec": 469.5253,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_205607.jsonl.gz",
+   "night": null,
+   "frames": 3136,
+   "ends_at_sec": 359.6619,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_210259.jsonl.gz",
+   "night": null,
+   "frames": 2983,
+   "ends_at_sec": 352.3677,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_211015.jsonl.gz",
+   "night": null,
+   "frames": 3088,
+   "ends_at_sec": 369.369,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_211654.jsonl.gz",
+   "night": null,
+   "frames": 2858,
+   "ends_at_sec": 341.6656,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_212356.jsonl.gz",
+   "night": null,
+   "frames": 4994,
+   "ends_at_sec": 549.429,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_213336.jsonl.gz",
+   "night": null,
+   "frames": 2963,
+   "ends_at_sec": 356.5553,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_214057.jsonl.gz",
+   "night": null,
+   "frames": 3854,
+   "ends_at_sec": 442.3105,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_214922.jsonl.gz",
+   "night": null,
+   "frames": 3789,
+   "ends_at_sec": 430.1786,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_215729.jsonl.gz",
+   "night": null,
+   "frames": 2904,
+   "ends_at_sec": 346.3989,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_220416.jsonl.gz",
+   "night": null,
+   "frames": 3033,
+   "ends_at_sec": 350.6517,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_221100.jsonl.gz",
+   "night": null,
+   "frames": 4041,
+   "ends_at_sec": 464.0639,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_221957.jsonl.gz",
+   "night": null,
+   "frames": 5191,
+   "ends_at_sec": 560.2415,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_223011.jsonl.gz",
+   "night": null,
+   "frames": 3610,
+   "ends_at_sec": 407.782,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_223729.jsonl.gz",
+   "night": null,
+   "frames": 1814,
+   "ends_at_sec": 218.0644,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_224140.jsonl.gz",
+   "night": null,
+   "frames": 2897,
+   "ends_at_sec": 338.6451,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_224823.jsonl.gz",
+   "night": null,
+   "frames": 5320,
+   "ends_at_sec": 576.1483,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_225922.jsonl.gz",
+   "night": null,
+   "frames": 3010,
+   "ends_at_sec": 346.665,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_230609.jsonl.gz",
+   "night": null,
+   "frames": 2241,
+   "ends_at_sec": 280.8531,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_231121.jsonl.gz",
+   "night": null,
+   "frames": 1334,
+   "ends_at_sec": 165.1991,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_231433.jsonl.gz",
+   "night": null,
+   "frames": 2932,
+   "ends_at_sec": 351.6364,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_232139.jsonl.gz",
+   "night": null,
+   "frames": 3055,
+   "ends_at_sec": 355.0191,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_232901.jsonl.gz",
+   "night": null,
+   "frames": 3104,
+   "ends_at_sec": 364.5507,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_233542.jsonl.gz",
+   "night": null,
+   "frames": 3768,
+   "ends_at_sec": 416.8725,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_234310.jsonl.gz",
+   "night": null,
+   "frames": 2710,
+   "ends_at_sec": 317.188,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261218_234854.jsonl.gz",
+   "night": null,
+   "frames": 3647,
+   "ends_at_sec": 430.8486,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_140515.jsonl.gz",
+   "night": null,
+   "frames": 2809,
+   "ends_at_sec": 362.7987,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_141230.jsonl.gz",
+   "night": null,
+   "frames": 4031,
+   "ends_at_sec": 466.3372,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_142046.jsonl.gz",
+   "night": null,
+   "frames": 2779,
+   "ends_at_sec": 348.5311,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_142735.jsonl.gz",
+   "night": null,
+   "frames": 4785,
+   "ends_at_sec": 548.6469,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_143730.jsonl.gz",
+   "night": null,
+   "frames": 2865,
+   "ends_at_sec": 351.7869,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_144451.jsonl.gz",
+   "night": null,
+   "frames": 1641,
+   "ends_at_sec": 226.9799,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_144906.jsonl.gz",
+   "night": null,
+   "frames": 2864,
+   "ends_at_sec": 347.4892,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_145556.jsonl.gz",
+   "night": null,
+   "frames": 4859,
+   "ends_at_sec": 562.5222,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_150640.jsonl.gz",
+   "night": null,
+   "frames": 4723,
+   "ends_at_sec": 526.4156,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_151629.jsonl.gz",
+   "night": null,
+   "frames": 2641,
+   "ends_at_sec": 310.7335,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_152207.jsonl.gz",
+   "night": null,
+   "frames": 2929,
+   "ends_at_sec": 353.3814,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_152914.jsonl.gz",
+   "night": null,
+   "frames": 3494,
+   "ends_at_sec": 419.4837,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_153727.jsonl.gz",
+   "night": null,
+   "frames": 2746,
+   "ends_at_sec": 339.711,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_154411.jsonl.gz",
+   "night": null,
+   "frames": 2997,
+   "ends_at_sec": 355.8921,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_155112.jsonl.gz",
+   "night": null,
+   "frames": 2251,
+   "ends_at_sec": 281.7613,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_155623.jsonl.gz",
+   "night": null,
+   "frames": 1976,
+   "ends_at_sec": 252.6288,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_160104.jsonl.gz",
+   "night": null,
+   "frames": 4011,
+   "ends_at_sec": 465.7791,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_160920.jsonl.gz",
+   "night": null,
+   "frames": 4083,
+   "ends_at_sec": 469.6456,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_161819.jsonl.gz",
+   "night": null,
+   "frames": 4288,
+   "ends_at_sec": 492.7121,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_162744.jsonl.gz",
+   "night": null,
+   "frames": 2906,
+   "ends_at_sec": 356.6201,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_163447.jsonl.gz",
+   "night": null,
+   "frames": 1221,
+   "ends_at_sec": 176.5536,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_163812.jsonl.gz",
+   "night": null,
+   "frames": 3949,
+   "ends_at_sec": 450.2812,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_164613.jsonl.gz",
+   "night": null,
+   "frames": 2988,
+   "ends_at_sec": 353.7492,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_165329.jsonl.gz",
+   "night": null,
+   "frames": 3210,
+   "ends_at_sec": 389.3074,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_170029.jsonl.gz",
+   "night": null,
+   "frames": 1995,
+   "ends_at_sec": 250.1531,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_170509.jsonl.gz",
+   "night": null,
+   "frames": 2813,
+   "ends_at_sec": 366.2459,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_171213.jsonl.gz",
+   "night": null,
+   "frames": 2907,
+   "ends_at_sec": 363.9388,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_195451.jsonl.gz",
+   "night": null,
+   "frames": 3362,
+   "ends_at_sec": 391.8449,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_200151.jsonl.gz",
+   "night": null,
+   "frames": 860,
+   "ends_at_sec": 144.6344,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_200444.jsonl.gz",
+   "night": null,
+   "frames": 528,
+   "ends_at_sec": 75.9931,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_200626.jsonl.gz",
+   "night": null,
+   "frames": 3386,
+   "ends_at_sec": 379.2071,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_201314.jsonl.gz",
+   "night": null,
+   "frames": 2943,
+   "ends_at_sec": 347.2096,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_202000.jsonl.gz",
+   "night": null,
+   "frames": 3002,
+   "ends_at_sec": 353.7985,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_202708.jsonl.gz",
+   "night": null,
+   "frames": 4669,
+   "ends_at_sec": 509.7086,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_203618.jsonl.gz",
+   "night": null,
+   "frames": 3025,
+   "ends_at_sec": 351.7168,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_204308.jsonl.gz",
+   "night": null,
+   "frames": 738,
+   "ends_at_sec": 98.9941,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_204512.jsonl.gz",
+   "night": null,
+   "frames": 1793,
+   "ends_at_sec": 228.3992,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_204930.jsonl.gz",
+   "night": null,
+   "frames": 2849,
+   "ends_at_sec": 354.6291,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_205633.jsonl.gz",
+   "night": null,
+   "frames": 3308,
+   "ends_at_sec": 375.4741,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_210318.jsonl.gz",
+   "night": null,
+   "frames": 4625,
+   "ends_at_sec": 528.6404,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_211309.jsonl.gz",
+   "night": null,
+   "frames": 2949,
+   "ends_at_sec": 347.0825,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_212001.jsonl.gz",
+   "night": null,
+   "frames": 2961,
+   "ends_at_sec": 349.1463,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_212659.jsonl.gz",
+   "night": null,
+   "frames": 956,
+   "ends_at_sec": 145.6113,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_212954.jsonl.gz",
+   "night": null,
+   "frames": 2953,
+   "ends_at_sec": 348.8474,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_213656.jsonl.gz",
+   "night": null,
+   "frames": 5295,
+   "ends_at_sec": 576.9952,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_214711.jsonl.gz",
+   "night": null,
+   "frames": 3448,
+   "ends_at_sec": 398.1115,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_215451.jsonl.gz",
+   "night": null,
+   "frames": 3041,
+   "ends_at_sec": 362.1314,
+   "end_from": "night over event"
+  },
+  {
+   "trace": "trace_20261223_220123.jsonl.gz",
+   "night": null,
+   "frames": 2988,
+   "ends_at_sec": 346.0745,
+   "end_from": "night over event"
+  }
+ ]
+}
