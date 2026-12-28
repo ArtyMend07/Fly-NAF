@@ -1,0 +1,2085 @@
+{
+ "nights": [
+  {
+   "trace": "night-3-2026-10-16.jsonl",
+   "until_sec": null
+  }
+ ],
+ "trials": 8,
+ "frames": 40,
+ "provenance": {
+  "measured_at": "2026-11-07T19:22:47",
+  "commit": "e69c5aa1ef3958829311b6fce72528f4e2569c8f",
+  "uncommitted_changes": true,
+  "arguments": {
+   "trace": "examples/night-3-2026-10-16.jsonl",
+   "nights": null,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "brains": [
+    "matched interior 0",
+    "matched interior 1",
+    "matched interior 2",
+    "matched interior 3",
+    "matched interior 4"
+   ],
+   "repeats": 3,
+   "frames": 40,
+   "trials": 8,
+   "device": "cpu",
+   "out": "23-controls-interior.json"
+  },
+  "inputs": {
+   "night night-3-2026-10-16.jsonl": {
+    "path": "examples/night-3-2026-10-16.jsonl",
+    "sha256": "0c40c73d4c16141add82a231cbe9b383949903f063615d594dcfc3cae41ef4a4"
+   }
+  },
+  "settings": {
+   "SIMULATION_PARAMS": {
+    "base_sensory_rate_hz": 1000.0,
+    "steps_per_frame": 2,
+    "target_fps": 10,
+    "arousal_multiplier": 3.0,
+    "settle_window_frames": 10,
+    "settle_growth_ratio": 1.2,
+    "settle_max_frames": 200
+   },
+   "NEURAL_PARAMS": {
+    "tau_syn": 5.0,
+    "t_delay": 1.0,
+    "v0": -52.0,
+    "v_reset": -52.0,
+    "v_rest": -52.0,
+    "v_threshold": -45.0,
+    "tau_mem": 20.0,
+    "t_refrac": 2.2,
+    "scale_poisson": 250,
+    "w_scale": 0.275,
+    "dt": 1.0
+   },
+   "FORAGING_PARAMS": {
+    "subliminal_noise_hz": 1.0,
+    "mse_threshold": 40.0,
+    "light_inspection_frames": 12,
+    "light_quiet_frames": 4,
+    "light_inspection_max_sec": 8.0,
+    "light_activation_settle_sec": 0.4,
+    "motor_refractory_sec": 2.0,
+    "camera_refractory_sec": 15.0,
+    "saccade_refractory_sec": 2.5,
+    "camera_watch_max_sec": 6.0,
+    "camera_watch_min_sec": 2.0,
+    "arousal_quickening": 2.0,
+    "camera_release_forage_bias": 0.5,
+    "closed_door_mse_threshold": 30.0
+   },
+   "SEARCH_DYNAMICS": {
+    "bound": 1.0,
+    "drive_leak_per_frame": 0.9,
+    "gain_ratio": 0.7,
+    "baseline_tau_frames": 500.0,
+    "scale_tau_frames": 300.0,
+    "habituation_leak_per_frame": 0.985,
+    "habituation_gain": 3.0,
+    "view_habituation_leak_per_frame": 0.995,
+    "evidence_gain": 4.0,
+    "memory_gain": 3.0,
+    "starvation_sec": 30.0
+   },
+   "EXPLORE_DYNAMICS": {
+    "bound": 1.0,
+    "gain_ratio": 1.0,
+    "arousal_gain": 1.0,
+    "baseline_tau_frames": 500.0,
+    "scale_tau_frames": 300.0,
+    "release_ratio": 0.4
+   },
+   "MEMORY_DYNAMICS": {
+    "orientation_sec": 4.0,
+    "ring_resting_left": 0.069,
+    "ring_resting_right": 0.321,
+    "ring_sighting_left": 15.7,
+    "ring_sighting_right": 33.8,
+    "defence_sec": 15.0,
+    "threat_per_escape": 1.0,
+    "vigilance_sec": 30.0
+   },
+   "DOOR_DYNAMICS": {
+    "hold_leak_per_frame": 0.972,
+    "release_threshold": 0.25,
+    "motion_settle_sec": 0.5
+   }
+  }
+ },
+ "results": [
+  {
+   "brain": "matched interior 0",
+   "profile": {
+    "name": "matched interior 0",
+    "wiring": "shuffled_interior",
+    "seed": 0,
+    "weight_scale": 0.9838856116165878,
+    "ring_resting_left": 0.06,
+    "ring_resting_right": 0.2375,
+    "ring_sighting_left": 13.0,
+    "ring_sighting_right": 29.1875,
+    "look_interval_sec": null,
+    "raise_interval_sec": null,
+    "frame_sec": null
+   },
+   "stimuli": {
+    "nothing on screen": {
+     "DNp01 L": [
+      6,
+      19.5
+     ],
+     "DNp01 R": [
+      8,
+      15.5
+     ],
+     "DNp04 L": [
+      8,
+      29.5
+     ],
+     "DNp04 R": [
+      8,
+      18.0
+     ],
+     "DNp09 L": [
+      6,
+      23.5
+     ],
+     "DNp09 R": [
+      7,
+      16
+     ]
+    },
+    "left hallway": {
+     "DNp01 L": [
+      8,
+      3.0
+     ],
+     "DNp01 R": [
+      8,
+      5.0
+     ],
+     "DNp04 L": [
+      8,
+      3.0
+     ],
+     "DNp04 R": [
+      8,
+      17.0
+     ],
+     "DNp09 L": [
+      8,
+      4.0
+     ],
+     "DNp09 R": [
+      7,
+      10
+     ]
+    },
+    "right hallway": {
+     "DNp01 L": [
+      8,
+      5.0
+     ],
+     "DNp01 R": [
+      8,
+      3.0
+     ],
+     "DNp04 L": [
+      7,
+      34
+     ],
+     "DNp04 R": [
+      8,
+      3.0
+     ],
+     "DNp09 L": [
+      5,
+      28
+     ],
+     "DNp09 R": [
+      8,
+      4.0
+     ]
+    },
+    "left hallway, tablet up": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      8,
+      3.0
+     ],
+     "DNp04 R": [
+      0,
+      null
+     ],
+     "DNp09 L": [
+      8,
+      18.0
+     ],
+     "DNp09 R": [
+      0,
+      null
+     ]
+    },
+    "right hallway, tablet up": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      0,
+      null
+     ],
+     "DNp04 R": [
+      8,
+      3.0
+     ],
+     "DNp09 L": [
+      0,
+      null
+     ],
+     "DNp09 R": [
+      8,
+      6.0
+     ]
+    },
+    "figure on 1C": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      0,
+      null
+     ],
+     "DNp04 R": [
+      0,
+      null
+     ],
+     "DNp09 L": [
+      8,
+      3.0
+     ],
+     "DNp09 R": [
+      0,
+      null
+     ]
+    },
+    "figure on 4B": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      0,
+      null
+     ],
+     "DNp04 R": [
+      0,
+      null
+     ],
+     "DNp09 L": [
+      0,
+      null
+     ],
+     "DNp09 R": [
+      8,
+      3.0
+     ]
+    },
+    "loom on 1C": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      8,
+      3.0
+     ],
+     "DNp04 R": [
+      0,
+      null
+     ],
+     "DNp09 L": [
+      0,
+      null
+     ],
+     "DNp09 R": [
+      1,
+      6
+     ]
+    }
+   },
+   "nights": {
+    "night-3-2026-10-16.jsonl": [
+     {
+      "hallway threats, own side first": 4,
+      "hallway threats, other side first": 3,
+      "hallway threats, both at once": 0,
+      "hallway threats, unanswered": 1,
+      "median reflex latency (frames)": 3,
+      "frames with a DNp01 spike": 985,
+      "idle frames with a DNp01 spike": 836,
+      "tablet-feed frames DNp04 answered": 0,
+      "tablet-feed frames DNp09 answered": 43,
+      "tablet raises the DNp09 drive asked for": 243,
+      "idle frames": 2580,
+      "tablet-feed frames": 172
+     },
+     {
+      "hallway threats, own side first": 4,
+      "hallway threats, other side first": 1,
+      "hallway threats, both at once": 2,
+      "hallway threats, unanswered": 1,
+      "median reflex latency (frames)": 3,
+      "frames with a DNp01 spike": 963,
+      "idle frames with a DNp01 spike": 808,
+      "tablet-feed frames DNp04 answered": 0,
+      "tablet-feed frames DNp09 answered": 41,
+      "tablet raises the DNp09 drive asked for": 206,
+      "idle frames": 2580,
+      "tablet-feed frames": 172
+     },
+     {
+      "hallway threats, own side first": 3,
+      "hallway threats, other side first": 2,
+      "hallway threats, both at once": 2,
+      "hallway threats, unanswered": 1,
+      "median reflex latency (frames)": 2,
+      "frames with a DNp01 spike": 951,
+      "idle frames with a DNp01 spike": 802,
+      "tablet-feed frames DNp04 answered": 0,
+      "tablet-feed frames DNp09 answered": 40,
+      "tablet raises the DNp09 drive asked for": 193,
+      "idle frames": 2580,
+      "tablet-feed frames": 172
+     }
+    ]
+   },
+   "night_spread": {
+    "night-3-2026-10-16.jsonl": {
+     "hallway threats, own side first": {
+      "mean": 3.6666666666666665,
+      "sd": 0.5773502691896257,
+      "runs": 3
+     },
+     "hallway threats, other side first": {
+      "mean": 2,
+      "sd": 1.0,
+      "runs": 3
+     },
+     "hallway threats, both at once": {
+      "mean": 1.3333333333333333,
+      "sd": 1.1547005383792515,
+      "runs": 3
+     },
+     "hallway threats, unanswered": {
+      "mean": 1,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "median reflex latency (frames)": {
+      "mean": 2.6666666666666665,
+      "sd": 0.5773502691896257,
+      "runs": 3
+     },
+     "frames with a DNp01 spike": {
+      "mean": 966.3333333333334,
+      "sd": 17.243356208503418,
+      "runs": 3
+     },
+     "idle frames with a DNp01 spike": {
+      "mean": 815.3333333333334,
+      "sd": 18.14754345175493,
+      "runs": 3
+     },
+     "tablet-feed frames DNp04 answered": {
+      "mean": 0,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "tablet-feed frames DNp09 answered": {
+      "mean": 41.333333333333336,
+      "sd": 1.5275252316519468,
+      "runs": 3
+     },
+     "tablet raises the DNp09 drive asked for": {
+      "mean": 214,
+      "sd": 25.942243542145693,
+      "runs": 3
+     },
+     "idle frames": {
+      "mean": 2580,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "tablet-feed frames": {
+      "mean": 172,
+      "sd": 0.0,
+      "runs": 3
+     }
+    }
+   },
+   "pooled": {
+    "hallway threats, own side first": {
+     "mean": 3.6666666666666665,
+     "sd": 0.5773502691896257,
+     "runs": 3
+    },
+    "hallway threats, other side first": {
+     "mean": 2,
+     "sd": 1.0,
+     "runs": 3
+    },
+    "hallway threats, both at once": {
+     "mean": 1.3333333333333333,
+     "sd": 1.1547005383792515,
+     "runs": 3
+    },
+    "hallway threats, unanswered": {
+     "mean": 1,
+     "sd": 0.0,
+     "runs": 3
+    },
+    "frames with a DNp01 spike": {
+     "mean": 966.3333333333334,
+     "sd": 17.243356208503418,
+     "runs": 3
+    },
+    "idle frames with a DNp01 spike": {
+     "mean": 815.3333333333334,
+     "sd": 18.14754345175493,
+     "runs": 3
+    },
+    "tablet-feed frames DNp04 answered": {
+     "mean": 0,
+     "sd": 0.0,
+     "runs": 3
+    },
+    "tablet-feed frames DNp09 answered": {
+     "mean": 41.333333333333336,
+     "sd": 1.5275252316519468,
+     "runs": 3
+    },
+    "tablet raises the DNp09 drive asked for": {
+     "mean": 214,
+     "sd": 25.942243542145693,
+     "runs": 3
+    },
+    "idle frames": {
+     "mean": 2580,
+     "sd": 0.0,
+     "runs": 3
+    },
+    "tablet-feed frames": {
+     "mean": 172,
+     "sd": 0.0,
+     "runs": 3
+    }
+   }
+  },
+  {
+   "brain": "matched interior 1",
+   "profile": {
+    "name": "matched interior 1",
+    "wiring": "shuffled_interior",
+    "seed": 1,
+    "weight_scale": 1.0027112750502025,
+    "ring_resting_left": 0.05125,
+    "ring_resting_right": 0.87,
+    "ring_sighting_left": 13.1875,
+    "ring_sighting_right": 32.25,
+    "look_interval_sec": null,
+    "raise_interval_sec": null,
+    "frame_sec": null
+   },
+   "stimuli": {
+    "nothing on screen": {
+     "DNp01 L": [
+      6,
+      17.0
+     ],
+     "DNp01 R": [
+      8,
+      22.0
+     ],
+     "DNp04 L": [
+      8,
+      16.5
+     ],
+     "DNp04 R": [
+      6,
+      17.0
+     ],
+     "DNp09 L": [
+      8,
+      19.0
+     ],
+     "DNp09 R": [
+      8,
+      16.5
+     ]
+    },
+    "left hallway": {
+     "DNp01 L": [
+      8,
+      3.0
+     ],
+     "DNp01 R": [
+      8,
+      5.0
+     ],
+     "DNp04 L": [
+      8,
+      3.0
+     ],
+     "DNp04 R": [
+      8,
+      16.0
+     ],
+     "DNp09 L": [
+      8,
+      4.0
+     ],
+     "DNp09 R": [
+      8,
+      9.0
+     ]
+    },
+    "right hallway": {
+     "DNp01 L": [
+      8,
+      5.0
+     ],
+     "DNp01 R": [
+      8,
+      3.0
+     ],
+     "DNp04 L": [
+      8,
+      16.0
+     ],
+     "DNp04 R": [
+      8,
+      3.0
+     ],
+     "DNp09 L": [
+      8,
+      17.0
+     ],
+     "DNp09 R": [
+      8,
+      4.0
+     ]
+    },
+    "left hallway, tablet up": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      8,
+      3.0
+     ],
+     "DNp04 R": [
+      0,
+      null
+     ],
+     "DNp09 L": [
+      8,
+      13.0
+     ],
+     "DNp09 R": [
+      0,
+      null
+     ]
+    },
+    "right hallway, tablet up": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      0,
+      null
+     ],
+     "DNp04 R": [
+      8,
+      3.0
+     ],
+     "DNp09 L": [
+      0,
+      null
+     ],
+     "DNp09 R": [
+      8,
+      6.0
+     ]
+    },
+    "figure on 1C": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      0,
+      null
+     ],
+     "DNp04 R": [
+      0,
+      null
+     ],
+     "DNp09 L": [
+      8,
+      3.0
+     ],
+     "DNp09 R": [
+      0,
+      null
+     ]
+    },
+    "figure on 4B": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      0,
+      null
+     ],
+     "DNp04 R": [
+      0,
+      null
+     ],
+     "DNp09 L": [
+      0,
+      null
+     ],
+     "DNp09 R": [
+      8,
+      3.0
+     ]
+    },
+    "loom on 1C": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      8,
+      3.0
+     ],
+     "DNp04 R": [
+      0,
+      null
+     ],
+     "DNp09 L": [
+      0,
+      null
+     ],
+     "DNp09 R": [
+      0,
+      null
+     ]
+    }
+   },
+   "nights": {
+    "night-3-2026-10-16.jsonl": [
+     {
+      "hallway threats, own side first": 5,
+      "hallway threats, other side first": 0,
+      "hallway threats, both at once": 2,
+      "hallway threats, unanswered": 1,
+      "median reflex latency (frames)": 2,
+      "frames with a DNp01 spike": 686,
+      "idle frames with a DNp01 spike": 616,
+      "tablet-feed frames DNp04 answered": 0,
+      "tablet-feed frames DNp09 answered": 47,
+      "tablet raises the DNp09 drive asked for": 184,
+      "idle frames": 2580,
+      "tablet-feed frames": 172
+     },
+     {
+      "hallway threats, own side first": 6,
+      "hallway threats, other side first": 0,
+      "hallway threats, both at once": 1,
+      "hallway threats, unanswered": 1,
+      "median reflex latency (frames)": 3,
+      "frames with a DNp01 spike": 695,
+      "idle frames with a DNp01 spike": 602,
+      "tablet-feed frames DNp04 answered": 0,
+      "tablet-feed frames DNp09 answered": 47,
+      "tablet raises the DNp09 drive asked for": 220,
+      "idle frames": 2580,
+      "tablet-feed frames": 172
+     },
+     {
+      "hallway threats, own side first": 6,
+      "hallway threats, other side first": 0,
+      "hallway threats, both at once": 1,
+      "hallway threats, unanswered": 1,
+      "median reflex latency (frames)": 3,
+      "frames with a DNp01 spike": 715,
+      "idle frames with a DNp01 spike": 651,
+      "tablet-feed frames DNp04 answered": 0,
+      "tablet-feed frames DNp09 answered": 48,
+      "tablet raises the DNp09 drive asked for": 206,
+      "idle frames": 2580,
+      "tablet-feed frames": 172
+     }
+    ]
+   },
+   "night_spread": {
+    "night-3-2026-10-16.jsonl": {
+     "hallway threats, own side first": {
+      "mean": 5.666666666666667,
+      "sd": 0.5773502691896257,
+      "runs": 3
+     },
+     "hallway threats, other side first": {
+      "mean": 0,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "hallway threats, both at once": {
+      "mean": 1.3333333333333333,
+      "sd": 0.5773502691896257,
+      "runs": 3
+     },
+     "hallway threats, unanswered": {
+      "mean": 1,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "median reflex latency (frames)": {
+      "mean": 2.6666666666666665,
+      "sd": 0.5773502691896257,
+      "runs": 3
+     },
+     "frames with a DNp01 spike": {
+      "mean": 698.6666666666666,
+      "sd": 14.843629385474879,
+      "runs": 3
+     },
+     "idle frames with a DNp01 spike": {
+      "mean": 623,
+      "sd": 25.238858928247925,
+      "runs": 3
+     },
+     "tablet-feed frames DNp04 answered": {
+      "mean": 0,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "tablet-feed frames DNp09 answered": {
+      "mean": 47.333333333333336,
+      "sd": 0.5773502691896257,
+      "runs": 3
+     },
+     "tablet raises the DNp09 drive asked for": {
+      "mean": 203.33333333333334,
+      "sd": 18.14754345175493,
+      "runs": 3
+     },
+     "idle frames": {
+      "mean": 2580,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "tablet-feed frames": {
+      "mean": 172,
+      "sd": 0.0,
+      "runs": 3
+     }
+    }
+   },
+   "pooled": {
+    "hallway threats, own side first": {
+     "mean": 5.666666666666667,
+     "sd": 0.5773502691896257,
+     "runs": 3
+    },
+    "hallway threats, other side first": {
+     "mean": 0,
+     "sd": 0.0,
+     "runs": 3
+    },
+    "hallway threats, both at once": {
+     "mean": 1.3333333333333333,
+     "sd": 0.5773502691896257,
+     "runs": 3
+    },
+    "hallway threats, unanswered": {
+     "mean": 1,
+     "sd": 0.0,
+     "runs": 3
+    },
+    "frames with a DNp01 spike": {
+     "mean": 698.6666666666666,
+     "sd": 14.843629385474879,
+     "runs": 3
+    },
+    "idle frames with a DNp01 spike": {
+     "mean": 623,
+     "sd": 25.238858928247925,
+     "runs": 3
+    },
+    "tablet-feed frames DNp04 answered": {
+     "mean": 0,
+     "sd": 0.0,
+     "runs": 3
+    },
+    "tablet-feed frames DNp09 answered": {
+     "mean": 47.333333333333336,
+     "sd": 0.5773502691896257,
+     "runs": 3
+    },
+    "tablet raises the DNp09 drive asked for": {
+     "mean": 203.33333333333334,
+     "sd": 18.14754345175493,
+     "runs": 3
+    },
+    "idle frames": {
+     "mean": 2580,
+     "sd": 0.0,
+     "runs": 3
+    },
+    "tablet-feed frames": {
+     "mean": 172,
+     "sd": 0.0,
+     "runs": 3
+    }
+   }
+  },
+  {
+   "brain": "matched interior 2",
+   "profile": {
+    "name": "matched interior 2",
+    "wiring": "shuffled_interior",
+    "seed": 2,
+    "weight_scale": 0.9680308967461472,
+    "ring_resting_left": 0.0425,
+    "ring_resting_right": 0.6725,
+    "ring_sighting_left": 12.625,
+    "ring_sighting_right": 28.25,
+    "look_interval_sec": null,
+    "raise_interval_sec": null,
+    "frame_sec": null
+   },
+   "stimuli": {
+    "nothing on screen": {
+     "DNp01 L": [
+      6,
+      11.5
+     ],
+     "DNp01 R": [
+      8,
+      19.0
+     ],
+     "DNp04 L": [
+      7,
+      17
+     ],
+     "DNp04 R": [
+      8,
+      22.0
+     ],
+     "DNp09 L": [
+      7,
+      20
+     ],
+     "DNp09 R": [
+      8,
+      17.5
+     ]
+    },
+    "left hallway": {
+     "DNp01 L": [
+      8,
+      3.0
+     ],
+     "DNp01 R": [
+      8,
+      5.0
+     ],
+     "DNp04 L": [
+      8,
+      3.0
+     ],
+     "DNp04 R": [
+      8,
+      27.5
+     ],
+     "DNp09 L": [
+      8,
+      4.0
+     ],
+     "DNp09 R": [
+      7,
+      10
+     ]
+    },
+    "right hallway": {
+     "DNp01 L": [
+      8,
+      5.5
+     ],
+     "DNp01 R": [
+      8,
+      3.0
+     ],
+     "DNp04 L": [
+      8,
+      18.5
+     ],
+     "DNp04 R": [
+      8,
+      3.0
+     ],
+     "DNp09 L": [
+      2,
+      18.5
+     ],
+     "DNp09 R": [
+      8,
+      4.0
+     ]
+    },
+    "left hallway, tablet up": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      8,
+      3.0
+     ],
+     "DNp04 R": [
+      0,
+      null
+     ],
+     "DNp09 L": [
+      2,
+      10.0
+     ],
+     "DNp09 R": [
+      0,
+      null
+     ]
+    },
+    "right hallway, tablet up": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      0,
+      null
+     ],
+     "DNp04 R": [
+      8,
+      3.0
+     ],
+     "DNp09 L": [
+      0,
+      null
+     ],
+     "DNp09 R": [
+      8,
+      6.0
+     ]
+    },
+    "figure on 1C": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      0,
+      null
+     ],
+     "DNp04 R": [
+      0,
+      null
+     ],
+     "DNp09 L": [
+      8,
+      3.0
+     ],
+     "DNp09 R": [
+      0,
+      null
+     ]
+    },
+    "figure on 4B": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      0,
+      null
+     ],
+     "DNp04 R": [
+      0,
+      null
+     ],
+     "DNp09 L": [
+      0,
+      null
+     ],
+     "DNp09 R": [
+      8,
+      3.0
+     ]
+    },
+    "loom on 1C": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      8,
+      3.0
+     ],
+     "DNp04 R": [
+      1,
+      4
+     ],
+     "DNp09 L": [
+      0,
+      null
+     ],
+     "DNp09 R": [
+      0,
+      null
+     ]
+    }
+   },
+   "nights": {
+    "night-3-2026-10-16.jsonl": [
+     {
+      "hallway threats, own side first": 6,
+      "hallway threats, other side first": 0,
+      "hallway threats, both at once": 1,
+      "hallway threats, unanswered": 1,
+      "median reflex latency (frames)": 3,
+      "frames with a DNp01 spike": 537,
+      "idle frames with a DNp01 spike": 474,
+      "tablet-feed frames DNp04 answered": 0,
+      "tablet-feed frames DNp09 answered": 44,
+      "tablet raises the DNp09 drive asked for": 241,
+      "idle frames": 2580,
+      "tablet-feed frames": 172
+     },
+     {
+      "hallway threats, own side first": 7,
+      "hallway threats, other side first": 0,
+      "hallway threats, both at once": 0,
+      "hallway threats, unanswered": 1,
+      "median reflex latency (frames)": 3,
+      "frames with a DNp01 spike": 480,
+      "idle frames with a DNp01 spike": 428,
+      "tablet-feed frames DNp04 answered": 0,
+      "tablet-feed frames DNp09 answered": 45,
+      "tablet raises the DNp09 drive asked for": 214,
+      "idle frames": 2580,
+      "tablet-feed frames": 172
+     },
+     {
+      "hallway threats, own side first": 4,
+      "hallway threats, other side first": 2,
+      "hallway threats, both at once": 1,
+      "hallway threats, unanswered": 1,
+      "median reflex latency (frames)": 3,
+      "frames with a DNp01 spike": 487,
+      "idle frames with a DNp01 spike": 428,
+      "tablet-feed frames DNp04 answered": 0,
+      "tablet-feed frames DNp09 answered": 44,
+      "tablet raises the DNp09 drive asked for": 162,
+      "idle frames": 2580,
+      "tablet-feed frames": 172
+     }
+    ]
+   },
+   "night_spread": {
+    "night-3-2026-10-16.jsonl": {
+     "hallway threats, own side first": {
+      "mean": 5.666666666666667,
+      "sd": 1.5275252316519468,
+      "runs": 3
+     },
+     "hallway threats, other side first": {
+      "mean": 0.6666666666666666,
+      "sd": 1.1547005383792515,
+      "runs": 3
+     },
+     "hallway threats, both at once": {
+      "mean": 0.6666666666666666,
+      "sd": 0.5773502691896257,
+      "runs": 3
+     },
+     "hallway threats, unanswered": {
+      "mean": 1,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "median reflex latency (frames)": {
+      "mean": 3,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "frames with a DNp01 spike": {
+      "mean": 501.3333333333333,
+      "sd": 31.085902485424697,
+      "runs": 3
+     },
+     "idle frames with a DNp01 spike": {
+      "mean": 443.3333333333333,
+      "sd": 26.558112382722786,
+      "runs": 3
+     },
+     "tablet-feed frames DNp04 answered": {
+      "mean": 0,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "tablet-feed frames DNp09 answered": {
+      "mean": 44.333333333333336,
+      "sd": 0.5773502691896257,
+      "runs": 3
+     },
+     "tablet raises the DNp09 drive asked for": {
+      "mean": 205.66666666666666,
+      "sd": 40.15387071420803,
+      "runs": 3
+     },
+     "idle frames": {
+      "mean": 2580,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "tablet-feed frames": {
+      "mean": 172,
+      "sd": 0.0,
+      "runs": 3
+     }
+    }
+   },
+   "pooled": {
+    "hallway threats, own side first": {
+     "mean": 5.666666666666667,
+     "sd": 1.5275252316519468,
+     "runs": 3
+    },
+    "hallway threats, other side first": {
+     "mean": 0.6666666666666666,
+     "sd": 1.1547005383792515,
+     "runs": 3
+    },
+    "hallway threats, both at once": {
+     "mean": 0.6666666666666666,
+     "sd": 0.5773502691896257,
+     "runs": 3
+    },
+    "hallway threats, unanswered": {
+     "mean": 1,
+     "sd": 0.0,
+     "runs": 3
+    },
+    "frames with a DNp01 spike": {
+     "mean": 501.3333333333333,
+     "sd": 31.085902485424697,
+     "runs": 3
+    },
+    "idle frames with a DNp01 spike": {
+     "mean": 443.3333333333333,
+     "sd": 26.558112382722786,
+     "runs": 3
+    },
+    "tablet-feed frames DNp04 answered": {
+     "mean": 0,
+     "sd": 0.0,
+     "runs": 3
+    },
+    "tablet-feed frames DNp09 answered": {
+     "mean": 44.333333333333336,
+     "sd": 0.5773502691896257,
+     "runs": 3
+    },
+    "tablet raises the DNp09 drive asked for": {
+     "mean": 205.66666666666666,
+     "sd": 40.15387071420803,
+     "runs": 3
+    },
+    "idle frames": {
+     "mean": 2580,
+     "sd": 0.0,
+     "runs": 3
+    },
+    "tablet-feed frames": {
+     "mean": 172,
+     "sd": 0.0,
+     "runs": 3
+    }
+   }
+  },
+  {
+   "brain": "matched interior 3",
+   "profile": {
+    "name": "matched interior 3",
+    "wiring": "shuffled_interior",
+    "seed": 3,
+    "weight_scale": 0.9892280131939755,
+    "ring_resting_left": 0.02625,
+    "ring_resting_right": 0.3175,
+    "ring_sighting_left": 12.6875,
+    "ring_sighting_right": 29.6875,
+    "look_interval_sec": null,
+    "raise_interval_sec": null,
+    "frame_sec": null
+   },
+   "stimuli": {
+    "nothing on screen": {
+     "DNp01 L": [
+      6,
+      16.0
+     ],
+     "DNp01 R": [
+      7,
+      13
+     ],
+     "DNp04 L": [
+      8,
+      19.5
+     ],
+     "DNp04 R": [
+      8,
+      24.5
+     ],
+     "DNp09 L": [
+      8,
+      16.5
+     ],
+     "DNp09 R": [
+      8,
+      14.0
+     ]
+    },
+    "left hallway": {
+     "DNp01 L": [
+      8,
+      3.0
+     ],
+     "DNp01 R": [
+      8,
+      5.0
+     ],
+     "DNp04 L": [
+      8,
+      3.0
+     ],
+     "DNp04 R": [
+      8,
+      18.5
+     ],
+     "DNp09 L": [
+      8,
+      4.0
+     ],
+     "DNp09 R": [
+      7,
+      10
+     ]
+    },
+    "right hallway": {
+     "DNp01 L": [
+      8,
+      5.0
+     ],
+     "DNp01 R": [
+      8,
+      3.0
+     ],
+     "DNp04 L": [
+      8,
+      14.0
+     ],
+     "DNp04 R": [
+      8,
+      3.0
+     ],
+     "DNp09 L": [
+      8,
+      16.0
+     ],
+     "DNp09 R": [
+      8,
+      4.0
+     ]
+    },
+    "left hallway, tablet up": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      8,
+      3.0
+     ],
+     "DNp04 R": [
+      0,
+      null
+     ],
+     "DNp09 L": [
+      8,
+      20.5
+     ],
+     "DNp09 R": [
+      0,
+      null
+     ]
+    },
+    "right hallway, tablet up": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      0,
+      null
+     ],
+     "DNp04 R": [
+      8,
+      3.0
+     ],
+     "DNp09 L": [
+      0,
+      null
+     ],
+     "DNp09 R": [
+      8,
+      6.0
+     ]
+    },
+    "figure on 1C": {
+     "DNp01 L": [
+      1,
+      2
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      0,
+      null
+     ],
+     "DNp04 R": [
+      0,
+      null
+     ],
+     "DNp09 L": [
+      8,
+      3.0
+     ],
+     "DNp09 R": [
+      0,
+      null
+     ]
+    },
+    "figure on 4B": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      0,
+      null
+     ],
+     "DNp04 R": [
+      0,
+      null
+     ],
+     "DNp09 L": [
+      0,
+      null
+     ],
+     "DNp09 R": [
+      8,
+      3.0
+     ]
+    },
+    "loom on 1C": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      8,
+      3.0
+     ],
+     "DNp04 R": [
+      0,
+      null
+     ],
+     "DNp09 L": [
+      0,
+      null
+     ],
+     "DNp09 R": [
+      0,
+      null
+     ]
+    }
+   },
+   "nights": {
+    "night-3-2026-10-16.jsonl": [
+     {
+      "hallway threats, own side first": 7,
+      "hallway threats, other side first": 0,
+      "hallway threats, both at once": 0,
+      "hallway threats, unanswered": 1,
+      "median reflex latency (frames)": 3,
+      "frames with a DNp01 spike": 560,
+      "idle frames with a DNp01 spike": 523,
+      "tablet-feed frames DNp04 answered": 0,
+      "tablet-feed frames DNp09 answered": 47,
+      "tablet raises the DNp09 drive asked for": 264,
+      "idle frames": 2580,
+      "tablet-feed frames": 172
+     },
+     {
+      "hallway threats, own side first": 7,
+      "hallway threats, other side first": 0,
+      "hallway threats, both at once": 0,
+      "hallway threats, unanswered": 1,
+      "median reflex latency (frames)": 3,
+      "frames with a DNp01 spike": 565,
+      "idle frames with a DNp01 spike": 528,
+      "tablet-feed frames DNp04 answered": 0,
+      "tablet-feed frames DNp09 answered": 46,
+      "tablet raises the DNp09 drive asked for": 256,
+      "idle frames": 2580,
+      "tablet-feed frames": 172
+     },
+     {
+      "hallway threats, own side first": 7,
+      "hallway threats, other side first": 0,
+      "hallway threats, both at once": 0,
+      "hallway threats, unanswered": 1,
+      "median reflex latency (frames)": 3,
+      "frames with a DNp01 spike": 579,
+      "idle frames with a DNp01 spike": 546,
+      "tablet-feed frames DNp04 answered": 0,
+      "tablet-feed frames DNp09 answered": 44,
+      "tablet raises the DNp09 drive asked for": 273,
+      "idle frames": 2580,
+      "tablet-feed frames": 172
+     }
+    ]
+   },
+   "night_spread": {
+    "night-3-2026-10-16.jsonl": {
+     "hallway threats, own side first": {
+      "mean": 7,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "hallway threats, other side first": {
+      "mean": 0,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "hallway threats, both at once": {
+      "mean": 0,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "hallway threats, unanswered": {
+      "mean": 1,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "median reflex latency (frames)": {
+      "mean": 3,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "frames with a DNp01 spike": {
+      "mean": 568,
+      "sd": 9.848857801796104,
+      "runs": 3
+     },
+     "idle frames with a DNp01 spike": {
+      "mean": 532.3333333333334,
+      "sd": 12.096831541082704,
+      "runs": 3
+     },
+     "tablet-feed frames DNp04 answered": {
+      "mean": 0,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "tablet-feed frames DNp09 answered": {
+      "mean": 45.666666666666664,
+      "sd": 1.5275252316519468,
+      "runs": 3
+     },
+     "tablet raises the DNp09 drive asked for": {
+      "mean": 264.3333333333333,
+      "sd": 8.504900548115382,
+      "runs": 3
+     },
+     "idle frames": {
+      "mean": 2580,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "tablet-feed frames": {
+      "mean": 172,
+      "sd": 0.0,
+      "runs": 3
+     }
+    }
+   },
+   "pooled": {
+    "hallway threats, own side first": {
+     "mean": 7,
+     "sd": 0.0,
+     "runs": 3
+    },
+    "hallway threats, other side first": {
+     "mean": 0,
+     "sd": 0.0,
+     "runs": 3
+    },
+    "hallway threats, both at once": {
+     "mean": 0,
+     "sd": 0.0,
+     "runs": 3
+    },
+    "hallway threats, unanswered": {
+     "mean": 1,
+     "sd": 0.0,
+     "runs": 3
+    },
+    "frames with a DNp01 spike": {
+     "mean": 568,
+     "sd": 9.848857801796104,
+     "runs": 3
+    },
+    "idle frames with a DNp01 spike": {
+     "mean": 532.3333333333334,
+     "sd": 12.096831541082704,
+     "runs": 3
+    },
+    "tablet-feed frames DNp04 answered": {
+     "mean": 0,
+     "sd": 0.0,
+     "runs": 3
+    },
+    "tablet-feed frames DNp09 answered": {
+     "mean": 45.666666666666664,
+     "sd": 1.5275252316519468,
+     "runs": 3
+    },
+    "tablet raises the DNp09 drive asked for": {
+     "mean": 264.3333333333333,
+     "sd": 8.504900548115382,
+     "runs": 3
+    },
+    "idle frames": {
+     "mean": 2580,
+     "sd": 0.0,
+     "runs": 3
+    },
+    "tablet-feed frames": {
+     "mean": 172,
+     "sd": 0.0,
+     "runs": 3
+    }
+   }
+  },
+  {
+   "brain": "matched interior 4",
+   "profile": {
+    "name": "matched interior 4",
+    "wiring": "shuffled_interior",
+    "seed": 4,
+    "weight_scale": 0.9576032806985736,
+    "ring_resting_left": 0.045,
+    "ring_resting_right": 0.74625,
+    "ring_sighting_left": 10.8125,
+    "ring_sighting_right": 29.5625,
+    "look_interval_sec": null,
+    "raise_interval_sec": null,
+    "frame_sec": null
+   },
+   "stimuli": {
+    "nothing on screen": {
+     "DNp01 L": [
+      8,
+      19.5
+     ],
+     "DNp01 R": [
+      6,
+      16.0
+     ],
+     "DNp04 L": [
+      8,
+      20.5
+     ],
+     "DNp04 R": [
+      6,
+      20.0
+     ],
+     "DNp09 L": [
+      8,
+      25.0
+     ],
+     "DNp09 R": [
+      7,
+      25
+     ]
+    },
+    "left hallway": {
+     "DNp01 L": [
+      8,
+      3.0
+     ],
+     "DNp01 R": [
+      8,
+      5.0
+     ],
+     "DNp04 L": [
+      8,
+      3.0
+     ],
+     "DNp04 R": [
+      8,
+      20.5
+     ],
+     "DNp09 L": [
+      8,
+      4.0
+     ],
+     "DNp09 R": [
+      7,
+      11
+     ]
+    },
+    "right hallway": {
+     "DNp01 L": [
+      8,
+      6.0
+     ],
+     "DNp01 R": [
+      8,
+      3.0
+     ],
+     "DNp04 L": [
+      8,
+      26.5
+     ],
+     "DNp04 R": [
+      8,
+      3.0
+     ],
+     "DNp09 L": [
+      3,
+      16
+     ],
+     "DNp09 R": [
+      8,
+      4.0
+     ]
+    },
+    "left hallway, tablet up": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      8,
+      3.0
+     ],
+     "DNp04 R": [
+      0,
+      null
+     ],
+     "DNp09 L": [
+      8,
+      14.5
+     ],
+     "DNp09 R": [
+      0,
+      null
+     ]
+    },
+    "right hallway, tablet up": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      0,
+      null
+     ],
+     "DNp04 R": [
+      8,
+      3.0
+     ],
+     "DNp09 L": [
+      0,
+      null
+     ],
+     "DNp09 R": [
+      8,
+      6.0
+     ]
+    },
+    "figure on 1C": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      0,
+      null
+     ],
+     "DNp04 R": [
+      0,
+      null
+     ],
+     "DNp09 L": [
+      8,
+      3.0
+     ],
+     "DNp09 R": [
+      0,
+      null
+     ]
+    },
+    "figure on 4B": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      0,
+      null
+     ],
+     "DNp04 R": [
+      0,
+      null
+     ],
+     "DNp09 L": [
+      0,
+      null
+     ],
+     "DNp09 R": [
+      8,
+      3.0
+     ]
+    },
+    "loom on 1C": {
+     "DNp01 L": [
+      0,
+      null
+     ],
+     "DNp01 R": [
+      0,
+      null
+     ],
+     "DNp04 L": [
+      8,
+      3.0
+     ],
+     "DNp04 R": [
+      0,
+      null
+     ],
+     "DNp09 L": [
+      0,
+      null
+     ],
+     "DNp09 R": [
+      0,
+      null
+     ]
+    }
+   },
+   "nights": {
+    "night-3-2026-10-16.jsonl": [
+     {
+      "hallway threats, own side first": 3,
+      "hallway threats, other side first": 3,
+      "hallway threats, both at once": 1,
+      "hallway threats, unanswered": 1,
+      "median reflex latency (frames)": 3,
+      "frames with a DNp01 spike": 695,
+      "idle frames with a DNp01 spike": 601,
+      "tablet-feed frames DNp04 answered": 0,
+      "tablet-feed frames DNp09 answered": 50,
+      "tablet raises the DNp09 drive asked for": 294,
+      "idle frames": 2580,
+      "tablet-feed frames": 172
+     },
+     {
+      "hallway threats, own side first": 5,
+      "hallway threats, other side first": 2,
+      "hallway threats, both at once": 0,
+      "hallway threats, unanswered": 1,
+      "median reflex latency (frames)": 2,
+      "frames with a DNp01 spike": 668,
+      "idle frames with a DNp01 spike": 583,
+      "tablet-feed frames DNp04 answered": 0,
+      "tablet-feed frames DNp09 answered": 47,
+      "tablet raises the DNp09 drive asked for": 281,
+      "idle frames": 2580,
+      "tablet-feed frames": 172
+     },
+     {
+      "hallway threats, own side first": 4,
+      "hallway threats, other side first": 2,
+      "hallway threats, both at once": 1,
+      "hallway threats, unanswered": 1,
+      "median reflex latency (frames)": 3,
+      "frames with a DNp01 spike": 686,
+      "idle frames with a DNp01 spike": 613,
+      "tablet-feed frames DNp04 answered": 0,
+      "tablet-feed frames DNp09 answered": 52,
+      "tablet raises the DNp09 drive asked for": 300,
+      "idle frames": 2580,
+      "tablet-feed frames": 172
+     }
+    ]
+   },
+   "night_spread": {
+    "night-3-2026-10-16.jsonl": {
+     "hallway threats, own side first": {
+      "mean": 4,
+      "sd": 1.0,
+      "runs": 3
+     },
+     "hallway threats, other side first": {
+      "mean": 2.3333333333333335,
+      "sd": 0.5773502691896257,
+      "runs": 3
+     },
+     "hallway threats, both at once": {
+      "mean": 0.6666666666666666,
+      "sd": 0.5773502691896257,
+      "runs": 3
+     },
+     "hallway threats, unanswered": {
+      "mean": 1,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "median reflex latency (frames)": {
+      "mean": 2.6666666666666665,
+      "sd": 0.5773502691896257,
+      "runs": 3
+     },
+     "frames with a DNp01 spike": {
+      "mean": 683,
+      "sd": 13.74772708486752,
+      "runs": 3
+     },
+     "idle frames with a DNp01 spike": {
+      "mean": 599,
+      "sd": 15.0996688705415,
+      "runs": 3
+     },
+     "tablet-feed frames DNp04 answered": {
+      "mean": 0,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "tablet-feed frames DNp09 answered": {
+      "mean": 49.666666666666664,
+      "sd": 2.516611478423583,
+      "runs": 3
+     },
+     "tablet raises the DNp09 drive asked for": {
+      "mean": 291.6666666666667,
+      "sd": 9.71253485622231,
+      "runs": 3
+     },
+     "idle frames": {
+      "mean": 2580,
+      "sd": 0.0,
+      "runs": 3
+     },
+     "tablet-feed frames": {
+      "mean": 172,
+      "sd": 0.0,
+      "runs": 3
+     }
+    }
+   },
+   "pooled": {
+    "hallway threats, own side first": {
+     "mean": 4,
+     "sd": 1.0,
+     "runs": 3
+    },
+    "hallway threats, other side first": {
+     "mean": 2.3333333333333335,
+     "sd": 0.5773502691896257,
+     "runs": 3
+    },
+    "hallway threats, both at once": {
+     "mean": 0.6666666666666666,
+     "sd": 0.5773502691896257,
+     "runs": 3
+    },
+    "hallway threats, unanswered": {
+     "mean": 1,
+     "sd": 0.0,
+     "runs": 3
+    },
+    "frames with a DNp01 spike": {
+     "mean": 683,
+     "sd": 13.74772708486752,
+     "runs": 3
+    },
+    "idle frames with a DNp01 spike": {
+     "mean": 599,
+     "sd": 15.0996688705415,
+     "runs": 3
+    },
+    "tablet-feed frames DNp04 answered": {
+     "mean": 0,
+     "sd": 0.0,
+     "runs": 3
+    },
+    "tablet-feed frames DNp09 answered": {
+     "mean": 49.666666666666664,
+     "sd": 2.516611478423583,
+     "runs": 3
+    },
+    "tablet raises the DNp09 drive asked for": {
+     "mean": 291.6666666666667,
+     "sd": 9.71253485622231,
+     "runs": 3
+    },
+    "idle frames": {
+     "mean": 2580,
+     "sd": 0.0,
+     "runs": 3
+    },
+    "tablet-feed frames": {
+     "mean": 172,
+     "sd": 0.0,
+     "runs": 3
+    }
+   }
+  }
+ ]
+}

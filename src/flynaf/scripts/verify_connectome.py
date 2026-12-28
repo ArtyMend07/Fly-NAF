@@ -3,7 +3,7 @@ import os
 import pandas as pd
 
 from flynaf import config
-from flynaf.brain_adapter import BrainAdapter
+from flynaf.neural.brain_adapter import BrainAdapter
 
 FLYWIRE_ANNOTATIONS = config.ANNOTATIONS_TSV
 

@@ -3,7 +3,7 @@ import os
 
 from flynaf import config
 from flynaf.audit import power, timeline, trace_view, windows
-from flynaf.recorder import load_trace
+from flynaf.recording.recorder import load_trace
 
 AUDITS_FOLDER = os.path.join(config.PROJECT_ROOT, 'logs', 'audits')
 

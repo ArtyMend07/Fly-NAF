@@ -1,0 +1,172 @@
+{
+  "trace": "trace_20261026_165737.jsonl",
+  "night": 4,
+  "hud_from": 40.22,
+  "hud_to": 201.025,
+  "power_ran_out": false,
+  "unseen_drain_percent": null,
+  "power_percent": {
+    "base": 16.080500000000004,
+    "night": 4.020125000000001,
+    "tablet": 4.713799999999997,
+    "left_door": 2.7889,
+    "right_door": 0.0,
+    "lights": 2.022299999999995
+  },
+  "seconds_on": {
+    "tablet": 47.13799999999999,
+    "left_door": 27.88900000000001,
+    "right_door": 0.0,
+    "lights": 20.222999999999956
+  },
+  "closed_door_seconds": {
+    "left": {
+      "someone": 0.0,
+      "empty": 27.126000000000005,
+      "unchecked": 0.7630000000000052
+    },
+    "right": {
+      "someone": 0.0,
+      "empty": 0.0,
+      "unchecked": 0.0
+    }
+  },
+  "tablet_watches": [
+    {
+      "t": 44.849,
+      "sec": 4.3600000000000065
+    },
+    {
+      "t": 66.59,
+      "sec": 4.1569999999999965
+    },
+    {
+      "t": 86.671,
+      "sec": 4.324999999999989
+    },
+    {
+      "t": 109.882,
+      "sec": 2.7539999999999907
+    },
+    {
+      "t": 123.783,
+      "sec": 5.48299999999999
+    },
+    {
+      "t": 136.192,
+      "sec": 4.320999999999998
+    },
+    {
+      "t": 147.856,
+      "sec": 4.373000000000019
+    },
+    {
+      "t": 158.486,
+      "sec": 4.255000000000024
+    },
+    {
+      "t": 170.098,
+      "sec": 3.84699999999998
+    },
+    {
+      "t": 181.652,
+      "sec": 4.242000000000019
+    },
+    {
+      "t": 192.428,
+      "sec": 4.294000000000011
+    }
+  ],
+  "minutes": [
+    {
+      "base": 5.965600000000006,
+      "night": 1.4914000000000014,
+      "tablet": 1.3222000000000005,
+      "left_door": 0.0,
+      "right_door": 0.0,
+      "lights": 0.5471999999999996
+    },
+    {
+      "base": 6.013200000000002,
+      "night": 1.5033000000000005,
+      "tablet": 1.919500000000001,
+      "left_door": 2.7889,
+      "right_door": 0.0,
+      "lights": 0.8179999999999993
+    },
+    {
+      "base": 4.101699999999999,
+      "night": 1.0254249999999998,
+      "tablet": 1.4720999999999975,
+      "left_door": 0.0,
+      "right_door": 0.0,
+      "lights": 0.657099999999997
+    }
+  ],
+  "door_desyncs": [],
+  "cove_views": [
+    {
+      "t": 67.845,
+      "frames": 16,
+      "figure": 0.0,
+      "loom": 0.0,
+      "door_closed": false
+    },
+    {
+      "t": 111.3604,
+      "frames": 5,
+      "figure": 0.8982,
+      "loom": 0.8766,
+      "door_closed": false
+    },
+    {
+      "t": 125.1469,
+      "frames": 6,
+      "figure": 0.552,
+      "loom": 0.0,
+      "door_closed": true
+    },
+    {
+      "t": 137.4337,
+      "frames": 17,
+      "figure": 1.0,
+      "loom": 0.0207,
+      "door_closed": true
+    },
+    {
+      "t": 149.2789,
+      "frames": 16,
+      "figure": 0.7689,
+      "loom": 0.0159,
+      "door_closed": false
+    },
+    {
+      "t": 160.0288,
+      "frames": 17,
+      "figure": 1.0,
+      "loom": 0.0178,
+      "door_closed": false
+    },
+    {
+      "t": 171.2546,
+      "frames": 18,
+      "figure": 0.7974,
+      "loom": 0.0595,
+      "door_closed": false
+    },
+    {
+      "t": 183.0869,
+      "frames": 18,
+      "figure": 1.0,
+      "loom": 0.2711,
+      "door_closed": false
+    },
+    {
+      "t": 193.8085,
+      "frames": 18,
+      "figure": 1.0,
+      "loom": 0.0,
+      "door_closed": false
+    }
+  ]
+}

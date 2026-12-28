@@ -3,6 +3,8 @@ import os
 import tempfile
 from unittest.mock import patch
 
+import pytest
+
 from flynaf import config, launcher
 
 GAME = 919200
@@ -34,6 +36,28 @@ def test_a_missing_or_broken_save_gives_no_night():
         assert launcher.saved_night(path) is None
     finally:
         os.remove(path)
+
+
+@pytest.mark.parametrize('saved, night, written', [
+    ('[freddy]\nlevel=4\nlives=5\n', 3, '[freddy]\nlevel=3\nlives=5\n'),
+    ('[freddy]\nlives=5\n', 2, '[freddy]\nlives=5\nlevel=2\n'),
+    ('', 1, '[freddy]\nlevel=1\n'),
+])
+def test_the_night_to_play_is_written_into_the_save_and_the_rest_is_kept(saved, night, written):
+    assert launcher.save_with_night(saved, night) == written
+
+
+def test_the_written_save_is_read_back_as_the_same_night(tmp_path):
+    path = str(tmp_path / 'MMFApplications' / 'freddy')
+    launcher.write_saved_night(3, path)
+    launcher.write_saved_night(4, path)
+
+    assert launcher.saved_night(path) == 4
+
+
+def test_a_night_the_game_does_not_have_is_refused(tmp_path):
+    with pytest.raises(ValueError):
+        launcher.write_saved_night(0, str(tmp_path / 'freddy'))
 
 
 def test_menu_points_stay_unset_until_calibrated():

@@ -5,7 +5,7 @@ import pytest
 from flynaf.night import monitor, tasks
 from flynaf.night.doors import DoorControl
 from flynaf.night.state import SensoryState
-from flynaf.telemetry import ConnectomeTelemetry
+from flynaf.recording.telemetry import ConnectomeTelemetry
 
 
 class _Done:

@@ -1,0 +1,35 @@
+# Fly-NAF tuning. Every value here is safe to change within the stated range.
+# Values outside the range are clamped and reported when the run starts.
+# Delete this file to go back to the defaults.
+
+# Global gain on every synaptic weight. ADR 0013 measured 10.0 as a seizure, with 5.55 percent of the brain firing at rest. Above this range the network rings at its own delay frequency and the biological claim no longer holds.
+# range 1.0 to 3.0, default 3.0
+arousal_multiplier = 3.0
+
+# Background drive added to every neuron. ADR 0013 cut this sixteenfold and the firing rate moved four tenths of a percent, so it does less than it looks.
+# range 0.5 to 8.0, default 1.0
+subliminal_noise_hz = 1.0
+
+# How far a hallway may be from the nearest view calibrated at midnight, lit, flickering or dark, before the eye drives its cluster. Bonnie in the doorway measured 118, so a value near that leaves the fly blind to him.
+# range 10.0 to 100.0, default 40.0
+mse_threshold = 40.0
+
+# The one guard that is not the connectome. Below the saccade cycle it overrides the drive entirely and the fly degenerates into a metronome. The session report counts every look it causes.
+# range 5.0 to 300.0, default 30.0
+starvation_sec = 30.0
+
+# Engine frames per second, and the anchor for every leak in the system. Doubling it halves how long a door stays shut and how fast every drive decays.
+# range 5 to 20, default 10
+target_fps = 10
+
+# How strongly a hallway just looked at pushes the drive away. At zero the fly stares at one side until the guard fires.
+# range 0.0 to 6.0, default 3.0
+habituation_gain = 3.0
+
+# Hard cap on how long the tablet stays up. The fly is blind for all of it.
+# range 1.0 to 30.0, default 6.0
+camera_watch_max_sec = 6.0
+
+# At 1 a hallway is read the way the tablet reads a camera: the share of the window that differs from the empty views drives LPLC2 with its size and LC4 with how fast it grew, and a change across most of the window drives only the MeTu4 wide-field neurons. At 0 any difference above mse_threshold drives the whole eye cluster (experiment 20).
+# range 0 to 1, default 0
+looming_eye = 1

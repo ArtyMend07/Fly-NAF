@@ -1,0 +1,52 @@
+{
+  "trace": "trace_20261026_193425.jsonl",
+  "night": 4,
+  "hud_from": 41.516,
+  "hud_to": 97.055,
+  "power_ran_out": false,
+  "unseen_drain_percent": null,
+  "power_percent": {
+    "base": 5.553900000000004,
+    "night": 1.388475000000001,
+    "tablet": 0.4370000000000005,
+    "left_door": 0.0,
+    "right_door": 0.0,
+    "lights": 0.4637000000000001
+  },
+  "seconds_on": {
+    "tablet": 4.3700000000000045,
+    "left_door": 0.0,
+    "right_door": 0.0,
+    "lights": 4.6370000000000005
+  },
+  "closed_door_seconds": {
+    "left": {
+      "someone": 0.0,
+      "empty": 0.0,
+      "unchecked": 0.0
+    },
+    "right": {
+      "someone": 0.0,
+      "empty": 0.0,
+      "unchecked": 0.0
+    }
+  },
+  "tablet_watches": [
+    {
+      "t": 84.505,
+      "sec": 3.9990000000000094
+    }
+  ],
+  "minutes": [
+    {
+      "base": 5.553900000000004,
+      "night": 1.388475000000001,
+      "tablet": 0.4370000000000005,
+      "left_door": 0.0,
+      "right_door": 0.0,
+      "lights": 0.4637000000000001
+    }
+  ],
+  "door_desyncs": [],
+  "cove_views": []
+}

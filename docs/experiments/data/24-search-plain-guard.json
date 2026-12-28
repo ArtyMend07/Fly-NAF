@@ -1,0 +1,243 @@
+{
+ "changed_settings": {},
+ "provenance": {
+  "measured_at": "2026-11-12T11:36:01",
+  "commit": "80a5d80fb2fec9e71c5eed437ffa93c3f31952b0",
+  "uncommitted_changes": true,
+  "arguments": {
+   "nights": "docs/experiments/data/nights",
+   "assignments": [],
+   "out": "docs/experiments/data/24-search-plain-guard.json"
+  },
+  "inputs": {
+   "trace_20261021_210713.jsonl.gz": {
+    "path": "docs/experiments/data/nights/trace_20261021_210713.jsonl.gz",
+    "sha256": "508b1ca209c54c3ba7ae9fadadd83cf53b14b723b2b871761064ebde7af1247b"
+   },
+   "trace_20261021_221530.jsonl.gz": {
+    "path": "docs/experiments/data/nights/trace_20261021_221530.jsonl.gz",
+    "sha256": "fa3e1ae078aa13f500b932654fa155711c08688bf2eab74256627dd01d0146e8"
+   },
+   "trace_20261021_234951.jsonl.gz": {
+    "path": "docs/experiments/data/nights/trace_20261021_234951.jsonl.gz",
+    "sha256": "4aead9122fabf85fae8ed7c8f6af3561284ee046bf0b236b9205149a5cb632a0"
+   },
+   "trace_20261021_235649.jsonl.gz": {
+    "path": "docs/experiments/data/nights/trace_20261021_235649.jsonl.gz",
+    "sha256": "38e39f453d311314ee14c08f64bbc30195ee526435595548b2e4a896ec027215"
+   },
+   "trace_20261022_001329.jsonl.gz": {
+    "path": "docs/experiments/data/nights/trace_20261022_001329.jsonl.gz",
+    "sha256": "8087f899d0f1e2e418295dc4246c71a09900481a74a50dfcebe05e814b510bab"
+   },
+   "trace_20261026_165737.jsonl.gz": {
+    "path": "docs/experiments/data/nights/trace_20261026_165737.jsonl.gz",
+    "sha256": "c182b0e8626b20581f667893b4ac3f88676322abc149ac09e22abd18e3f119b1"
+   },
+   "trace_20261026_193425.jsonl.gz": {
+    "path": "docs/experiments/data/nights/trace_20261026_193425.jsonl.gz",
+    "sha256": "359b0bfb967a4538fb45097f28d7c0843e675523ec8074380a0bb69a2169a02b"
+   },
+   "trace_20261026_195105.jsonl.gz": {
+    "path": "docs/experiments/data/nights/trace_20261026_195105.jsonl.gz",
+    "sha256": "cc9a3aaf00c0bf904ef6b80a06cd47d966e42165cae5a77fa117931fdeb235ae"
+   }
+  },
+  "settings": {
+   "SIMULATION_PARAMS": {
+    "base_sensory_rate_hz": 1000.0,
+    "steps_per_frame": 2,
+    "target_fps": 10,
+    "arousal_multiplier": 3.0,
+    "settle_window_frames": 10,
+    "settle_growth_ratio": 1.2,
+    "settle_max_frames": 200
+   },
+   "NEURAL_PARAMS": {
+    "tau_syn": 5.0,
+    "t_delay": 1.0,
+    "v0": -52.0,
+    "v_reset": -52.0,
+    "v_rest": -52.0,
+    "v_threshold": -45.0,
+    "tau_mem": 20.0,
+    "t_refrac": 2.2,
+    "scale_poisson": 250,
+    "w_scale": 0.275,
+    "dt": 1.0
+   },
+   "FORAGING_PARAMS": {
+    "subliminal_noise_hz": 1.0,
+    "mse_threshold": 40.0,
+    "light_inspection_frames": 12,
+    "light_quiet_frames": 4,
+    "light_inspection_max_sec": 8.0,
+    "light_activation_settle_sec": 0.4,
+    "motor_refractory_sec": 2.0,
+    "camera_refractory_sec": 15.0,
+    "saccade_refractory_sec": 2.5,
+    "camera_watch_max_sec": 6.0,
+    "camera_watch_min_sec": 2.0,
+    "arousal_quickening": 2.0,
+    "camera_release_forage_bias": 0.5,
+    "closed_door_mse_threshold": 30.0
+   },
+   "SEARCH_DYNAMICS": {
+    "bound": 1.0,
+    "drive_leak_per_frame": 0.9,
+    "gain_ratio": 0.7,
+    "baseline_tau_frames": 500.0,
+    "scale_tau_frames": 300.0,
+    "habituation_leak_per_frame": 0.985,
+    "habituation_gain": 3.0,
+    "view_habituation_leak_per_frame": 0.995,
+    "evidence_gain": 4.0,
+    "memory_gain": 3.0,
+    "arousal_gain": 1.0,
+    "starvation_sec": 30.0
+   },
+   "EXPLORE_DYNAMICS": {
+    "bound": 1.0,
+    "gain_ratio": 1.0,
+    "arousal_gain": 1.0,
+    "baseline_tau_frames": 500.0,
+    "scale_tau_frames": 300.0,
+    "release_ratio": 0.4
+   },
+   "MEMORY_DYNAMICS": {
+    "orientation_sec": 4.0,
+    "ring_resting_left": 0.069,
+    "ring_resting_right": 0.321,
+    "ring_sighting_left": 15.7,
+    "ring_sighting_right": 33.8,
+    "defence_sec": 15.0,
+    "threat_per_escape": 1.0,
+    "vigilance_sec": 30.0
+   },
+   "DOOR_DYNAMICS": {
+    "hold_leak_per_frame": 0.972,
+    "release_threshold": 0.25,
+    "motion_settle_sec": 0.5
+   }
+  }
+ },
+ "pooled": {
+  "minutes": 32.0,
+  "looks": 332,
+  "by drift": 179,
+  "by habituation": 143,
+  "by guard": 10,
+  "guard share": 0.03,
+  "median wait of a side (s)": 10.4,
+  "90th percentile wait (s)": 20.5,
+  "longest wait (s)": 32.7,
+  "waits over 30 s": 10,
+  "waits": 348
+ },
+ "nights": {
+  "trace_20261021_210713.jsonl.gz": {
+   "minutes": 8.3,
+   "looks": 81,
+   "by drift": 44,
+   "by habituation": 33,
+   "by guard": 4,
+   "guard share": 0.049,
+   "median wait of a side (s)": 10.6,
+   "90th percentile wait (s)": 23.8,
+   "longest wait (s)": 32.7,
+   "waits over 30 s": 4,
+   "waits": 83
+  },
+  "trace_20261021_221530.jsonl.gz": {
+   "minutes": 5.7,
+   "looks": 58,
+   "by drift": 34,
+   "by habituation": 22,
+   "by guard": 2,
+   "guard share": 0.034,
+   "median wait of a side (s)": 9.6,
+   "90th percentile wait (s)": 24.2,
+   "longest wait (s)": 30.1,
+   "waits over 30 s": 2,
+   "waits": 60
+  },
+  "trace_20261021_234951.jsonl.gz": {
+   "minutes": 2.2,
+   "looks": 20,
+   "by drift": 8,
+   "by habituation": 10,
+   "by guard": 2,
+   "guard share": 0.1,
+   "median wait of a side (s)": 10.1,
+   "90th percentile wait (s)": 20.7,
+   "longest wait (s)": 31.4,
+   "waits over 30 s": 2,
+   "waits": 22
+  },
+  "trace_20261021_235649.jsonl.gz": {
+   "minutes": 2.6,
+   "looks": 32,
+   "by drift": 19,
+   "by habituation": 13,
+   "by guard": 0,
+   "guard share": 0.0,
+   "median wait of a side (s)": 10.3,
+   "90th percentile wait (s)": 13.7,
+   "longest wait (s)": 18.4,
+   "waits over 30 s": 0,
+   "waits": 34
+  },
+  "trace_20261022_001329.jsonl.gz": {
+   "minutes": 5.6,
+   "looks": 68,
+   "by drift": 38,
+   "by habituation": 30,
+   "by guard": 0,
+   "guard share": 0.0,
+   "median wait of a side (s)": 9.8,
+   "90th percentile wait (s)": 15.4,
+   "longest wait (s)": 28.9,
+   "waits over 30 s": 0,
+   "waits": 70
+  },
+  "trace_20261026_165737.jsonl.gz": {
+   "minutes": 2.7,
+   "looks": 25,
+   "by drift": 13,
+   "by habituation": 10,
+   "by guard": 2,
+   "guard share": 0.08,
+   "median wait of a side (s)": 10.8,
+   "90th percentile wait (s)": 22.9,
+   "longest wait (s)": 32.5,
+   "waits over 30 s": 2,
+   "waits": 27
+  },
+  "trace_20261026_193425.jsonl.gz": {
+   "minutes": 0.9,
+   "looks": 7,
+   "by drift": 4,
+   "by habituation": 3,
+   "by guard": 0,
+   "guard share": 0.0,
+   "median wait of a side (s)": 10.0,
+   "90th percentile wait (s)": 20.2,
+   "longest wait (s)": 20.2,
+   "waits over 30 s": 0,
+   "waits": 9
+  },
+  "trace_20261026_195105.jsonl.gz": {
+   "minutes": 4.1,
+   "looks": 41,
+   "by drift": 19,
+   "by habituation": 22,
+   "by guard": 0,
+   "guard share": 0.0,
+   "median wait of a side (s)": 10.5,
+   "90th percentile wait (s)": 20.5,
+   "longest wait (s)": 23.7,
+   "waits over 30 s": 0,
+   "waits": 43
+  }
+ }
+}

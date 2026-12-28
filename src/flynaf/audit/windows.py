@@ -5,8 +5,7 @@ import cv2
 import numpy as np
 
 from flynaf import config
-from flynaf.audit import hud
-from flynaf.env import anchor, hallway_bank, reference_store
+from flynaf.env import anchor, hallway_bank, hud, reference_store
 
 EYE_FOLDER = os.path.join(reference_store.ROOT, f'{anchor.DESIGN_WIDTH}x{anchor.DESIGN_HEIGHT}', 'eye')
 SIDES = ('left', 'right')

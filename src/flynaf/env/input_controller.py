@@ -127,6 +127,12 @@ def _dispatch(cmd, action, _reach, _click, _flip, light_state, door_state):
         _click()
         light_state[side] = cmd.get('state', not light_state[side])
 
+    elif action in ('press_left_door', 'press_right_door'):
+        side = action.split('_')[1]
+        _reach(getattr(motor, f'{side}_door_button_x'), getattr(motor, f'{side}_door_button_y'))
+        _click()
+        door_state[side] = cmd.get('state', not door_state[side])
+
     elif action == 'flip_tablet':
         _flip(motor.camera_hover_x, motor.camera_bar_approach_y, motor.camera_hover_y)
 
@@ -193,6 +199,12 @@ class FNAFController:
 
     def press_right_light(self, state: bool) -> threading.Event:
         return _submit(action='press_right_light', state=state)
+
+    def press_left_door(self, state: bool) -> threading.Event:
+        return _submit(action='press_left_door', state=state)
+
+    def press_right_door(self, state: bool) -> threading.Event:
+        return _submit(action='press_right_door', state=state)
 
     def flip_tablet(self) -> threading.Event:
         return _submit(action='flip_tablet')

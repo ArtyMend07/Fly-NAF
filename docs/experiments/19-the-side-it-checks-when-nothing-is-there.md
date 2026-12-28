@@ -52,6 +52,19 @@ Nothing in the night. `controls.py` gained the unwired brain, and `measure_look_
 - The eyes-swapped brain, and shuffle seeds beyond two.
 - Why the guard forces more looks on a live night than here.
 
+### Amendment, 2026-11-05: The 13 Of 24 Was The Left Memory
+
+On 26 October I counted the returns after a sighting without splitting them by side, and the split takes the 13 of 24 apart. Both shuffles went back after 10 of the 12 sightings on the left and after 3 of the 12 on the right, and 19 of their 24 next looks went left, 18 and 19 of them decided by memory. That is the permanent memory of the left side described above, now on the sighting trials as well, so the line calling the 13 of 24 chance and the fairer comparison was wrong. It measures the same calibration as the idle looks.
+
+I ran the measurement again on 5 November from the same commit, 64cdef2. FlyWire went back 24 of 24 again, 13 times by drift and 11 by memory, and both shuffles gave the same 10 of 12 and 3 of 12. The unwired brain went back 0 times out of 24 against 4 the first time, with every one of its next looks forced by the guard, which turns towards the side that has waited longest. Its count follows the guard, so it says little about having no synapses.
+
+```bash
+uv run python -m flynaf.scripts.measure_look_choice --seeds 0 1
+```
+
+Both runs are in [`data/19-look-choice.json`](data/19-look-choice.json) and [`data/19-look-choice-reproduced.json`](data/19-look-choice-reproduced.json). What the shuffles lacked is the calibration the FlyWire brain had, ring constants measured on their own ring neurons. [Experiment 21](21-tuned-equally.md) gives each shuffle that and repeats this measurement.
+
 | Version | Description | Author(s) | Date | Reviewer(s) | Review Date |
 |---|---|---|---|---|---|
 | 1.0 | Ran the look loop with no game on the FlyWire brain, two shuffles and a brain without synapses, idle and after a sighting | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-26 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-26 |
+| 1.1 | Split the returns after a sighting by side, withdrew the reading of the shuffles' 13 of 24 as chance and committed both runs | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 |

@@ -1,0 +1,984 @@
+{
+ "provenance": {
+  "measured_at": "2026-11-05T12:31:13",
+  "commit": "64cdef2dab990f377c7631af59cec00f1fae6860",
+  "uncommitted_changes": true,
+  "arguments": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "activity_frames": 300,
+   "reference_runs": 3,
+   "rest_frames": 800,
+   "trials": 16,
+   "device": "cpu",
+   "profiles": "C:\\Users\\artur\\Desktop\\fnaf-fly-brain-connectome\\fnaf-fly-brain-connectome\\src\\flynaf\\brain_profiles.json",
+   "out": "docs/experiments/data/21-calibration.json"
+  },
+  "inputs": {},
+  "settings": {
+   "SIMULATION_PARAMS": {
+    "base_sensory_rate_hz": 1000.0,
+    "steps_per_frame": 2,
+    "target_fps": 10,
+    "arousal_multiplier": 3.0,
+    "settle_window_frames": 10,
+    "settle_growth_ratio": 1.2,
+    "settle_max_frames": 200
+   },
+   "NEURAL_PARAMS": {
+    "tau_syn": 5.0,
+    "t_delay": 1.0,
+    "v0": -52.0,
+    "v_reset": -52.0,
+    "v_rest": -52.0,
+    "v_threshold": -45.0,
+    "tau_mem": 20.0,
+    "t_refrac": 2.2,
+    "scale_poisson": 250,
+    "w_scale": 0.275,
+    "dt": 1.0
+   },
+   "FORAGING_PARAMS": {
+    "subliminal_noise_hz": 1.0,
+    "mse_threshold": 40.0,
+    "light_inspection_frames": 12,
+    "light_quiet_frames": 4,
+    "light_inspection_max_sec": 8.0,
+    "light_activation_settle_sec": 0.4,
+    "motor_refractory_sec": 2.0,
+    "camera_refractory_sec": 15.0,
+    "saccade_refractory_sec": 2.5,
+    "camera_watch_max_sec": 6.0,
+    "camera_watch_min_sec": 2.0,
+    "arousal_quickening": 2.0,
+    "camera_release_forage_bias": 0.5,
+    "closed_door_mse_threshold": 30.0
+   },
+   "SEARCH_DYNAMICS": {
+    "bound": 1.0,
+    "drive_leak_per_frame": 0.9,
+    "gain_ratio": 0.7,
+    "baseline_tau_frames": 500.0,
+    "scale_tau_frames": 300.0,
+    "habituation_leak_per_frame": 0.985,
+    "habituation_gain": 3.0,
+    "view_habituation_leak_per_frame": 0.995,
+    "evidence_gain": 4.0,
+    "memory_gain": 3.0,
+    "starvation_sec": 30.0
+   },
+   "EXPLORE_DYNAMICS": {
+    "bound": 1.0,
+    "gain_ratio": 1.0,
+    "arousal_gain": 1.0,
+    "baseline_tau_frames": 500.0,
+    "scale_tau_frames": 300.0,
+    "release_ratio": 0.4
+   },
+   "MEMORY_DYNAMICS": {
+    "orientation_sec": 4.0,
+    "ring_resting_left": 0.069,
+    "ring_resting_right": 0.321,
+    "ring_sighting_left": 15.7,
+    "ring_sighting_right": 33.8,
+    "defence_sec": 15.0,
+    "threat_per_escape": 1.0,
+    "vigilance_sec": 30.0
+   },
+   "DOOR_DYNAMICS": {
+    "hold_leak_per_frame": 0.972,
+    "release_threshold": 0.25,
+    "motion_settle_sec": 0.5
+   }
+  }
+ },
+ "flywire": {
+  "activity": 3038.5133333333333,
+  "ring_remeasured": {
+   "ring_resting_left": 0.09375,
+   "ring_sighting_left": 16.5625,
+   "ring_sighting_left_sd": 5.852016212383558,
+   "ring_resting_right": 0.32875,
+   "ring_sighting_right": 30.625,
+   "ring_sighting_right_sd": 3.370367190678191
+  },
+  "ring_in_config": {
+   "ring_resting_left": 0.069,
+   "ring_resting_right": 0.321,
+   "ring_sighting_left": 15.7,
+   "ring_sighting_right": 33.8
+  }
+ },
+ "shuffles": [
+  {
+   "name": "matched 0",
+   "wiring": "shuffled",
+   "seed": 0,
+   "weight_scale": 1.0787607977571199,
+   "ring_resting_left": 0.76375,
+   "ring_resting_right": 0.4,
+   "ring_sighting_left": 7.375,
+   "ring_sighting_right": 4.9375,
+   "calibration": {
+    "method": "resting activity matched to FlyWire, ring constants measured as in ADR 0012",
+    "activity_band": 0.3,
+    "flywire_activity": 3038.5133333333333,
+    "probes": [
+     {
+      "weight_scale": 1.0,
+      "activity": 1054.9233333333334,
+      "ratio": 0.3471840395632075
+     },
+     {
+      "weight_scale": 2.0,
+      "activity": 13792.003333333334,
+      "ratio": 4.539062962808567
+     },
+     {
+      "weight_scale": 1.4142135623730951,
+      "activity": 7936.46,
+      "ratio": 2.6119549692064323
+     },
+     {
+      "weight_scale": 1.189207115002721,
+      "activity": 5076.786666666667,
+      "ratio": 1.6708127000704291
+     },
+     {
+      "weight_scale": 1.0905077326652577,
+      "activity": 3337.62,
+      "ratio": 1.0984384907531535
+     },
+     {
+      "weight_scale": 1.0442737824274138,
+      "activity": 2293.83,
+      "ratio": 0.754918523751747
+     },
+     {
+      "weight_scale": 1.0671404006768235,
+      "activity": 2626.6133333333332,
+      "ratio": 0.864440285490492
+     },
+     {
+      "weight_scale": 1.0787607977571199,
+      "activity": 2939.2366666666667,
+      "ratio": 0.9673272236203231
+     }
+    ],
+    "chosen": {
+     "weight_scale": 1.0787607977571199,
+     "activity": 2939.2366666666667,
+     "ratio": 0.9673272236203231
+    },
+    "within_band": true,
+    "ring": {
+     "ring_resting_left": 0.76375,
+     "ring_sighting_left": 7.375,
+     "ring_sighting_left_sd": 2.0879116360612584,
+     "ring_resting_right": 0.4,
+     "ring_sighting_right": 4.9375,
+     "ring_sighting_right_sd": 1.8864235340983213
+    },
+    "seconds": 383,
+    "provenance": {
+     "measured_at": "2026-11-05T12:31:13",
+     "commit": "64cdef2dab990f377c7631af59cec00f1fae6860",
+     "uncommitted_changes": true,
+     "arguments": {
+      "seeds": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "activity_frames": 300,
+      "reference_runs": 3,
+      "rest_frames": 800,
+      "trials": 16,
+      "device": "cpu",
+      "profiles": "C:\\Users\\artur\\Desktop\\fnaf-fly-brain-connectome\\fnaf-fly-brain-connectome\\src\\flynaf\\brain_profiles.json",
+      "out": "docs/experiments/data/21-calibration.json"
+     },
+     "inputs": {},
+     "settings": {
+      "SIMULATION_PARAMS": {
+       "base_sensory_rate_hz": 1000.0,
+       "steps_per_frame": 2,
+       "target_fps": 10,
+       "arousal_multiplier": 3.0,
+       "settle_window_frames": 10,
+       "settle_growth_ratio": 1.2,
+       "settle_max_frames": 200
+      },
+      "NEURAL_PARAMS": {
+       "tau_syn": 5.0,
+       "t_delay": 1.0,
+       "v0": -52.0,
+       "v_reset": -52.0,
+       "v_rest": -52.0,
+       "v_threshold": -45.0,
+       "tau_mem": 20.0,
+       "t_refrac": 2.2,
+       "scale_poisson": 250,
+       "w_scale": 0.275,
+       "dt": 1.0
+      },
+      "FORAGING_PARAMS": {
+       "subliminal_noise_hz": 1.0,
+       "mse_threshold": 40.0,
+       "light_inspection_frames": 12,
+       "light_quiet_frames": 4,
+       "light_inspection_max_sec": 8.0,
+       "light_activation_settle_sec": 0.4,
+       "motor_refractory_sec": 2.0,
+       "camera_refractory_sec": 15.0,
+       "saccade_refractory_sec": 2.5,
+       "camera_watch_max_sec": 6.0,
+       "camera_watch_min_sec": 2.0,
+       "arousal_quickening": 2.0,
+       "camera_release_forage_bias": 0.5,
+       "closed_door_mse_threshold": 30.0
+      },
+      "SEARCH_DYNAMICS": {
+       "bound": 1.0,
+       "drive_leak_per_frame": 0.9,
+       "gain_ratio": 0.7,
+       "baseline_tau_frames": 500.0,
+       "scale_tau_frames": 300.0,
+       "habituation_leak_per_frame": 0.985,
+       "habituation_gain": 3.0,
+       "view_habituation_leak_per_frame": 0.995,
+       "evidence_gain": 4.0,
+       "memory_gain": 3.0,
+       "starvation_sec": 30.0
+      },
+      "EXPLORE_DYNAMICS": {
+       "bound": 1.0,
+       "gain_ratio": 1.0,
+       "arousal_gain": 1.0,
+       "baseline_tau_frames": 500.0,
+       "scale_tau_frames": 300.0,
+       "release_ratio": 0.4
+      },
+      "MEMORY_DYNAMICS": {
+       "orientation_sec": 4.0,
+       "ring_resting_left": 0.069,
+       "ring_resting_right": 0.321,
+       "ring_sighting_left": 15.7,
+       "ring_sighting_right": 33.8,
+       "defence_sec": 15.0,
+       "threat_per_escape": 1.0,
+       "vigilance_sec": 30.0
+      },
+      "DOOR_DYNAMICS": {
+       "hold_leak_per_frame": 0.972,
+       "release_threshold": 0.25,
+       "motion_settle_sec": 0.5
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "matched 1",
+   "wiring": "shuffled",
+   "seed": 1,
+   "weight_scale": 0.9892280131939755,
+   "ring_resting_left": 0.4225,
+   "ring_resting_right": 0.3025,
+   "ring_sighting_left": 4.9375,
+   "ring_sighting_right": 5.875,
+   "calibration": {
+    "method": "resting activity matched to FlyWire, ring constants measured as in ADR 0012",
+    "activity_band": 0.3,
+    "flywire_activity": 3038.5133333333333,
+    "probes": [
+     {
+      "weight_scale": 1.0,
+      "activity": 3264.2833333333333,
+      "ratio": 1.0743027840369304
+     },
+     {
+      "weight_scale": 0.5,
+      "activity": 154.13,
+      "ratio": 0.05072546442668235
+     },
+     {
+      "weight_scale": 0.7071067811865476,
+      "activity": 191.65333333333334,
+      "ratio": 0.06307470539320764
+     },
+     {
+      "weight_scale": 0.8408964152537146,
+      "activity": 324.33,
+      "ratio": 0.1067396994582877
+     },
+     {
+      "weight_scale": 0.9170040432046712,
+      "activity": 998.9166666666666,
+      "ratio": 0.3287517799274645
+     },
+     {
+      "weight_scale": 0.9576032806985736,
+      "activity": 2403.78,
+      "ratio": 0.7911039828688153
+     },
+     {
+      "weight_scale": 0.9785720620877001,
+      "activity": 2724.2733333333335,
+      "ratio": 0.8965810034293087
+     },
+     {
+      "weight_scale": 0.9892280131939755,
+      "activity": 2976.97,
+      "ratio": 0.9797455773327746
+     }
+    ],
+    "chosen": {
+     "weight_scale": 0.9892280131939755,
+     "activity": 2976.97,
+     "ratio": 0.9797455773327746
+    },
+    "within_band": true,
+    "ring": {
+     "ring_resting_left": 0.4225,
+     "ring_sighting_left": 4.9375,
+     "ring_sighting_left_sd": 1.4347800354061246,
+     "ring_resting_right": 0.3025,
+     "ring_sighting_right": 5.875,
+     "ring_sighting_right_sd": 2.521780125229002
+    },
+    "seconds": 224,
+    "provenance": {
+     "measured_at": "2026-11-05T12:31:13",
+     "commit": "64cdef2dab990f377c7631af59cec00f1fae6860",
+     "uncommitted_changes": true,
+     "arguments": {
+      "seeds": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "activity_frames": 300,
+      "reference_runs": 3,
+      "rest_frames": 800,
+      "trials": 16,
+      "device": "cpu",
+      "profiles": "C:\\Users\\artur\\Desktop\\fnaf-fly-brain-connectome\\fnaf-fly-brain-connectome\\src\\flynaf\\brain_profiles.json",
+      "out": "docs/experiments/data/21-calibration.json"
+     },
+     "inputs": {},
+     "settings": {
+      "SIMULATION_PARAMS": {
+       "base_sensory_rate_hz": 1000.0,
+       "steps_per_frame": 2,
+       "target_fps": 10,
+       "arousal_multiplier": 3.0,
+       "settle_window_frames": 10,
+       "settle_growth_ratio": 1.2,
+       "settle_max_frames": 200
+      },
+      "NEURAL_PARAMS": {
+       "tau_syn": 5.0,
+       "t_delay": 1.0,
+       "v0": -52.0,
+       "v_reset": -52.0,
+       "v_rest": -52.0,
+       "v_threshold": -45.0,
+       "tau_mem": 20.0,
+       "t_refrac": 2.2,
+       "scale_poisson": 250,
+       "w_scale": 0.275,
+       "dt": 1.0
+      },
+      "FORAGING_PARAMS": {
+       "subliminal_noise_hz": 1.0,
+       "mse_threshold": 40.0,
+       "light_inspection_frames": 12,
+       "light_quiet_frames": 4,
+       "light_inspection_max_sec": 8.0,
+       "light_activation_settle_sec": 0.4,
+       "motor_refractory_sec": 2.0,
+       "camera_refractory_sec": 15.0,
+       "saccade_refractory_sec": 2.5,
+       "camera_watch_max_sec": 6.0,
+       "camera_watch_min_sec": 2.0,
+       "arousal_quickening": 2.0,
+       "camera_release_forage_bias": 0.5,
+       "closed_door_mse_threshold": 30.0
+      },
+      "SEARCH_DYNAMICS": {
+       "bound": 1.0,
+       "drive_leak_per_frame": 0.9,
+       "gain_ratio": 0.7,
+       "baseline_tau_frames": 500.0,
+       "scale_tau_frames": 300.0,
+       "habituation_leak_per_frame": 0.985,
+       "habituation_gain": 3.0,
+       "view_habituation_leak_per_frame": 0.995,
+       "evidence_gain": 4.0,
+       "memory_gain": 3.0,
+       "starvation_sec": 30.0
+      },
+      "EXPLORE_DYNAMICS": {
+       "bound": 1.0,
+       "gain_ratio": 1.0,
+       "arousal_gain": 1.0,
+       "baseline_tau_frames": 500.0,
+       "scale_tau_frames": 300.0,
+       "release_ratio": 0.4
+      },
+      "MEMORY_DYNAMICS": {
+       "orientation_sec": 4.0,
+       "ring_resting_left": 0.069,
+       "ring_resting_right": 0.321,
+       "ring_sighting_left": 15.7,
+       "ring_sighting_right": 33.8,
+       "defence_sec": 15.0,
+       "threat_per_escape": 1.0,
+       "vigilance_sec": 30.0
+      },
+      "DOOR_DYNAMICS": {
+       "hold_leak_per_frame": 0.972,
+       "release_threshold": 0.25,
+       "motion_settle_sec": 0.5
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "matched 2",
+   "wiring": "shuffled",
+   "seed": 2,
+   "weight_scale": 1.019133996077738,
+   "ring_resting_left": 0.41,
+   "ring_resting_right": 0.65,
+   "ring_sighting_left": 4.75,
+   "ring_sighting_right": 5.8125,
+   "calibration": {
+    "method": "resting activity matched to FlyWire, ring constants measured as in ADR 0012",
+    "activity_band": 0.3,
+    "flywire_activity": 3038.5133333333333,
+    "probes": [
+     {
+      "weight_scale": 1.0,
+      "activity": 2818.13,
+      "ratio": 0.9274700127474621
+     },
+     {
+      "weight_scale": 2.0,
+      "activity": 14694.176666666666,
+      "ratio": 4.835975707418321
+     },
+     {
+      "weight_scale": 1.4142135623730951,
+      "activity": 9164.556666666667,
+      "ratio": 3.016131792521343
+     },
+     {
+      "weight_scale": 1.189207115002721,
+      "activity": 6248.22,
+      "ratio": 2.0563411492901134
+     },
+     {
+      "weight_scale": 1.0905077326652577,
+      "activity": 4724.32,
+      "ratio": 1.5548129896857454
+     },
+     {
+      "weight_scale": 1.0442737824274138,
+      "activity": 3683.45,
+      "ratio": 1.212254018961027
+     },
+     {
+      "weight_scale": 1.0218971486541166,
+      "activity": 3469.4133333333334,
+      "ratio": 1.1418127724742584
+     },
+     {
+      "weight_scale": 1.0108892860517005,
+      "activity": 2831.82,
+      "ratio": 0.9319755055652217
+     },
+     {
+      "weight_scale": 1.016378314910953,
+      "activity": 2776.17,
+      "ratio": 0.9136606278947819
+     },
+     {
+      "weight_scale": 1.019133996077738,
+      "activity": 3049.97,
+      "ratio": 1.003770484249973
+     }
+    ],
+    "chosen": {
+     "weight_scale": 1.019133996077738,
+     "activity": 3049.97,
+     "ratio": 1.003770484249973
+    },
+    "within_band": true,
+    "ring": {
+     "ring_resting_left": 0.41,
+     "ring_sighting_left": 4.75,
+     "ring_sighting_left_sd": 1.5612494995995996,
+     "ring_resting_right": 0.65,
+     "ring_sighting_right": 5.8125,
+     "ring_sighting_right_sd": 2.2698774746668597
+    },
+    "seconds": 366,
+    "provenance": {
+     "measured_at": "2026-11-05T12:31:13",
+     "commit": "64cdef2dab990f377c7631af59cec00f1fae6860",
+     "uncommitted_changes": true,
+     "arguments": {
+      "seeds": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "activity_frames": 300,
+      "reference_runs": 3,
+      "rest_frames": 800,
+      "trials": 16,
+      "device": "cpu",
+      "profiles": "C:\\Users\\artur\\Desktop\\fnaf-fly-brain-connectome\\fnaf-fly-brain-connectome\\src\\flynaf\\brain_profiles.json",
+      "out": "docs/experiments/data/21-calibration.json"
+     },
+     "inputs": {},
+     "settings": {
+      "SIMULATION_PARAMS": {
+       "base_sensory_rate_hz": 1000.0,
+       "steps_per_frame": 2,
+       "target_fps": 10,
+       "arousal_multiplier": 3.0,
+       "settle_window_frames": 10,
+       "settle_growth_ratio": 1.2,
+       "settle_max_frames": 200
+      },
+      "NEURAL_PARAMS": {
+       "tau_syn": 5.0,
+       "t_delay": 1.0,
+       "v0": -52.0,
+       "v_reset": -52.0,
+       "v_rest": -52.0,
+       "v_threshold": -45.0,
+       "tau_mem": 20.0,
+       "t_refrac": 2.2,
+       "scale_poisson": 250,
+       "w_scale": 0.275,
+       "dt": 1.0
+      },
+      "FORAGING_PARAMS": {
+       "subliminal_noise_hz": 1.0,
+       "mse_threshold": 40.0,
+       "light_inspection_frames": 12,
+       "light_quiet_frames": 4,
+       "light_inspection_max_sec": 8.0,
+       "light_activation_settle_sec": 0.4,
+       "motor_refractory_sec": 2.0,
+       "camera_refractory_sec": 15.0,
+       "saccade_refractory_sec": 2.5,
+       "camera_watch_max_sec": 6.0,
+       "camera_watch_min_sec": 2.0,
+       "arousal_quickening": 2.0,
+       "camera_release_forage_bias": 0.5,
+       "closed_door_mse_threshold": 30.0
+      },
+      "SEARCH_DYNAMICS": {
+       "bound": 1.0,
+       "drive_leak_per_frame": 0.9,
+       "gain_ratio": 0.7,
+       "baseline_tau_frames": 500.0,
+       "scale_tau_frames": 300.0,
+       "habituation_leak_per_frame": 0.985,
+       "habituation_gain": 3.0,
+       "view_habituation_leak_per_frame": 0.995,
+       "evidence_gain": 4.0,
+       "memory_gain": 3.0,
+       "starvation_sec": 30.0
+      },
+      "EXPLORE_DYNAMICS": {
+       "bound": 1.0,
+       "gain_ratio": 1.0,
+       "arousal_gain": 1.0,
+       "baseline_tau_frames": 500.0,
+       "scale_tau_frames": 300.0,
+       "release_ratio": 0.4
+      },
+      "MEMORY_DYNAMICS": {
+       "orientation_sec": 4.0,
+       "ring_resting_left": 0.069,
+       "ring_resting_right": 0.321,
+       "ring_sighting_left": 15.7,
+       "ring_sighting_right": 33.8,
+       "defence_sec": 15.0,
+       "threat_per_escape": 1.0,
+       "vigilance_sec": 30.0
+      },
+      "DOOR_DYNAMICS": {
+       "hold_leak_per_frame": 0.972,
+       "release_threshold": 0.25,
+       "motion_settle_sec": 0.5
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "matched 3",
+   "wiring": "shuffled",
+   "seed": 3,
+   "weight_scale": 1.0905077326652577,
+   "ring_resting_left": 0.63,
+   "ring_resting_right": 0.62625,
+   "ring_sighting_left": 7.4375,
+   "ring_sighting_right": 7.875,
+   "calibration": {
+    "method": "resting activity matched to FlyWire, ring constants measured as in ADR 0012",
+    "activity_band": 0.3,
+    "flywire_activity": 3038.5133333333333,
+    "probes": [
+     {
+      "weight_scale": 1.0,
+      "activity": 620.06,
+      "ratio": 0.20406690113805653
+     },
+     {
+      "weight_scale": 2.0,
+      "activity": 13872.443333333333,
+      "ratio": 4.565536435581436
+     },
+     {
+      "weight_scale": 1.4142135623730951,
+      "activity": 8216.623333333333,
+      "ratio": 2.704159051465958
+     },
+     {
+      "weight_scale": 1.189207115002721,
+      "activity": 5142.456666666667,
+      "ratio": 1.69242524304649
+     },
+     {
+      "weight_scale": 1.0905077326652577,
+      "activity": 2866.6133333333332,
+      "ratio": 0.9434262808347064
+     },
+     {
+      "weight_scale": 1.1387886347566916,
+      "activity": 4132.303333333333,
+      "ratio": 1.3599753826981178
+     },
+     {
+      "weight_scale": 1.1143867425958924,
+      "activity": 3623.79,
+      "ratio": 1.192619416951711
+     },
+     {
+      "weight_scale": 1.102382583307841,
+      "activity": 3381.0233333333335,
+      "ratio": 1.112722888605612
+     },
+     {
+      "weight_scale": 1.0964290818163769,
+      "activity": 2721.3366666666666,
+      "ratio": 0.8956145220140551
+     },
+     {
+      "weight_scale": 1.099401802630222,
+      "activity": 3474.3966666666665,
+      "ratio": 1.1434528289053638
+     }
+    ],
+    "chosen": {
+     "weight_scale": 1.0905077326652577,
+     "activity": 2866.6133333333332,
+     "ratio": 0.9434262808347064
+    },
+    "within_band": true,
+    "ring": {
+     "ring_resting_left": 0.63,
+     "ring_sighting_left": 7.4375,
+     "ring_sighting_left_sd": 2.290435275226087,
+     "ring_resting_right": 0.62625,
+     "ring_sighting_right": 7.875,
+     "ring_sighting_right_sd": 3.7728470681966426
+    },
+    "seconds": 332,
+    "provenance": {
+     "measured_at": "2026-11-05T12:31:13",
+     "commit": "64cdef2dab990f377c7631af59cec00f1fae6860",
+     "uncommitted_changes": true,
+     "arguments": {
+      "seeds": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "activity_frames": 300,
+      "reference_runs": 3,
+      "rest_frames": 800,
+      "trials": 16,
+      "device": "cpu",
+      "profiles": "C:\\Users\\artur\\Desktop\\fnaf-fly-brain-connectome\\fnaf-fly-brain-connectome\\src\\flynaf\\brain_profiles.json",
+      "out": "docs/experiments/data/21-calibration.json"
+     },
+     "inputs": {},
+     "settings": {
+      "SIMULATION_PARAMS": {
+       "base_sensory_rate_hz": 1000.0,
+       "steps_per_frame": 2,
+       "target_fps": 10,
+       "arousal_multiplier": 3.0,
+       "settle_window_frames": 10,
+       "settle_growth_ratio": 1.2,
+       "settle_max_frames": 200
+      },
+      "NEURAL_PARAMS": {
+       "tau_syn": 5.0,
+       "t_delay": 1.0,
+       "v0": -52.0,
+       "v_reset": -52.0,
+       "v_rest": -52.0,
+       "v_threshold": -45.0,
+       "tau_mem": 20.0,
+       "t_refrac": 2.2,
+       "scale_poisson": 250,
+       "w_scale": 0.275,
+       "dt": 1.0
+      },
+      "FORAGING_PARAMS": {
+       "subliminal_noise_hz": 1.0,
+       "mse_threshold": 40.0,
+       "light_inspection_frames": 12,
+       "light_quiet_frames": 4,
+       "light_inspection_max_sec": 8.0,
+       "light_activation_settle_sec": 0.4,
+       "motor_refractory_sec": 2.0,
+       "camera_refractory_sec": 15.0,
+       "saccade_refractory_sec": 2.5,
+       "camera_watch_max_sec": 6.0,
+       "camera_watch_min_sec": 2.0,
+       "arousal_quickening": 2.0,
+       "camera_release_forage_bias": 0.5,
+       "closed_door_mse_threshold": 30.0
+      },
+      "SEARCH_DYNAMICS": {
+       "bound": 1.0,
+       "drive_leak_per_frame": 0.9,
+       "gain_ratio": 0.7,
+       "baseline_tau_frames": 500.0,
+       "scale_tau_frames": 300.0,
+       "habituation_leak_per_frame": 0.985,
+       "habituation_gain": 3.0,
+       "view_habituation_leak_per_frame": 0.995,
+       "evidence_gain": 4.0,
+       "memory_gain": 3.0,
+       "starvation_sec": 30.0
+      },
+      "EXPLORE_DYNAMICS": {
+       "bound": 1.0,
+       "gain_ratio": 1.0,
+       "arousal_gain": 1.0,
+       "baseline_tau_frames": 500.0,
+       "scale_tau_frames": 300.0,
+       "release_ratio": 0.4
+      },
+      "MEMORY_DYNAMICS": {
+       "orientation_sec": 4.0,
+       "ring_resting_left": 0.069,
+       "ring_resting_right": 0.321,
+       "ring_sighting_left": 15.7,
+       "ring_sighting_right": 33.8,
+       "defence_sec": 15.0,
+       "threat_per_escape": 1.0,
+       "vigilance_sec": 30.0
+      },
+      "DOOR_DYNAMICS": {
+       "hold_leak_per_frame": 0.972,
+       "release_threshold": 0.25,
+       "motion_settle_sec": 0.5
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "matched 4",
+   "wiring": "shuffled",
+   "seed": 4,
+   "weight_scale": 1.1143867425958924,
+   "ring_resting_left": 0.35,
+   "ring_resting_right": 0.7225,
+   "ring_sighting_left": 2.8125,
+   "ring_sighting_right": 5.375,
+   "calibration": {
+    "method": "resting activity matched to FlyWire, ring constants measured as in ADR 0012",
+    "activity_band": 0.3,
+    "flywire_activity": 3038.5133333333333,
+    "probes": [
+     {
+      "weight_scale": 1.0,
+      "activity": 774.25,
+      "ratio": 0.25481211206357496
+     },
+     {
+      "weight_scale": 2.0,
+      "activity": 13187.306666666667,
+      "ratio": 4.340052262400253
+     },
+     {
+      "weight_scale": 1.4142135623730951,
+      "activity": 7627.7,
+      "ratio": 2.5103394861961004
+     },
+     {
+      "weight_scale": 1.189207115002721,
+      "activity": 4502.946666666667,
+      "ratio": 1.4819571852024127
+     },
+     {
+      "weight_scale": 1.0905077326652577,
+      "activity": 2620.19,
+      "ratio": 0.8623263130873212
+     },
+     {
+      "weight_scale": 1.1387886347566916,
+      "activity": 3696.28,
+      "ratio": 1.2164764786288031
+     },
+     {
+      "weight_scale": 1.1143867425958924,
+      "activity": 2933.2033333333334,
+      "ratio": 0.9653416034595866
+     }
+    ],
+    "chosen": {
+     "weight_scale": 1.1143867425958924,
+     "activity": 2933.2033333333334,
+     "ratio": 0.9653416034595866
+    },
+    "within_band": true,
+    "ring": {
+     "ring_resting_left": 0.35,
+     "ring_sighting_left": 2.8125,
+     "ring_sighting_left_sd": 0.7261843774138906,
+     "ring_resting_right": 0.7225,
+     "ring_sighting_right": 5.375,
+     "ring_sighting_right_sd": 2.027159342528357
+    },
+    "seconds": 1478,
+    "provenance": {
+     "measured_at": "2026-11-05T12:31:13",
+     "commit": "64cdef2dab990f377c7631af59cec00f1fae6860",
+     "uncommitted_changes": true,
+     "arguments": {
+      "seeds": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "activity_frames": 300,
+      "reference_runs": 3,
+      "rest_frames": 800,
+      "trials": 16,
+      "device": "cpu",
+      "profiles": "C:\\Users\\artur\\Desktop\\fnaf-fly-brain-connectome\\fnaf-fly-brain-connectome\\src\\flynaf\\brain_profiles.json",
+      "out": "docs/experiments/data/21-calibration.json"
+     },
+     "inputs": {},
+     "settings": {
+      "SIMULATION_PARAMS": {
+       "base_sensory_rate_hz": 1000.0,
+       "steps_per_frame": 2,
+       "target_fps": 10,
+       "arousal_multiplier": 3.0,
+       "settle_window_frames": 10,
+       "settle_growth_ratio": 1.2,
+       "settle_max_frames": 200
+      },
+      "NEURAL_PARAMS": {
+       "tau_syn": 5.0,
+       "t_delay": 1.0,
+       "v0": -52.0,
+       "v_reset": -52.0,
+       "v_rest": -52.0,
+       "v_threshold": -45.0,
+       "tau_mem": 20.0,
+       "t_refrac": 2.2,
+       "scale_poisson": 250,
+       "w_scale": 0.275,
+       "dt": 1.0
+      },
+      "FORAGING_PARAMS": {
+       "subliminal_noise_hz": 1.0,
+       "mse_threshold": 40.0,
+       "light_inspection_frames": 12,
+       "light_quiet_frames": 4,
+       "light_inspection_max_sec": 8.0,
+       "light_activation_settle_sec": 0.4,
+       "motor_refractory_sec": 2.0,
+       "camera_refractory_sec": 15.0,
+       "saccade_refractory_sec": 2.5,
+       "camera_watch_max_sec": 6.0,
+       "camera_watch_min_sec": 2.0,
+       "arousal_quickening": 2.0,
+       "camera_release_forage_bias": 0.5,
+       "closed_door_mse_threshold": 30.0
+      },
+      "SEARCH_DYNAMICS": {
+       "bound": 1.0,
+       "drive_leak_per_frame": 0.9,
+       "gain_ratio": 0.7,
+       "baseline_tau_frames": 500.0,
+       "scale_tau_frames": 300.0,
+       "habituation_leak_per_frame": 0.985,
+       "habituation_gain": 3.0,
+       "view_habituation_leak_per_frame": 0.995,
+       "evidence_gain": 4.0,
+       "memory_gain": 3.0,
+       "starvation_sec": 30.0
+      },
+      "EXPLORE_DYNAMICS": {
+       "bound": 1.0,
+       "gain_ratio": 1.0,
+       "arousal_gain": 1.0,
+       "baseline_tau_frames": 500.0,
+       "scale_tau_frames": 300.0,
+       "release_ratio": 0.4
+      },
+      "MEMORY_DYNAMICS": {
+       "orientation_sec": 4.0,
+       "ring_resting_left": 0.069,
+       "ring_resting_right": 0.321,
+       "ring_sighting_left": 15.7,
+       "ring_sighting_right": 33.8,
+       "defence_sec": 15.0,
+       "threat_per_escape": 1.0,
+       "vigilance_sec": 30.0
+      },
+      "DOOR_DYNAMICS": {
+       "hold_leak_per_frame": 0.972,
+       "release_threshold": 0.25,
+       "motion_settle_sec": 0.5
+      }
+     }
+    }
+   }
+  }
+ ]
+}

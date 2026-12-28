@@ -3,7 +3,8 @@ from dataclasses import dataclass
 
 import cv2
 
-from flynaf.audit import hud, windows
+from flynaf.audit import windows
+from flynaf.env import hud
 from flynaf.env.frame_recorder import FRAME_SUFFIX, frame_time
 
 SIDES = ('left', 'right')

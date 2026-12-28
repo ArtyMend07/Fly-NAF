@@ -13,6 +13,7 @@ logs/
 abstract.json
 .DS_Store
 data/
+!docs/experiments/data/
 *.parquet
 *.csv
 *.npy

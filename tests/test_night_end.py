@@ -8,11 +8,11 @@ import torch
 
 from flynaf import config
 from flynaf.env import input_controller
-from flynaf.env.night_end import DARK, STATIC, NightEnd, read_screen
+from flynaf.env.night_end import DARK, STATIC, NightEnd, read_screen, shows_the_clock
 from flynaf.night import tasks
 from flynaf.night.hallway import FULL_FIELD_LOOM
 from flynaf.night.state import SensoryState
-from flynaf.telemetry import ConnectomeTelemetry
+from flynaf.recording.telemetry import ConnectomeTelemetry
 
 OFFICE, STATIC_GREY = 13.0, 40.0
 
@@ -170,3 +170,24 @@ def test_the_jumpscare_reaches_both_eyes_and_draws_each_giant_fiber_once(monkeyp
     assert engine.seen == [FULL_FIELD_LOOM] * config.NIGHT_END.last_look_frames
     assert feed.published == config.NIGHT_END.last_look_frames
     assert feed.traced == [('left', 0, [5], False), ('right', 1, [6], False)]
+
+
+def clock_card() -> np.ndarray:
+    params = config.NIGHT_END
+    frame = np.zeros((720, 1280, 3), dtype=np.uint8)
+    top, bottom = params.clock_text_rows
+    left, right = params.clock_text_columns
+    middle = (top + bottom) // 2
+    frame[middle - 20:middle + 20, left + 60:right - 60] = 255
+    return frame
+
+
+@pytest.mark.parametrize('frame, shown', [
+    (clock_card(), True),
+    (np.zeros((720, 1280, 3), dtype=np.uint8), False),
+    (np.full((720, 1280, 3), 4, dtype=np.uint8), False),
+    (np.random.default_rng(0).integers(0, 256, (720, 1280, 3), dtype=np.uint8), False),
+    (np.full((720, 1280, 3), 255, dtype=np.uint8), False),
+], ids=['six am card', 'black', 'office without power', 'static', 'white flash'])
+def test_only_white_text_on_black_reads_as_the_clock(frame, shown):
+    assert shows_the_clock(frame) is shown

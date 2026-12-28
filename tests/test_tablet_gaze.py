@@ -9,7 +9,7 @@ from flynaf.night.memory import DefensiveState, Memories, OrientationMemory, Vig
 from flynaf.night.state import SensoryState
 from flynaf.night.tablet.gaze import TabletGaze, watched_cameras
 from flynaf.night.tablet.watch import FinishedView, TabletWatch, build_gaze
-from flynaf.telemetry import ConnectomeTelemetry
+from flynaf.recording.telemetry import ConnectomeTelemetry
 
 RAISE = 1.2
 NOBODY = {'left': False, 'right': False}

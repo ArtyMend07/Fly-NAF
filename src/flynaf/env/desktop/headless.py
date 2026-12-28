@@ -41,6 +41,10 @@ def window_process(handle: int) -> str:
     return ''
 
 
+def end_window_process(handle: int) -> bool:
+    return False
+
+
 def window_rect(handle: int):
     return None
 

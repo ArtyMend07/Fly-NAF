@@ -61,7 +61,37 @@ constraint of this change.
 The logger name of each message changed with its module. The log format does not
 print it, so nothing visible changed.
 
+### Amendment, 2026-11-05: the brain a night runs is chosen by name
+
+Experiment 17 compared the FlyWire brain with shuffled copies only on a replayed night, because a live night could not run anything but `ConnectomeEngine`. The scripts built their controls by hand and the night built its engine, its ring memory and its two accumulators directly, so a control could not reach the game and the constants measured on FlyWire went with every brain.
+
+[`flynaf/brains.py`](../../src/flynaf/brains.py) now resolves a brain by name into a `BrainProfile`, and `main.py` builds everything that depends on the brain from it. `FlyWire`, `unwired`, `inhibitors cut`, `eyes swapped` and `shuffle <seed>` are built in. A `matched <seed>` shuffle carries its own weight scale and ring constants, written by `flynaf.scripts.calibrate_brains`, and `rule` stands for a player with no connectome, written by `flynaf.scripts.measure_fly_tempo`. Both live in [`flynaf/brain_profiles.json`](../../src/flynaf/brain_profiles.json) with the measurement that produced them. `run.py --brain NAME` plays a night with any of them, and `flynaf.scripts.run_nights` plays many in a balanced random order.
+
+`ConnectomeEngine` and the new `RuleBrain` in `night/rule_brain.py` share the readout indices through `NamedPopulations` in `night/neurons.py`, so the loops read both the same way. The rule fires the Giant Fiber of a side while that side's hallway is over the threshold and the tablet is down, DNp04 on a loom and DNp09 on a figure the tablet shows, and nothing else. Where the fly's choices come from its own fluctuations, the rule uses `ScheduledSearch` and `ScheduledExplore` in `scheduled_drive.py`, which look or raise the tablet at random, at the rate the FlyWire brain did per second it was free to, and keep the guard, the evidence and the refractory periods of the accumulators they replace. Live, the rule takes as long per frame as the fly took on the recorded nights.
+
+`engine_task` takes the two accumulators as arguments, and the brain view stays off for the rule, which has no neurons to draw. The trace header and the session report name the brain.
+
+### Amendment, 2026-12-23: the loose modules join packages
+
+Eighteen modules sat directly under `src/flynaf/`, beside the packages. The night was split out of `main.py` module by module, and what already lay outside `main.py` stayed where it was. The move to `src/flynaf/` (ADR 0027) kept that layout, and the modules added since then were placed beside the ones they resembled. Ten of them have a clear owner and move there, with no change to what they do.
+
+| Package | Modules |
+|---|---|
+| `flynaf/recording/` | `recorder.py`, `nights.py`, `telemetry.py` |
+| `flynaf/replay/` | `playback.py`, which was `replay.py`, and `page.py`, which was `replay_page.py` |
+| `flynaf/night/` | `search_drive.py`, `scheduled_drive.py`, `controls.py` |
+| `flynaf/neural/` | `brain_adapter.py`, `graph_search.py` |
+
+Recording and replay are two packages because the night writes through the first and the second runs the night's engine, so a single package would import the night and be imported by it.
+
+`main.py`, `launcher.py`, `brains.py`, `config.py`, `tuning.py`, `overrides.py`, `provenance.py` and `clock.py` stay at the root. The first three assemble a run out of the packages, and the others serve all of them. `python -m flynaf.replay` still works, and the page is now built with `python -m flynaf.replay.page`. Records written before this date name the old paths.
+
+`audit/hud.py` moves to `env/hud.py`. It reads the power meter, the buttons and the tablet off a frame of the game, and `env/night_end.py` needed it live, so `env` imported `audit` while `audit` imported `env`. Now `audit` depends on `env` and nothing in `env` depends on `audit`.
+
 | Version | Description | Author(s) | Date | Reviewer(s) | Review Date |
 |---|---|---|---|---|---|
 | 1.0 | Recorded the split of main into the night package | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-09-30 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-09-30 |
 | 1.1 | Updated the monitor row after the office reference was retired | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-01 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-10-01 |
+| 1.2 | Let a night run any brain by name, calibrated shuffles and a rule with no connectome included | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-11-05 |
+| 1.3 | Moved ten loose modules into the recording, replay, night and neural packages | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-23 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-23 |
+| 1.4 | Moved the reading of the HUD into the env package, which ended the import cycle between env and audit | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-23 | [Artur Mendonça Arruda](https://github.com/ArtyMend07) | 2026-12-23 |

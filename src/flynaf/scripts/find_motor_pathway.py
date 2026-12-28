@@ -1,9 +1,9 @@
 import argparse
 
 from flynaf import config
-from flynaf.graph_search import dijkstra, load_excitatory_graph
 from flynaf.neural.cell_types import CellTypeIndex
 from flynaf.neural.data_loader import get_hash_tables
+from flynaf.neural.graph_search import dijkstra, load_excitatory_graph
 
 
 def _indices(cell_index: CellTypeIndex, flyid2i: dict, cell_type: str, side: str) -> list:

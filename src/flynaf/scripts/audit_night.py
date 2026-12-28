@@ -1,9 +1,10 @@
 import argparse
 import os
 
-from flynaf import config, recorder
+from flynaf import config
 from flynaf.audit import report
 from flynaf.env.frame_recorder import frames_folder
+from flynaf.recording import recorder
 
 
 def main() -> int:

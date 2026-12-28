@@ -7,8 +7,8 @@ from flynaf import config
 from flynaf.night import tasks
 from flynaf.night.memory import OrientationMemory
 from flynaf.night.neurons import NeuronMap, stimulus_rates
+from flynaf.night.search_drive import SearchDrive
 from flynaf.night.state import SensoryState
-from flynaf.search_drive import SearchDrive
 
 SPAN = 100
 DT = 1.0 / config.SIMULATION_PARAMS.target_fps

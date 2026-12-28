@@ -4,7 +4,7 @@ import pytest
 
 from flynaf.night import monitor
 from flynaf.night.state import SensoryState
-from flynaf.telemetry import ConnectomeTelemetry
+from flynaf.recording.telemetry import ConnectomeTelemetry
 
 
 class Done:

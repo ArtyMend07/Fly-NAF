@@ -166,6 +166,23 @@ def window_process(handle: int) -> str:
         kernel32.CloseHandle(process)
 
 
+def end_window_process(handle: int) -> bool:
+    if not handle:
+        return False
+    kernel32 = _kernel32()
+    pid = ctypes.wintypes.DWORD()
+    ctypes.windll.user32.GetWindowThreadProcessId(handle, ctypes.byref(pid))
+    if not pid.value:
+        return False
+    process = kernel32.OpenProcess(_PROCESS_TERMINATE, False, pid.value)
+    if not process:
+        return False
+    try:
+        return bool(kernel32.TerminateProcess(process, 0))
+    finally:
+        kernel32.CloseHandle(process)
+
+
 def window_rect(handle: int):
     if not handle or not is_window(handle):
         return None

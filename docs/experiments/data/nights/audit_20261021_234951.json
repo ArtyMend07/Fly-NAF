@@ -1,0 +1,88 @@
+{
+  "trace": "trace_20261021_234951.jsonl",
+  "night": 4,
+  "hud_from": 63.386,
+  "hud_to": 192.49,
+  "power_ran_out": false,
+  "unseen_drain_percent": null,
+  "power_percent": {
+    "base": 12.910400000000003,
+    "night": 3.2276000000000007,
+    "tablet": 1.9030000000000038,
+    "left_door": 0.0,
+    "right_door": 0.0,
+    "lights": 1.260400000000002
+  },
+  "seconds_on": {
+    "tablet": 19.030000000000044,
+    "left_door": 0.0,
+    "right_door": 0.0,
+    "lights": 12.60400000000002
+  },
+  "closed_door_seconds": {
+    "left": {
+      "someone": 0.0,
+      "empty": 0.0,
+      "unchecked": 0.0
+    },
+    "right": {
+      "someone": 0.0,
+      "empty": 0.0,
+      "unchecked": 0.0
+    }
+  },
+  "tablet_watches": [
+    {
+      "t": 66.166,
+      "sec": 4.534999999999997
+    },
+    {
+      "t": 97.071,
+      "sec": 4.484999999999999
+    },
+    {
+      "t": 120.167,
+      "sec": 3.9920000000000044
+    },
+    {
+      "t": 186.813,
+      "sec": 5.277000000000015
+    }
+  ],
+  "minutes": [
+    {
+      "base": 5.998400000000004,
+      "night": 1.499600000000001,
+      "tablet": 1.2952000000000026,
+      "left_door": 0.0,
+      "right_door": 0.0,
+      "lights": 0.6732000000000007
+    },
+    {
+      "base": 5.992300000000001,
+      "night": 1.4980750000000003,
+      "tablet": 0.040200000000000104,
+      "left_door": 0.0,
+      "right_door": 0.0,
+      "lights": 0.5107000000000027
+    },
+    {
+      "base": 0.9197000000000002,
+      "night": 0.22992500000000005,
+      "tablet": 0.5676000000000015,
+      "left_door": 0.0,
+      "right_door": 0.0,
+      "lights": 0.07649999999999864
+    }
+  ],
+  "door_desyncs": [],
+  "cove_views": [
+    {
+      "t": 98.5001,
+      "frames": 16,
+      "figure": 0.0,
+      "loom": 0.0,
+      "door_closed": false
+    }
+  ]
+}

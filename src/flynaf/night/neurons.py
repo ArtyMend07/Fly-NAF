@@ -24,6 +24,54 @@ class NeuronMap:
         return {name: len(indices) for name, indices in {**self.inputs, **self.outputs}.items()}
 
 
+class NamedPopulations:
+    neurons: NeuronMap
+
+    @property
+    def l_motor_idx(self):
+        return self.neurons.outputs['giant_fiber_left']
+
+    @property
+    def r_motor_idx(self):
+        return self.neurons.outputs['giant_fiber_right']
+
+    @property
+    def l_escape_idx(self):
+        return self.neurons.outputs['looming_escape_left']
+
+    @property
+    def r_escape_idx(self):
+        return self.neurons.outputs['looming_escape_right']
+
+    @property
+    def explore_idx(self):
+        return self.neurons.outputs['explore']
+
+    @property
+    def l_explore_idx(self):
+        return self.neurons.outputs['explore_left']
+
+    @property
+    def r_explore_idx(self):
+        return self.neurons.outputs['explore_right']
+
+    @property
+    def l_sensory_idx(self):
+        return self.neurons.inputs['eye_left']
+
+    @property
+    def r_sensory_idx(self):
+        return self.neurons.inputs['eye_right']
+
+    @property
+    def l_ring_idx(self):
+        return self.neurons.outputs['orientation_left']
+
+    @property
+    def r_ring_idx(self):
+        return self.neurons.outputs['orientation_right']
+
+
 def build_neuron_map(cell_index, to_indices) -> NeuronMap:
     roles = config.CELL_POPULATIONS
     inhibitors = config.SENSORY_NEURONS

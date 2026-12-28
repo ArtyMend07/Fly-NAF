@@ -7,7 +7,7 @@ on:
       - examples/night-3-page/**
       - src/flynaf/env/brain_view.html
       - src/flynaf/env/replay_player.js
-      - src/flynaf/replay_page.py
+      - src/flynaf/replay/page.py
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -31,7 +31,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - run: python -m flynaf.replay_page build _site
+      - run: python -m flynaf.replay.page build _site
         env:
           PYTHONPATH: src
       - uses: actions/configure-pages@v6
